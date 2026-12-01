@@ -10,18 +10,19 @@ param(
 $ErrorActionPreference = "Stop"
 Set-Location (Split-Path -Parent $PSScriptRoot)
 
-if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
-  Write-Error "Git no está instalado. Instálalo una vez con: winget install --id Git.Git -e"
+$gitExe = if (Get-Command git -ErrorAction SilentlyContinue) { "git" } elseif (Test-Path "C:\Program Files\Git\cmd\git.exe") { "C:\Program Files\Git\cmd\git.exe" } else { $null }
+if (-not $gitExe) {
+  Write-Error "Git no está instalado."
   exit 1
 }
 
 if (-not (Test-Path ".git")) {
-  Write-Error "Esta carpeta aún no está inicializada con Git. Ejecuta: git init && git remote add origin <URL_DE_TU_REPO>"
+  Write-Error "Esta carpeta aún no está inicializada con Git."
   exit 1
 }
 
 # 1. Verificar si hay cambios pendientes
-$changes = git status --porcelain
+$changes = & $gitExe status --porcelain
 if (-not $changes) {
   Write-Output "[auto_sync] Sin cambios pendientes."
   exit 0
@@ -37,7 +38,7 @@ if ($LASTEXITCODE -ne 0) {
 
 # 3. Commit y push automático
 $ts = Get-Date -Format "yyyy-MM-dd HH:mm"
-git add -A
-git commit -m "auto: actualizacion $ts"
-git push origin $Branch
+& $gitExe add -A
+& $gitExe commit -m "auto: actualizacion $ts"
+& $gitExe push origin $Branch
 Write-Output "[auto_sync] Sincronizado con GitHub ($Branch) correctamente."
