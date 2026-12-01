@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>graphify - graphify-out/graph.html</title>
+<script src="https://unpkg.com/vis-network@9.1.6/standalone/umd/vis-network.min.js"
+        integrity="sha384-Ux6phic9PEHJ38YtrijhkzyJ8yQlH8i/+buBR8s3mAZOJrP1gwyvAcIYl3GWtpX1"
+        crossorigin="anonymous"></script>
+<style>
+  :root {
+    --bg: #0f0f1a; --panel: #1a1a2e; --border: #2a2a4e; --input-border: #3a3a5e;
+    --text: #e0e0e0; --text-2: #aaa; --text-3: #ccc; --muted: #555; --count: #666;
+    --neighbor-border: #333; --node-label: #ffffff;
+  }
+  [data-theme="light"] {
+    --bg: #ffffff; --panel: #f8f9fa; --border: #d9dee5; --input-border: #c3cad4;
+    --text: #222222; --text-2: #666666; --text-3: #333333; --muted: #888888; --count: #777777;
+    --neighbor-border: #ccc; --node-label: #222222;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; display: flex; height: 100vh; overflow: hidden; }
+  #graph { flex: 1; }
+  #sidebar { width: 280px; background: var(--panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
+  #search-wrap { padding: 12px; border-bottom: 1px solid var(--border); }
+  #search { width: 100%; background: var(--bg); border: 1px solid var(--input-border); color: var(--text); padding: 7px 10px; border-radius: 6px; font-size: 13px; outline: none; }
+  #search:focus { border-color: #4E79A7; }
+  #search-results { max-height: 140px; overflow-y: auto; padding: 4px 12px; border-bottom: 1px solid var(--border); display: none; }
+  .search-item { padding: 4px 6px; cursor: pointer; border-radius: 4px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .search-item:hover { background: var(--border); }
+  #info-panel { padding: 14px; border-bottom: 1px solid var(--border); min-height: 140px; }
+  #info-panel h3 { font-size: 13px; color: var(--text-2); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+  #info-content { font-size: 13px; color: var(--text-3); line-height: 1.6; }
+  #info-content .field { margin-bottom: 5px; }
+  #info-content .field b { color: var(--text); }
+  #info-content .empty { color: var(--muted); font-style: italic; }
+  .neighbor-link { display: block; padding: 2px 6px; margin: 2px 0; border-radius: 3px; cursor: pointer; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-left: 3px solid var(--neighbor-border); }
+  .neighbor-link:hover { background: var(--border); }
+  #neighbors-list { max-height: 160px; overflow-y: auto; margin-top: 4px; }
+  #legend-wrap { flex: 1; overflow-y: auto; padding: 12px; }
+  #legend-wrap h3 { font-size: 13px; color: var(--text-2); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .legend-item { display: flex; align-items: center; gap: 8px; padding: 4px 0; cursor: pointer; border-radius: 4px; font-size: 12px; }
+  .legend-item:hover { background: var(--border); padding-left: 4px; }
+  .legend-item.dimmed { opacity: 0.35; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .legend-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .legend-count { color: var(--count); font-size: 11px; }
+  #stats { padding: 10px 14px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); }
+  #legend-controls { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; padding: 4px 0; }
+  #legend-controls label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; color: var(--text-2); user-select: none; }
+  #legend-controls label:hover { color: var(--text); }
+  .legend-cb, #select-all-cb { appearance: none; -webkit-appearance: none; width: 14px; height: 14px; border: 1.5px solid var(--input-border); border-radius: 3px; background: var(--bg); cursor: pointer; position: relative; flex-shrink: 0; }
+  .legend-cb:checked, #select-all-cb:checked { background: #4E79A7; border-color: #4E79A7; }
+  .legend-cb:checked::after, #select-all-cb:checked::after { content: ''; position: absolute; left: 3.5px; top: 1px; width: 4px; height: 7px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  #select-all-cb:indeterminate { background: #4E79A7; border-color: #4E79A7; }
+  #select-all-cb:indeterminate::after { content: ''; position: absolute; left: 2px; top: 5px; width: 8px; height: 2px; background: #fff; border: none; transform: none; }
+  #theme-wrap { display: flex; gap: 4px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  #theme-wrap button { flex: 1; background: var(--bg); color: var(--text-2); border: 1px solid var(--input-border); border-radius: 4px; padding: 3px 0; font-size: 11px; cursor: pointer; }
+  #theme-wrap button:hover { color: var(--text); }
+  #theme-wrap button[aria-pressed="true"] { background: #4E79A7; border-color: #4E79A7; color: #fff; }
+</style>
+<script id="graphify-theme-init">
+// Apply the saved theme before first paint (#3894). No saved choice keeps the
+// historical dark look; "system" follows prefers-color-scheme.
+(function () {
+  var pref = null;
+  try { pref = localStorage.getItem('graphify-theme'); } catch (e) {}
+  var t = pref === 'light' ? 'light'
+    : pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light'
+    : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+</head>
+<body>
+<div id="graph"></div>
+<div id="sidebar">
+  <div id="theme-wrap" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="light">Light</button>
+    <button type="button" data-theme-choice="dark">Dark</button>
+    <button type="button" data-theme-choice="system">System</button>
+  </div>
+  <div id="search-wrap">
+    <input id="search" type="text" placeholder="Search nodes..." autocomplete="off">
+    <div id="search-results"></div>
+  </div>
+  <div id="info-panel">
+    <h3>Node Info</h3>
+    <div id="info-content"><span class="empty">Click a node to inspect it</span></div>
+  </div>
+  <div id="legend-wrap">
+    <h3>Communities</h3>
+    <div id="legend-controls">
+      <label><input type="checkbox" id="select-all-cb" checked onchange="toggleAllCommunities(!this.checked)">Select All</label>
+    </div>
+    <div id="legend"></div>
+  </div>
+  <div id="stats">59 nodes &middot; 66 edges &middot; 7 communities</div>
+</div>
+<script>
+const RAW_NODES = [{"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_documento_principal", "label": "MTC-MAN-SGGP-2014 (Manual de Carreteras: Suelos y Pavimentos, R.D. N\u00b0 10-2014-MTC/14)", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 18.6, "font": {"size": 12, "color": "#ffffff"}, "title": "MTC-MAN-SGGP-2014 (Manual de Carreteras: Suelos y Pavimentos, R.D. N\u00b0 10-2014-MTC/14)", "community": 2, "community_name": "Semirr\u00edgidos, Materiales y Ecuaci\u00f3n R\u00edgido (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "document", "degree": 2}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap02_ambito_aplicacion", "label": "Cap\u00edtulo II: \u00c1mbito de Aplicaci\u00f3n (SINAC, tope 30M EE y CBR >= 6%)", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Cap\u00edtulo II: \u00c1mbito de Aplicaci\u00f3n (SINAC, tope 30M EE y CBR >= 6%)", "community": 2, "community_name": "Semirr\u00edgidos, Materiales y Ecuaci\u00f3n R\u00edgido (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "rationale", "degree": 1}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap04_suelos", "label": "Cap\u00edtulo IV: Suelos y Caracterizaci\u00f3n de la Subrasante", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 18.6, "font": {"size": 12, "color": "#ffffff"}, "title": "Cap\u00edtulo IV: Suelos y Caracterizaci\u00f3n de la Subrasante", "community": 5, "community_name": "Subrasante, CBR y M\u00f3dulo Resiliente (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "document", "degree": 2}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_cuadro_4_11_subrasante_s0_s5", "label": "Cuadro 4.11 / 12.4: Categor\u00edas de Subrasante S0 a S5 seg\u00fan CBR", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 22.9, "font": {"size": 12, "color": "#ffffff"}, "title": "Cuadro 4.11 / 12.4: Categor\u00edas de Subrasante S0 a S5 seg\u00fan CBR", "community": 5, "community_name": "Subrasante, CBR y M\u00f3dulo Resiliente (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "concept", "degree": 3}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_ecuacion_mr_cbr_trrl", "label": "Correlaci\u00f3n M\u00f3dulo Resiliente MR = 2555 * CBR^0.64 (Cuadro 12.5, TRRL)", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Correlaci\u00f3n M\u00f3dulo Resiliente MR = 2555 * CBR^0.64 (Cuadro 12.5, TRRL)", "community": 5, "community_name": "Subrasante, CBR y M\u00f3dulo Resiliente (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "concept", "degree": 1}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap06_trafico_vial", "label": "Cap\u00edtulo VI: Tr\u00e1fico Vial y Ejes Equivalentes (EE 8.2 t)", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 22.9, "font": {"size": 12, "color": "#ffffff"}, "title": "Cap\u00edtulo VI: Tr\u00e1fico Vial y Ejes Equivalentes (EE 8.2 t)", "community": 1, "community_name": "Tr\u00e1fico, Flexibles, R\u00edgidos e IRI (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "document", "degree": 3}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_cuadro_6_1_fd_fc", "label": "Cuadro 6.1: Factores de Distribuci\u00f3n Direccional (Fd) y de Carril (Fc)", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Cuadro 6.1: Factores de Distribuci\u00f3n Direccional (Fd) y de Carril (Fc)", "community": 1, "community_name": "Tr\u00e1fico, Flexibles, R\u00edgidos e IRI (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "concept", "degree": 1}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_cuadros_6_3_6_4_ee", "label": "Cuadros 6.3 y 6.4: Ecuaciones de Factores de Equivalencia de Carga por Eje (EE)", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Cuadros 6.3 y 6.4: Ecuaciones de Factores de Equivalencia de Carga por Eje (EE)", "community": 1, "community_name": "Tr\u00e1fico, Flexibles, R\u00edgidos e IRI (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "concept", "degree": 1}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_cuadro_6_15_trafico_tp", "label": "Cuadro 6.15: Clasificaci\u00f3n de Tr\u00e1fico Pesado Tp0 a Tp15 (EE acumulados)", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 22.9, "font": {"size": 12, "color": "#ffffff"}, "title": "Cuadro 6.15: Clasificaci\u00f3n de Tr\u00e1fico Pesado Tp0 a Tp15 (EE acumulados)", "community": 1, "community_name": "Tr\u00e1fico, Flexibles, R\u00edgidos e IRI (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "concept", "degree": 3}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap09_estabilizacion", "label": "Cap\u00edtulo IX: Estabilizaci\u00f3n de Suelos (CBR \u003c 6%, Sustituci\u00f3n, Cal, Cemento, Asfalto, Geosint\u00e9ticos)", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Cap\u00edtulo IX: Estabilizaci\u00f3n de Suelos (CBR \u003c 6%, Sustituci\u00f3n, Cal, Cemento, Asfalto, Geosint\u00e9ticos)", "community": 5, "community_name": "Subrasante, CBR y M\u00f3dulo Resiliente (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "document", "degree": 1}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap10_materiales", "label": "Cap\u00edtulo X: Materiales para Pavimento (CBR Subbase >= 40%, Base >= 80%/100%)", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Cap\u00edtulo X: Materiales para Pavimento (CBR Subbase >= 40%, Base >= 80%/100%)", "community": 2, "community_name": "Semirr\u00edgidos, Materiales y Ecuaci\u00f3n R\u00edgido (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "document", "degree": 1}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap11_afirmados", "label": "Cap\u00edtulo XI: Afirmados (Ecuaci\u00f3n NAASRA, hasta 300,000 EE)", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Cap\u00edtulo XI: Afirmados (Ecuaci\u00f3n NAASRA, hasta 300,000 EE)", "community": 1, "community_name": "Tr\u00e1fico, Flexibles, R\u00edgidos e IRI (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "concept", "degree": 1}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap12_pavimentos_flexibles", "label": "Cap\u00edtulo XII: Pavimentos Flexibles (AASHTO 93, Cat\u00e1logos, Bermas y Refuerzos)", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 35.7, "font": {"size": 12, "color": "#ffffff"}, "title": "Cap\u00edtulo XII: Pavimentos Flexibles (AASHTO 93, Cat\u00e1logos, Bermas y Refuerzos)", "community": 1, "community_name": "Tr\u00e1fico, Flexibles, R\u00edgidos e IRI (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "document", "degree": 6}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_parametros_aashto_flexible", "label": "Par\u00e1metros AASHTO 93 Flexible: Confiabilidad R/ZR (Cuadros 12.6-12.9), S0=0.45, PSI (Cuadros 12.10-12.12), Drenaje mi (Cuadro 12.15)", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 18.6, "font": {"size": 12, "color": "#ffffff"}, "title": "Par\u00e1metros AASHTO 93 Flexible: Confiabilidad R/ZR (Cuadros 12.6-12.9), S0=0.45, PSI (Cuadros 12.10-12.12), Drenaje mi (Cuadro 12.15)", "community": 2, "community_name": "Semirr\u00edgidos, Materiales y Ecuaci\u00f3n R\u00edgido (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "concept", "degree": 2}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_cuadro_12_13_coeficientes_ai", "label": "Cuadro 12.13: Coeficientes Estructurales ai (/cm) y Cuadro 12.17 Espesores M\u00ednimos", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Cuadro 12.13: Coeficientes Estructurales ai (/cm) y Cuadro 12.17 Espesores M\u00ednimos", "community": 1, "community_name": "Tr\u00e1fico, Flexibles, R\u00edgidos e IRI (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "concept", "degree": 1}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_cuadro_12_16_catalogo_sn", "label": "Cuadro 12.16: Cat\u00e1logo de N\u00fameros Estructurales Requeridos (SN) Flexibles 20 a\u00f1os", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 18.6, "font": {"size": 12, "color": "#ffffff"}, "title": "Cuadro 12.16: Cat\u00e1logo de N\u00fameros Estructurales Requeridos (SN) Flexibles 20 a\u00f1os", "community": 1, "community_name": "Tr\u00e1fico, Flexibles, R\u00edgidos e IRI (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "concept", "degree": 2}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_ecuacion_conrevial_refuerzo", "label": "Ecuaci\u00f3n CONREVIAL de Deflexi\u00f3n Admisible Dadm = (1.15 / N)^0.25", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Ecuaci\u00f3n CONREVIAL de Deflexi\u00f3n Admisible Dadm = (1.15 / N)^0.25", "community": 1, "community_name": "Tr\u00e1fico, Flexibles, R\u00edgidos e IRI (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "concept", "degree": 1}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap13_pavimentos_semirrigidos", "label": "Cap\u00edtulo XIII: Pavimentos Semirr\u00edgidos (Bases Tratadas con Asfalto, Cemento y Cal)", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 18.6, "font": {"size": 12, "color": "#ffffff"}, "title": "Cap\u00edtulo XIII: Pavimentos Semirr\u00edgidos (Bases Tratadas con Asfalto, Cemento y Cal)", "community": 2, "community_name": "Semirr\u00edgidos, Materiales y Ecuaci\u00f3n R\u00edgido (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "document", "degree": 2}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_pavimento_adoquinado_icpi", "label": "Numeral 13.4: Pavimento Semirr\u00edgido con Adoquines de Concreto (M\u00e9todo ICPI, \u003c= 15M EE)", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 22.9, "font": {"size": 12, "color": "#ffffff"}, "title": "Numeral 13.4: Pavimento Semirr\u00edgido con Adoquines de Concreto (M\u00e9todo ICPI, \u003c= 15M EE)", "community": 2, "community_name": "Semirr\u00edgidos, Materiales y Ecuaci\u00f3n R\u00edgido (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "concept", "degree": 3}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap14_pavimentos_rigidos", "label": "Cap\u00edtulo XIV: Pavimentos R\u00edgidos (Concreto Simple con Juntas, AASHTO 93 SI)", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 27.1, "font": {"size": 12, "color": "#ffffff"}, "title": "Cap\u00edtulo XIV: Pavimentos R\u00edgidos (Concreto Simple con Juntas, AASHTO 93 SI)", "community": 1, "community_name": "Tr\u00e1fico, Flexibles, R\u00edgidos e IRI (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "document", "degree": 4}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_ecuacion_rigido_kc_mr_ec", "label": "Ecuaci\u00f3n AASHTO 93 R\u00edgido (SI), M\u00f3dulo Combinado Kc, Mr (Cuadro 14.7), Ec (ACI), J (Cuadro 14.10), Cd (Cuadro 14.9)", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 22.9, "font": {"size": 12, "color": "#ffffff"}, "title": "Ecuaci\u00f3n AASHTO 93 R\u00edgido (SI), M\u00f3dulo Combinado Kc, Mr (Cuadro 14.7), Ec (ACI), J (Cuadro 14.10), Cd (Cuadro 14.9)", "community": 2, "community_name": "Semirr\u00edgidos, Materiales y Ecuaci\u00f3n R\u00edgido (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "concept", "degree": 3}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_juntas_dowels_amarre", "label": "Numeral 14.3: Dise\u00f1o de Juntas (Cuadro 14.11), Pasadores/Dowels (Cuadro 14.12) y Barras de Amarre (Cuadro 14.13)", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Numeral 14.3: Dise\u00f1o de Juntas (Cuadro 14.11), Pasadores/Dowels (Cuadro 14.12) y Barras de Amarre (Cuadro 14.13)", "community": 1, "community_name": "Tr\u00e1fico, Flexibles, R\u00edgidos e IRI (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "concept", "degree": 1}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap16_comportamiento_hdm", "label": "Cap\u00edtulo XVI: Comportamiento de Pavimentos, Niveles de Servicio IRI y Verificaci\u00f3n HDM-III / HDM-4", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 22.9, "font": {"size": 12, "color": "#ffffff"}, "title": "Cap\u00edtulo XVI: Comportamiento de Pavimentos, Niveles de Servicio IRI y Verificaci\u00f3n HDM-III / HDM-4", "community": 1, "community_name": "Tr\u00e1fico, Flexibles, R\u00edgidos e IRI (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "document", "degree": 3}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_ref_aashto_93", "label": "Referencia Externa: AASHTO Guide for Design of Pavement Structures (1993)", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 22.9, "font": {"size": 12, "color": "#ffffff"}, "title": "Referencia Externa: AASHTO Guide for Design of Pavement Structures (1993)", "community": 2, "community_name": "Semirr\u00edgidos, Materiales y Ecuaci\u00f3n R\u00edgido (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "document", "degree": 3}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_ref_eg_mtc", "label": "Referencia Externa: Manual de Carreteras EG (Especificaciones T\u00e9cnicas Generales para Construcci\u00f3n, Secc. 301, 402, 403, 438, 440)", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 18.6, "font": {"size": 12, "color": "#ffffff"}, "title": "Referencia Externa: Manual de Carreteras EG (Especificaciones T\u00e9cnicas Generales para Construcci\u00f3n, Secc. 301, 402, 403, 438, 440)", "community": 2, "community_name": "Semirr\u00edgidos, Materiales y Ecuaci\u00f3n R\u00edgido (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "document", "degree": 2}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_ref_dg_mtc", "label": "Referencia Externa: Manual de Dise\u00f1o Geom\u00e9trico de Carreteras (DG) y R.D. 037-2008-MTC/14", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Referencia Externa: Manual de Dise\u00f1o Geom\u00e9trico de Carreteras (DG) y R.D. 037-2008-MTC/14", "community": 5, "community_name": "Subrasante, CBR y M\u00f3dulo Resiliente (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "document", "degree": 1}, {"id": "mtc_man_sggp_2014_mtc_man_sggp_2014_ref_icpi_pca_aci", "label": "Referencias Externas: ICPI (Adoquines), PCA 1971 (Correlaci\u00f3n K-CBR) y ACI 363 (Mr y Ec)", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 18.6, "font": {"size": 12, "color": "#ffffff"}, "title": "Referencias Externas: ICPI (Adoquines), PCA 1971 (Correlaci\u00f3n K-CBR) y ACI 363 (Mr y Ec)", "community": 2, "community_name": "Semirr\u00edgidos, Materiales y Ecuaci\u00f3n R\u00edgido (SGGP-2014)", "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "file_type": "document", "degree": 2}, {"id": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_norma_ce_010", "label": "Norma CE.010 Pavimentos Urbanos (D.S. N\u00b0 010-2010-VIVIENDA)", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 40.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Norma CE.010 Pavimentos Urbanos (D.S. N\u00b0 010-2010-VIVIENDA)", "community": 4, "community_name": "Marco Urbano, V\u00edas y EMS (CE.010)", "source_file": "CE.010 Pavimentos Urbanos DS N\u00b0 010-2010/CE.010 Pavimentos Urbanos DS N\u00b0 010-2010.md", "file_type": "document", "degree": 7}, {"id": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_clasificacion_vias_urbanas", "label": "Clasificaci\u00f3n de V\u00edas Urbanas (Expresas, Arteriales, Colectoras, Locales)", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 22.9, "font": {"size": 12, "color": "#ffffff"}, "title": "Clasificaci\u00f3n de V\u00edas Urbanas (Expresas, Arteriales, Colectoras, Locales)", "community": 4, "community_name": "Marco Urbano, V\u00edas y EMS (CE.010)", "source_file": "CE.010 Pavimentos Urbanos DS N\u00b0 010-2010/CE.010 Pavimentos Urbanos DS N\u00b0 010-2010.md", "file_type": "concept", "degree": 3}, {"id": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_ems_exploracion_y_cbr", "label": "EMS, Puntos de Investigaci\u00f3n (Tabla 2) y Ensayos CBR", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 22.9, "font": {"size": 12, "color": "#ffffff"}, "title": "EMS, Puntos de Investigaci\u00f3n (Tabla 2) y Ensayos CBR", "community": 4, "community_name": "Marco Urbano, V\u00edas y EMS (CE.010)", "source_file": "CE.010 Pavimentos Urbanos DS N\u00b0 010-2010/CE.010 Pavimentos Urbanos DS N\u00b0 010-2010.md", "file_type": "concept", "degree": 3}, {"id": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_subrasante_y_drenaje", "label": "Requisitos de Subrasante, Estabilizaci\u00f3n y Drenaje Urbano (Cd, mi, Bombeo \u22651.5%)", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 18.6, "font": {"size": 12, "color": "#ffffff"}, "title": "Requisitos de Subrasante, Estabilizaci\u00f3n y Drenaje Urbano (Cd, mi, Bombeo \u22651.5%)", "community": 4, "community_name": "Marco Urbano, V\u00edas y EMS (CE.010)", "source_file": "CE.010 Pavimentos Urbanos DS N\u00b0 010-2010/CE.010 Pavimentos Urbanos DS N\u00b0 010-2010.md", "file_type": "concept", "degree": 2}, {"id": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_parametros_diseno_urbano", "label": "Par\u00e1metros de Dise\u00f1o Urbano (M\u00e9todos AASHTO-93/PCA/IA, R, po, pt, Per\u00edodo de Dise\u00f1o)", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 27.1, "font": {"size": 12, "color": "#ffffff"}, "title": "Par\u00e1metros de Dise\u00f1o Urbano (M\u00e9todos AASHTO-93/PCA/IA, R, po, pt, Per\u00edodo de Dise\u00f1o)", "community": 3, "community_name": "Adoquinados, Juntas y Bases Urbanas (CE.010)", "source_file": "CE.010 Pavimentos Urbanos DS N\u00b0 010-2010/CE.010 Pavimentos Urbanos DS N\u00b0 010-2010.md", "file_type": "concept", "degree": 4}, {"id": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_tabla_30_requisitos_minimos", "label": "Tabla 30 \u2014 Requisitos M\u00ednimos Estructurales por Tipo de Pavimento y V\u00eda", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 31.4, "font": {"size": 12, "color": "#ffffff"}, "title": "Tabla 30 \u2014 Requisitos M\u00ednimos Estructurales por Tipo de Pavimento y V\u00eda", "community": 3, "community_name": "Adoquinados, Juntas y Bases Urbanas (CE.010)", "source_file": "CE.010 Pavimentos Urbanos DS N\u00b0 010-2010/CE.010 Pavimentos Urbanos DS N\u00b0 010-2010.md", "file_type": "concept", "degree": 5}, {"id": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_pavimento_flexible_urbano", "label": "Pavimento Flexible Urbano (Asf\u00e1ltico \u2014 Cap. 3, Tabla 30, Anexos B y C)", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 22.9, "font": {"size": 12, "color": "#ffffff"}, "title": "Pavimento Flexible Urbano (Asf\u00e1ltico \u2014 Cap. 3, Tabla 30, Anexos B y C)", "community": 3, "community_name": "Adoquinados, Juntas y Bases Urbanas (CE.010)", "source_file": "CE.010 Pavimentos Urbanos DS N\u00b0 010-2010/CE.010 Pavimentos Urbanos DS N\u00b0 010-2010.md", "file_type": "concept", "degree": 3}, {"id": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_pavimento_rigido_urbano", "label": "Pavimento R\u00edgido Urbano (Concreto Hidr\u00e1ulico \u2014 Cap. 3, Tabla 30, Anexos D y E)", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 22.9, "font": {"size": 12, "color": "#ffffff"}, "title": "Pavimento R\u00edgido Urbano (Concreto Hidr\u00e1ulico \u2014 Cap. 3, Tabla 30, Anexos D y E)", "community": 3, "community_name": "Adoquinados, Juntas y Bases Urbanas (CE.010)", "source_file": "CE.010 Pavimentos Urbanos DS N\u00b0 010-2010/CE.010 Pavimentos Urbanos DS N\u00b0 010-2010.md", "file_type": "concept", "degree": 3}, {"id": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_juntas_y_dowels_rigido", "label": "Juntas (Longitudinales, Transversales, Aislamiento), Sardineles Integrales y Dowels", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 18.6, "font": {"size": 12, "color": "#ffffff"}, "title": "Juntas (Longitudinales, Transversales, Aislamiento), Sardineles Integrales y Dowels", "community": 3, "community_name": "Adoquinados, Juntas y Bases Urbanas (CE.010)", "source_file": "CE.010 Pavimentos Urbanos DS N\u00b0 010-2010/CE.010 Pavimentos Urbanos DS N\u00b0 010-2010.md", "file_type": "concept", "degree": 2}, {"id": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_pavimento_adoquinado_urbano", "label": "Pavimento Adoquinado Urbano (Bloques Intertrabados \u2014 Tablas 19-22, 30, Anexos F y G)", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 22.9, "font": {"size": 12, "color": "#ffffff"}, "title": "Pavimento Adoquinado Urbano (Bloques Intertrabados \u2014 Tablas 19-22, 30, Anexos F y G)", "community": 3, "community_name": "Adoquinados, Juntas y Bases Urbanas (CE.010)", "source_file": "CE.010 Pavimentos Urbanos DS N\u00b0 010-2010/CE.010 Pavimentos Urbanos DS N\u00b0 010-2010.md", "file_type": "concept", "degree": 3}, {"id": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_bases_estabilizadas_semirrigido", "label": "Bases Estabilizadas (Asfalto/Cemento/Cal) y Pavimentos Semi-Flexibles", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 18.6, "font": {"size": 12, "color": "#ffffff"}, "title": "Bases Estabilizadas (Asfalto/Cemento/Cal) y Pavimentos Semi-Flexibles", "community": 3, "community_name": "Adoquinados, Juntas y Bases Urbanas (CE.010)", "source_file": "CE.010 Pavimentos Urbanos DS N\u00b0 010-2010/CE.010 Pavimentos Urbanos DS N\u00b0 010-2010.md", "file_type": "concept", "degree": 2}, {"id": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_pavimentos_especiales", "label": "Pavimentos Especiales (Aceras, Pasajes Peatonales, Ciclov\u00edas \u2014 Tabla 31)", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Pavimentos Especiales (Aceras, Pasajes Peatonales, Ciclov\u00edas \u2014 Tabla 31)", "community": 4, "community_name": "Marco Urbano, V\u00edas y EMS (CE.010)", "source_file": "CE.010 Pavimentos Urbanos DS N\u00b0 010-2010/CE.010 Pavimentos Urbanos DS N\u00b0 010-2010.md", "file_type": "concept", "degree": 1}, {"id": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_rotura_reposicion_mantenimiento", "label": "Rotura, Reposici\u00f3n de Servicios P\u00fablicos y Mantenimiento Vial Urbano (Caps. 5 y 6)", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Rotura, Reposici\u00f3n de Servicios P\u00fablicos y Mantenimiento Vial Urbano (Caps. 5 y 6)", "community": 4, "community_name": "Marco Urbano, V\u00edas y EMS (CE.010)", "source_file": "CE.010 Pavimentos Urbanos DS N\u00b0 010-2010/CE.010 Pavimentos Urbanos DS N\u00b0 010-2010.md", "file_type": "concept", "degree": 1}, {"id": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_referencias_mtc_eg_y_ensayos", "label": "Referencias MTC (EG-2000 / Vigentes, Manual de Ensayos MTC E, RNV)", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Referencias MTC (EG-2000 / Vigentes, Manual de Ensayos MTC E, RNV)", "community": 4, "community_name": "Marco Urbano, V\u00edas y EMS (CE.010)", "source_file": "CE.010 Pavimentos Urbanos DS N\u00b0 010-2010/CE.010 Pavimentos Urbanos DS N\u00b0 010-2010.md", "file_type": "document", "degree": 1}, {"id": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_referencias_aashto_pca_ia_ntp", "label": "Referencias AASHTO 93, PCA/ACPA, Instituto del Asfalto (IS-91/MS-1), NTP y E.060", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Referencias AASHTO 93, PCA/ACPA, Instituto del Asfalto (IS-91/MS-1), NTP y E.060", "community": 4, "community_name": "Marco Urbano, V\u00edas y EMS (CE.010)", "source_file": "CE.010 Pavimentos Urbanos DS N\u00b0 010-2010/CE.010 Pavimentos Urbanos DS N\u00b0 010-2010.md", "file_type": "document", "degree": 1}, {"id": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_criterio_conversion_full_depth", "label": "Criterio de Conversi\u00f3n Full-Depth IS-91 a Multicapa mediante SN AASHTO 93", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Criterio de Conversi\u00f3n Full-Depth IS-91 a Multicapa mediante SN AASHTO 93", "community": 3, "community_name": "Adoquinados, Juntas y Bases Urbanas (CE.010)", "source_file": "CE.010 Pavimentos Urbanos DS N\u00b0 010-2010/CE.010 Pavimentos Urbanos DS N\u00b0 010-2010.md", "file_type": "rationale", "degree": 1}, {"id": "mtc_dg_2018_mtc_dg_2018_manual", "label": "Manual de Carreteras: Dise\u00f1o Geom\u00e9trico DG-2018", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 27.1, "font": {"size": 12, "color": "#ffffff"}, "title": "Manual de Carreteras: Dise\u00f1o Geom\u00e9trico DG-2018", "community": 0, "community_name": "Geometr\u00eda Vial y Bermas (DG-2018)", "source_file": "MTC-DG-2018/MTC-DG-2018.md", "file_type": "document", "degree": 4}, {"id": "mtc_dg_2018_mtc_dg_2018_clasificacion_demanda", "label": "Clasificaci\u00f3n por Demanda (Secci\u00f3n 101: Autopistas 1ra/2da, Carreteras 1ra/2da/3ra, Trochas)", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 27.1, "font": {"size": 12, "color": "#ffffff"}, "title": "Clasificaci\u00f3n por Demanda (Secci\u00f3n 101: Autopistas 1ra/2da, Carreteras 1ra/2da/3ra, Trochas)", "community": 0, "community_name": "Geometr\u00eda Vial y Bermas (DG-2018)", "source_file": "MTC-DG-2018/MTC-DG-2018.md", "file_type": "concept", "degree": 4}, {"id": "mtc_dg_2018_mtc_dg_2018_clasificacion_orografia", "label": "Clasificaci\u00f3n por Orograf\u00eda (Secci\u00f3n 102: Tipos 1 Plano, 2 Ondulado, 3 Accidentado, 4 Escarpado)", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 18.6, "font": {"size": 12, "color": "#ffffff"}, "title": "Clasificaci\u00f3n por Orograf\u00eda (Secci\u00f3n 102: Tipos 1 Plano, 2 Ondulado, 3 Accidentado, 4 Escarpado)", "community": 0, "community_name": "Geometr\u00eda Vial y Bermas (DG-2018)", "source_file": "MTC-DG-2018/MTC-DG-2018.md", "file_type": "concept", "degree": 2}, {"id": "mtc_dg_2018_mtc_dg_2018_regla_pavimentacion_tercera_clase", "label": "Regla 101.05: Carreteras de Tercera Clase pavimentadas deben cumplir geometr\u00eda de Segunda Clase", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Regla 101.05: Carreteras de Tercera Clase pavimentadas deben cumplir geometr\u00eda de Segunda Clase", "community": 0, "community_name": "Geometr\u00eda Vial y Bermas (DG-2018)", "source_file": "MTC-DG-2018/MTC-DG-2018.md", "file_type": "rationale", "degree": 1}, {"id": "mtc_dg_2018_mtc_dg_2018_transito_imda_y_crecimiento", "label": "Caracter\u00edsticas del Tr\u00e1nsito: IMDA, VHD y Per\u00edodo de Dise\u00f1o de 20 a\u00f1os (Secci\u00f3n 203)", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Caracter\u00edsticas del Tr\u00e1nsito: IMDA, VHD y Per\u00edodo de Dise\u00f1o de 20 a\u00f1os (Secci\u00f3n 203)", "community": 0, "community_name": "Geometr\u00eda Vial y Bermas (DG-2018)", "source_file": "MTC-DG-2018/MTC-DG-2018.md", "file_type": "concept", "degree": 1}, {"id": "mtc_dg_2018_mtc_dg_2018_velocidad_diseno", "label": "Velocidad de Dise\u00f1o del Tramo Homog\u00e9neo (Secci\u00f3n 204 / Tabla 204.01)", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 27.1, "font": {"size": 12, "color": "#ffffff"}, "title": "Velocidad de Dise\u00f1o del Tramo Homog\u00e9neo (Secci\u00f3n 204 / Tabla 204.01)", "community": 0, "community_name": "Geometr\u00eda Vial y Bermas (DG-2018)", "source_file": "MTC-DG-2018/MTC-DG-2018.md", "file_type": "concept", "degree": 4}, {"id": "mtc_dg_2018_mtc_dg_2018_ancho_calzada_carriles", "label": "Ancho M\u00ednimo de Calzada en Tangente y Carriles (304.03 / Tabla 304.01)", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 18.6, "font": {"size": 12, "color": "#ffffff"}, "title": "Ancho M\u00ednimo de Calzada en Tangente y Carriles (304.03 / Tabla 304.01)", "community": 0, "community_name": "Geometr\u00eda Vial y Bermas (DG-2018)", "source_file": "MTC-DG-2018/MTC-DG-2018.md", "file_type": "concept", "degree": 2}, {"id": "mtc_dg_2018_mtc_dg_2018_bermas", "label": "Bermas: Ancho M\u00ednimo, Confinamiento y Estructura (304.04 / Tabla 304.02)", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 31.4, "font": {"size": 12, "color": "#ffffff"}, "title": "Bermas: Ancho M\u00ednimo, Confinamiento y Estructura (304.04 / Tabla 304.02)", "community": 0, "community_name": "Geometr\u00eda Vial y Bermas (DG-2018)", "source_file": "MTC-DG-2018/MTC-DG-2018.md", "file_type": "concept", "degree": 5}, {"id": "mtc_dg_2018_mtc_dg_2018_inclinacion_bermas_y_sac", "label": "Inclinaci\u00f3n Transversal de Bermas (Figura 304.03) y Sobreancho de Compactaci\u00f3n s.a.c. >= 0.5 m", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Inclinaci\u00f3n Transversal de Bermas (Figura 304.03) y Sobreancho de Compactaci\u00f3n s.a.c. >= 0.5 m", "community": 0, "community_name": "Geometr\u00eda Vial y Bermas (DG-2018)", "source_file": "MTC-DG-2018/MTC-DG-2018.md", "file_type": "rationale", "degree": 1}, {"id": "mtc_dg_2018_mtc_dg_2018_bombeo", "label": "Bombeo Transversal de la Calzada (304.05 / Tabla 304.03)", "color": {"background": "#B07AA1", "border": "#B07AA1", "highlight": {"background": "#ffffff", "border": "#B07AA1"}}, "size": 18.6, "font": {"size": 12, "color": "#ffffff"}, "title": "Bombeo Transversal de la Calzada (304.05 / Tabla 304.03)", "community": 6, "community_name": "Bombeo, Cunetas y Drenaje Vial (DG-2018)", "source_file": "MTC-DG-2018/MTC-DG-2018.md", "file_type": "concept", "degree": 2}, {"id": "mtc_dg_2018_mtc_dg_2018_peralte_y_pendiente_minima", "label": "Peralte (304.06) y Pendiente Longitudinal M\u00ednima de Drenaje 0.5% (303.03.01)", "color": {"background": "#B07AA1", "border": "#B07AA1", "highlight": {"background": "#ffffff", "border": "#B07AA1"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Peralte (304.06) y Pendiente Longitudinal M\u00ednima de Drenaje 0.5% (303.03.01)", "community": 6, "community_name": "Bombeo, Cunetas y Drenaje Vial (DG-2018)", "source_file": "MTC-DG-2018/MTC-DG-2018.md", "file_type": "concept", "degree": 1}, {"id": "mtc_dg_2018_mtc_dg_2018_cunetas_y_drenaje", "label": "Cunetas (304.11: 0.2% rev / 0.5% sin rev), Subdrenaje y Protecci\u00f3n del Pavimento (201.06.02, Anexo I)", "color": {"background": "#B07AA1", "border": "#B07AA1", "highlight": {"background": "#ffffff", "border": "#B07AA1"}}, "size": 18.6, "font": {"size": 12, "color": "#ffffff"}, "title": "Cunetas (304.11: 0.2% rev / 0.5% sin rev), Subdrenaje y Protecci\u00f3n del Pavimento (201.06.02, Anexo I)", "community": 6, "community_name": "Bombeo, Cunetas y Drenaje Vial (DG-2018)", "source_file": "MTC-DG-2018/MTC-DG-2018.md", "file_type": "concept", "degree": 2}, {"id": "mtc_dg_2018_mtc_dg_2018_taludes_y_ensanches", "label": "Taludes de Corte/Relleno (304.10 / Tablas 304.10-304.11) y Ensanches de Plataforma (304.12.03 / Tabla 304.12)", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Taludes de Corte/Relleno (304.10 / Tablas 304.10-304.11) y Ensanches de Plataforma (304.12.03 / Tabla 304.12)", "community": 0, "community_name": "Geometr\u00eda Vial y Bermas (DG-2018)", "source_file": "MTC-DG-2018/MTC-DG-2018.md", "file_type": "concept", "degree": 1}, {"id": "mtc_dg_2018_mtc_dg_2018_ref_suelos_y_pavimentos", "label": "Referencia Obligatoria: Manual de Carreteras Secci\u00f3n Suelos y Pavimentos (MTC-SGGP-2014)", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 18.6, "font": {"size": 12, "color": "#ffffff"}, "title": "Referencia Obligatoria: Manual de Carreteras Secci\u00f3n Suelos y Pavimentos (MTC-SGGP-2014)", "community": 0, "community_name": "Geometr\u00eda Vial y Bermas (DG-2018)", "source_file": "MTC-DG-2018/MTC-DG-2018.md", "file_type": "document", "degree": 2}, {"id": "mtc_dg_2018_mtc_dg_2018_ref_hidrologia_drenaje", "label": "Referencia Obligatoria: Manual de Carreteras Hidrolog\u00eda, Hidr\u00e1ulica y Drenaje", "color": {"background": "#B07AA1", "border": "#B07AA1", "highlight": {"background": "#ffffff", "border": "#B07AA1"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Referencia Obligatoria: Manual de Carreteras Hidrolog\u00eda, Hidr\u00e1ulica y Drenaje", "community": 6, "community_name": "Bombeo, Cunetas y Drenaje Vial (DG-2018)", "source_file": "MTC-DG-2018/MTC-DG-2018.md", "file_type": "document", "degree": 1}, {"id": "mtc_dg_2018_mtc_dg_2018_ref_aashto", "label": "Referencias AASHTO (Veh\u00edculos de dise\u00f1o, Visibilidad de parada Cap. 3 y Adelantamiento AASHTO 2004)", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 14.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Referencias AASHTO (Veh\u00edculos de dise\u00f1o, Visibilidad de parada Cap. 3 y Adelantamiento AASHTO 2004)", "community": 0, "community_name": "Geometr\u00eda Vial y Bermas (DG-2018)", "source_file": "MTC-DG-2018/MTC-DG-2018.md", "file_type": "document", "degree": 1}];
+const RAW_EDGES = [{"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_documento_principal", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap02_ambito_aplicacion", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_documento_principal", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_ref_aashto_93", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap04_suelos", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_cuadro_4_11_subrasante_s0_s5", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap04_suelos", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_ref_dg_mtc", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cuadro_4_11_subrasante_s0_s5", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap09_estabilizacion", "label": "rationale_for", "title": "rationale_for [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cuadro_4_11_subrasante_s0_s5", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_ecuacion_mr_cbr_trrl", "label": "shares_data_with", "title": "shares_data_with [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap06_trafico_vial", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_cuadro_6_15_trafico_tp", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap06_trafico_vial", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_cuadro_6_1_fd_fc", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap06_trafico_vial", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_cuadros_6_3_6_4_ee", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cuadro_6_15_trafico_tp", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap14_pavimentos_rigidos", "label": "shares_data_with", "title": "shares_data_with [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cuadro_6_15_trafico_tp", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_cuadro_12_16_catalogo_sn", "label": "shares_data_with", "title": "shares_data_with [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap10_materiales", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_ref_eg_mtc", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap16_comportamiento_hdm", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap11_afirmados", "label": "conceptually_related_to", "title": "conceptually_related_to [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap12_pavimentos_flexibles", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_cuadro_12_13_coeficientes_ai", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap12_pavimentos_flexibles", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_cuadro_12_16_catalogo_sn", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap12_pavimentos_flexibles", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_ecuacion_conrevial_refuerzo", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap12_pavimentos_flexibles", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_parametros_aashto_flexible", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap12_pavimentos_flexibles", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_ref_aashto_93", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap16_comportamiento_hdm", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap12_pavimentos_flexibles", "label": "conceptually_related_to", "title": "conceptually_related_to [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap13_pavimentos_semirrigidos", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_parametros_aashto_flexible", "label": "shares_data_with", "title": "shares_data_with [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap13_pavimentos_semirrigidos", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_pavimento_adoquinado_icpi", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_pavimento_adoquinado_icpi", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_ref_eg_mtc", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_pavimento_adoquinado_icpi", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_ref_icpi_pca_aci", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap14_pavimentos_rigidos", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_ecuacion_rigido_kc_mr_ec", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap14_pavimentos_rigidos", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_juntas_dowels_amarre", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap16_comportamiento_hdm", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_cap14_pavimentos_rigidos", "label": "conceptually_related_to", "title": "conceptually_related_to [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_ecuacion_rigido_kc_mr_ec", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_ref_aashto_93", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_man_sggp_2014_mtc_man_sggp_2014_ecuacion_rigido_kc_mr_ec", "to": "mtc_man_sggp_2014_mtc_man_sggp_2014_ref_icpi_pca_aci", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_norma_ce_010", "to": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_clasificacion_vias_urbanas", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_norma_ce_010", "to": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_ems_exploracion_y_cbr", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_norma_ce_010", "to": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_pavimentos_especiales", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_norma_ce_010", "to": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_referencias_aashto_pca_ia_ntp", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_norma_ce_010", "to": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_referencias_mtc_eg_y_ensayos", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_norma_ce_010", "to": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_rotura_reposicion_mantenimiento", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_norma_ce_010", "to": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_tabla_30_requisitos_minimos", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_clasificacion_vias_urbanas", "to": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_ems_exploracion_y_cbr", "label": "shares_data_with", "title": "shares_data_with [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_clasificacion_vias_urbanas", "to": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_tabla_30_requisitos_minimos", "label": "shares_data_with", "title": "shares_data_with [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_ems_exploracion_y_cbr", "to": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_subrasante_y_drenaje", "label": "conceptually_related_to", "title": "conceptually_related_to [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_subrasante_y_drenaje", "to": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_parametros_diseno_urbano", "label": "shares_data_with", "title": "shares_data_with [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_parametros_diseno_urbano", "to": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_pavimento_adoquinado_urbano", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_parametros_diseno_urbano", "to": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_pavimento_flexible_urbano", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_parametros_diseno_urbano", "to": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_pavimento_rigido_urbano", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_tabla_30_requisitos_minimos", "to": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_pavimento_adoquinado_urbano", "label": "shares_data_with", "title": "shares_data_with [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_tabla_30_requisitos_minimos", "to": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_pavimento_flexible_urbano", "label": "shares_data_with", "title": "shares_data_with [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_tabla_30_requisitos_minimos", "to": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_pavimento_rigido_urbano", "label": "shares_data_with", "title": "shares_data_with [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_criterio_conversion_full_depth", "to": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_pavimento_flexible_urbano", "label": "rationale_for", "title": "rationale_for [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_pavimento_rigido_urbano", "to": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_juntas_y_dowels_rigido", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_bases_estabilizadas_semirrigido", "to": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_juntas_y_dowels_rigido", "label": "conceptually_related_to", "title": "conceptually_related_to [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_pavimento_adoquinado_urbano", "to": "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_bases_estabilizadas_semirrigido", "label": "conceptually_related_to", "title": "conceptually_related_to [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_dg_2018_mtc_dg_2018_manual", "to": "mtc_dg_2018_mtc_dg_2018_clasificacion_demanda", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_dg_2018_mtc_dg_2018_manual", "to": "mtc_dg_2018_mtc_dg_2018_clasificacion_orografia", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_dg_2018_mtc_dg_2018_manual", "to": "mtc_dg_2018_mtc_dg_2018_ref_aashto", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_dg_2018_mtc_dg_2018_manual", "to": "mtc_dg_2018_mtc_dg_2018_ref_suelos_y_pavimentos", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_dg_2018_mtc_dg_2018_clasificacion_demanda", "to": "mtc_dg_2018_mtc_dg_2018_velocidad_diseno", "label": "shares_data_with", "title": "shares_data_with [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_dg_2018_mtc_dg_2018_regla_pavimentacion_tercera_clase", "to": "mtc_dg_2018_mtc_dg_2018_clasificacion_demanda", "label": "rationale_for", "title": "rationale_for [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_dg_2018_mtc_dg_2018_transito_imda_y_crecimiento", "to": "mtc_dg_2018_mtc_dg_2018_clasificacion_demanda", "label": "shares_data_with", "title": "shares_data_with [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_dg_2018_mtc_dg_2018_clasificacion_orografia", "to": "mtc_dg_2018_mtc_dg_2018_velocidad_diseno", "label": "shares_data_with", "title": "shares_data_with [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_dg_2018_mtc_dg_2018_velocidad_diseno", "to": "mtc_dg_2018_mtc_dg_2018_ancho_calzada_carriles", "label": "shares_data_with", "title": "shares_data_with [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_dg_2018_mtc_dg_2018_velocidad_diseno", "to": "mtc_dg_2018_mtc_dg_2018_bermas", "label": "shares_data_with", "title": "shares_data_with [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_dg_2018_mtc_dg_2018_bermas", "to": "mtc_dg_2018_mtc_dg_2018_ancho_calzada_carriles", "label": "conceptually_related_to", "title": "conceptually_related_to [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_dg_2018_mtc_dg_2018_bermas", "to": "mtc_dg_2018_mtc_dg_2018_ref_suelos_y_pavimentos", "label": "conceptually_related_to", "title": "conceptually_related_to [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "mtc_dg_2018_mtc_dg_2018_bermas", "to": "mtc_dg_2018_mtc_dg_2018_taludes_y_ensanches", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_dg_2018_mtc_dg_2018_inclinacion_bermas_y_sac", "to": "mtc_dg_2018_mtc_dg_2018_bermas", "label": "rationale_for", "title": "rationale_for [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_dg_2018_mtc_dg_2018_bombeo", "to": "mtc_dg_2018_mtc_dg_2018_cunetas_y_drenaje", "label": "conceptually_related_to", "title": "conceptually_related_to [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_dg_2018_mtc_dg_2018_bombeo", "to": "mtc_dg_2018_mtc_dg_2018_peralte_y_pendiente_minima", "label": "conceptually_related_to", "title": "conceptually_related_to [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "mtc_dg_2018_mtc_dg_2018_cunetas_y_drenaje", "to": "mtc_dg_2018_mtc_dg_2018_ref_hidrologia_drenaje", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}];
+const LEGEND = [{"cid": 0, "color": "#4E79A7", "label": "Geometr\u00eda Vial y Bermas (DG-2018)", "count": 12}, {"cid": 1, "color": "#F28E2B", "label": "Tr\u00e1fico, Flexibles, R\u00edgidos e IRI (SGGP-2014)", "count": 12}, {"cid": 2, "color": "#E15759", "label": "Semirr\u00edgidos, Materiales y Ecuaci\u00f3n R\u00edgido (SGGP-2014)", "count": 10}, {"cid": 3, "color": "#76B7B2", "label": "Adoquinados, Juntas y Bases Urbanas (CE.010)", "count": 8}, {"cid": 4, "color": "#59A14F", "label": "Marco Urbano, V\u00edas y EMS (CE.010)", "count": 8}, {"cid": 5, "color": "#EDC948", "label": "Subrasante, CBR y M\u00f3dulo Resiliente (SGGP-2014)", "count": 5}, {"cid": 6, "color": "#B07AA1", "label": "Bombeo, Cunetas y Drenaje Vial (DG-2018)", "count": 4}];
+
+// HTML-escape helper — prevents XSS when injecting graph data into innerHTML
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+// Build vis datasets
+const nodesDS = new vis.DataSet(RAW_NODES.map((n, i) => ({
+  id: n.id, label: n.label, color: n.color, size: n.size,
+  font: n.font, title: n.title,
+  // Fermat/golden-angle spiral seed positions (#3699): spreading nodes out
+  // before physics runs keeps avoidOverlap from computing near-zero-distance
+  // repulsion that blows the BarnesHut recursion into a stack overflow on large
+  // graphs. `i` is the map index — physics still settles small graphs identically.
+  x: 30 * Math.sqrt(i) * Math.cos(i * 2.4),
+  y: 30 * Math.sqrt(i) * Math.sin(i * 2.4),
+  community: n.community, community_name: n.community_name,
+  source_file: n.source_file, file_type: n.file_type, degree: n.degree,
+  member_count: n.member_count,
+})));
+
+const edgesDS = new vis.DataSet(RAW_EDGES.map((e, i) => ({
+  id: i, from: e.from, to: e.to,
+  label: '',
+  title: e.title,
+  dashes: e.dashes,
+  width: e.width,
+  color: e.color,
+  arrows: { to: { enabled: true, scaleFactor: 0.5 } },
+})));
+
+const container = document.getElementById('graph');
+const network = new vis.Network(container, { nodes: nodesDS, edges: edgesDS }, {
+  physics: {
+    enabled: true,
+    solver: 'forceAtlas2Based',
+    forceAtlas2Based: {
+      gravitationalConstant: -60,
+      centralGravity: 0.005,
+      springLength: 120,
+      springConstant: 0.08,
+      damping: 0.4,
+      avoidOverlap: 0.8,
+    },
+    stabilization: { iterations: 200, fit: true },
+  },
+  interaction: {
+    hover: true,
+    tooltipDelay: 100,
+    hideEdgesOnDrag: true,
+    navigationButtons: false,
+    keyboard: false,
+  },
+  nodes: { shape: 'dot', borderWidth: 1.5 },
+  edges: { smooth: { type: 'continuous', roundness: 0.2 }, selectionWidth: 3 },
+});
+
+// Theme toggle (#3894): Light / Dark / System, persisted in localStorage.
+const THEME_KEY = 'graphify-theme';
+const themeMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+let themeLabelColor = '#ffffff';  // matches the per-node font color set in Python
+function themePref() {
+  let p = null;
+  try { p = localStorage.getItem(THEME_KEY); } catch (e) {}
+  return (p === 'light' || p === 'dark' || p === 'system') ? p : null;
+}
+function applyTheme(pref) {
+  const t = pref === 'light' ? 'light' : (pref === 'system' && themeMQ && themeMQ.matches) ? 'light' : 'dark';
+  const root = document.documentElement;
+  if (!root) return;
+  root.setAttribute('data-theme', t);
+  document.querySelectorAll('[data-theme-choice]').forEach(b => {
+    b.setAttribute('aria-pressed', String(b.dataset.themeChoice === (pref || 'dark')));
+  });
+  const labelColor = getComputedStyle(root).getPropertyValue('--node-label').trim();
+  if (labelColor && labelColor !== themeLabelColor) {
+    themeLabelColor = labelColor;
+    nodesDS.update(nodesDS.get().map(n => ({ id: n.id, font: Object.assign({}, n.font, { color: labelColor }) })));
+  }
+}
+document.querySelectorAll('[data-theme-choice]').forEach(b => {
+  b.addEventListener('click', () => {
+    const pref = b.dataset.themeChoice;
+    try { localStorage.setItem(THEME_KEY, pref); } catch (e) {}
+    applyTheme(pref);
+  });
+});
+if (themeMQ) {
+  const onSchemeChange = () => { if (themePref() === 'system') applyTheme('system'); };
+  if (themeMQ.addEventListener) themeMQ.addEventListener('change', onSchemeChange);
+  else if (themeMQ.addListener) themeMQ.addListener(onSchemeChange);
+}
+applyTheme(themePref());
+
+network.once('stabilizationIterationsDone', () => {
+  network.setOptions({ physics: { enabled: false } });
+});
+
+function showInfo(nodeId) {
+  const n = nodesDS.get(nodeId);
+  if (!n) return;
+  const neighborIds = network.getConnectedNodes(nodeId);
+  const neighborItems = neighborIds.map(nid => {
+    const nb = nodesDS.get(nid);
+    const color = nb ? nb.color.background : '#555';
+    return `<span class="neighbor-link" style="border-left-color:${esc(color)}" data-nid="${esc(nid)}">${esc(nb ? nb.label : nid)}</span>`;
+  }).join('');
+  const isMetaNode = !n.file_type && !n.source_file;
+  let html = `<div class="field"><b>${esc(n.label)}</b></div>`;
+  if (!isMetaNode) {
+    html += `<div class="field">Type: ${esc(n.file_type || 'unknown')}</div>`;
+  }
+  html += `<div class="field">Community: ${esc(n.community_name || '')}</div>`;
+  if (!isMetaNode) {
+    html += `<div class="field">Source: ${esc(n.source_file || '-')}</div>`;
+  } else if (n.member_count !== undefined && n.member_count !== null) {
+    html += `<div class="field">Members: ${esc(n.member_count)}</div>`;
+  }
+  html += `<div class="field">Degree: ${n.degree}</div>`;
+  if (neighborIds.length) {
+    html += `<div class="field" style="margin-top:8px;color:var(--text-2);font-size:11px">Neighbors (${neighborIds.length})</div><div id="neighbors-list">${neighborItems}</div>`;
+  }
+  document.getElementById('info-content').innerHTML = html;
+}
+
+function focusNode(nodeId) {
+  network.focus(nodeId, { scale: 1.4, animation: true });
+  network.selectNodes([nodeId]);
+  showInfo(nodeId);
+}
+
+// Neighbor links use a data attribute + one delegated listener rather than an
+// inline onclick. A node id/label sourced from a document or a scraped URL
+// (graphify add) can contain a double-quote; dropping the stringified id
+// unescaped into a quoted onclick both broke every link and allowed a hostile
+// source to inject an event handler into the local report (stored XSS, #1838).
+// esc() on data-nid keeps the value inside the attribute; the listener reads it
+// back verbatim. Bound to document so it survives the innerHTML rebuild that
+// recreates #neighbors-list on each showInfo().
+document.addEventListener('click', e => {
+  const el = e.target.closest('.neighbor-link');
+  if (el && el.dataset.nid !== undefined) focusNode(el.dataset.nid);
+});
+
+// Sidebar tooltips reuse vis-network's .vis-tooltip style and 100ms tooltipDelay.
+// Names get one only when CSS ellipsis truncates them (the full text is still in
+// the DOM); counts always get one, to say what the number is. Text is set with
+// textContent only (labels are untrusted). Delegated on document so rows rebuilt
+// later (search results, showInfo()) are covered.
+const sidebarTip = document.createElement('div');
+sidebarTip.className = 'vis-tooltip';
+sidebarTip.style.cssText = 'white-space: normal; max-width: 360px; overflow-wrap: break-word;';
+document.body.appendChild(sidebarTip);
+let sidebarTipTimer = null;
+let sidebarTipEl = null;    // element whose text the tooltip shows
+let sidebarTipZone = null;  // element the pointer must leave to hide it
+function hideSidebarTip() {
+  clearTimeout(sidebarTipTimer);
+  sidebarTip.style.visibility = 'hidden';
+  sidebarTip.textContent = '';
+  sidebarTipEl = sidebarTipZone = null;
+}
+document.addEventListener('mouseover', e => {
+  const zone = e.target.closest && e.target.closest('.legend-count, .legend-item, .search-item, .neighbor-link');
+  // Anywhere on a legend row except its count (dot, checkbox, gaps, padding)
+  // stands for the row's name, so moving within the row never re-triggers it.
+  const el = zone && zone.classList.contains('legend-item') ? zone.querySelector('.legend-label') : zone;
+  if (!el || el === sidebarTipEl) return;
+  hideSidebarTip();
+  const isCount = el.classList.contains('legend-count');
+  if (!isCount && el.scrollWidth <= el.clientWidth) return;
+  const text = isCount ? `${el.textContent} ${el.textContent === '1' ? 'node' : 'nodes'}` : el.textContent;
+  sidebarTipEl = el;
+  sidebarTipZone = zone;
+  const x = e.clientX, y = e.clientY;
+  sidebarTipTimer = setTimeout(() => {
+    sidebarTip.textContent = text;
+    sidebarTip.style.left = sidebarTip.style.top = '0px';  // measure at full max-width
+    sidebarTip.style.visibility = 'visible';
+    const w = sidebarTip.offsetWidth, h = sidebarTip.offsetHeight;
+    sidebarTip.style.left = Math.max(4, Math.min(x + 12, window.innerWidth - w - 4)) + 'px';
+    sidebarTip.style.top = (y + 16 + h > window.innerHeight ? Math.max(4, y - h - 8) : y + 16) + 'px';
+  }, 100);
+});
+document.addEventListener('mouseout', e => {
+  if (sidebarTipZone && !sidebarTipZone.contains(e.relatedTarget)) hideSidebarTip();
+});
+// A click rebuilds or hides the row (showInfo(), search pick) without a mouseout.
+document.addEventListener('mousedown', hideSidebarTip);
+
+// Track hovered node — hover detection is more reliable than click params
+let hoveredNodeId = null;
+network.on('hoverNode', params => {
+  hoveredNodeId = params.node;
+  container.style.cursor = 'pointer';
+});
+network.on('blurNode', () => {
+  hoveredNodeId = null;
+  container.style.cursor = 'default';
+});
+container.addEventListener('click', () => {
+  if (hoveredNodeId !== null) {
+    showInfo(hoveredNodeId);
+    network.selectNodes([hoveredNodeId]);
+  }
+});
+network.on('click', params => {
+  if (params.nodes.length > 0) {
+    showInfo(params.nodes[0]);
+  } else if (hoveredNodeId === null) {
+    document.getElementById('info-content').innerHTML = '<span class="empty">Click a node to inspect it</span>';
+  }
+});
+
+const searchInput = document.getElementById('search');
+const searchResults = document.getElementById('search-results');
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.toLowerCase().trim();
+  searchResults.innerHTML = '';
+  if (!q) { searchResults.style.display = 'none'; return; }
+  const matches = RAW_NODES.filter(n => n.label.toLowerCase().includes(q)).slice(0, 20);
+  if (!matches.length) { searchResults.style.display = 'none'; return; }
+  searchResults.style.display = 'block';
+  matches.forEach(n => {
+    const el = document.createElement('div');
+    el.className = 'search-item';
+    el.textContent = n.label;
+    el.style.borderLeft = `3px solid ${n.color.background}`;
+    el.style.paddingLeft = '8px';
+    el.onclick = () => {
+      network.focus(n.id, { scale: 1.5, animation: true });
+      network.selectNodes([n.id]);
+      showInfo(n.id);
+      searchResults.style.display = 'none';
+      searchInput.value = '';
+    };
+    searchResults.appendChild(el);
+  });
+});
+document.addEventListener('click', e => {
+  if (!searchResults.contains(e.target) && e.target !== searchInput)
+    searchResults.style.display = 'none';
+});
+
+const hiddenCommunities = new Set();
+
+const selectAllCb = document.getElementById('select-all-cb');
+
+function updateSelectAllState() {
+  const total = LEGEND.length;
+  const hidden = hiddenCommunities.size;
+  selectAllCb.checked = hidden === 0;
+  selectAllCb.indeterminate = hidden > 0 && hidden < total;
+}
+
+function toggleAllCommunities(hide) {
+  document.querySelectorAll('.legend-item').forEach(item => {
+    hide ? item.classList.add('dimmed') : item.classList.remove('dimmed');
+  });
+  document.querySelectorAll('.legend-cb').forEach(cb => {
+    cb.checked = !hide;
+  });
+  LEGEND.forEach(c => {
+    if (hide) hiddenCommunities.add(c.cid); else hiddenCommunities.delete(c.cid);
+  });
+  const updates = RAW_NODES.map(n => ({ id: n.id, hidden: hide }));
+  nodesDS.update(updates);
+  updateSelectAllState();
+}
+
+const legendEl = document.getElementById('legend');
+LEGEND.forEach(c => {
+  const item = document.createElement('div');
+  item.className = 'legend-item';
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.className = 'legend-cb';
+  cb.checked = true;
+  cb.addEventListener('change', (e) => {
+    e.stopPropagation();
+    if (cb.checked) {
+      hiddenCommunities.delete(c.cid);
+      item.classList.remove('dimmed');
+    } else {
+      hiddenCommunities.add(c.cid);
+      item.classList.add('dimmed');
+    }
+    const updates = RAW_NODES
+      .filter(n => n.community === c.cid)
+      .map(n => ({ id: n.id, hidden: !cb.checked }));
+    nodesDS.update(updates);
+    updateSelectAllState();
+  });
+  item.innerHTML = `<div class="legend-dot" style="background:${c.color}"></div>
+    <span class="legend-label">${c.label}</span>
+    <span class="legend-count">${c.count}</span>`;
+  item.prepend(cb);
+  item.onclick = (e) => {
+    if (e.target === cb) return;
+    cb.checked = !cb.checked;
+    cb.dispatchEvent(new Event('change'));
+  };
+  legendEl.appendChild(item);
+});
+</script>
+<script>
+// Render hyperedges as shaded regions
+const hyperedges = [{"id": "ce_010_hyper_estudios_y_parametros_diseno", "label": "Cadena de Estudios Geot\u00e9cnicos y Par\u00e1metros de Dise\u00f1o Urbano", "nodes": ["ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_clasificacion_vias_urbanas", "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_ems_exploracion_y_cbr", "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_subrasante_y_drenaje", "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_parametros_diseno_urbano"], "relation": "design_workflow", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "CE.010 Pavimentos Urbanos DS N\u00b0 010-2010/CE.010 Pavimentos Urbanos DS N\u00b0 010-2010.md", "source_location": "L118-L475"}, {"id": "ce_010_hyper_tipologias_pavimentos_urbanos", "label": "Tipolog\u00edas de Pavimentos Urbanos Regulados por CE.010", "nodes": ["ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_tabla_30_requisitos_minimos", "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_pavimento_flexible_urbano", "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_pavimento_rigido_urbano", "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_pavimento_adoquinado_urbano", "ce_010_pavimentos_urbanos_ds_n_010_2010_ce_010_pavimentos_urbanos_ds_n_010_2010_bases_estabilizadas_semirrigido"], "relation": "regulates_together", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "CE.010 Pavimentos Urbanos DS N\u00b0 010-2010/CE.010 Pavimentos Urbanos DS N\u00b0 010-2010.md", "source_location": "L480-L496"}, {"id": "mtc_dg_2018_he_seccion_transversal_pavimento", "label": "Interacci\u00f3n Geom\u00e9trica de Secci\u00f3n Transversal con el Dise\u00f1o Estructural de Pavimentos", "nodes": ["mtc_dg_2018_mtc_dg_2018_clasificacion_demanda", "mtc_dg_2018_mtc_dg_2018_clasificacion_orografia", "mtc_dg_2018_mtc_dg_2018_ancho_calzada_carriles", "mtc_dg_2018_mtc_dg_2018_bermas", "mtc_dg_2018_mtc_dg_2018_bombeo", "mtc_dg_2018_mtc_dg_2018_cunetas_y_drenaje"], "relation": "participates_in", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "MTC-DG-2018/MTC-DG-2018.md", "source_location": "L3049-L3506"}, {"id": "mtc_man_sggp_2014_he_diseno_flexible_aashto93", "label": "Flujo de Dise\u00f1o Estructural de Pavimento Flexible MTC-2014", "nodes": ["mtc_man_sggp_2014_mtc_man_sggp_2014_cuadro_4_11_subrasante_s0_s5", "mtc_man_sggp_2014_mtc_man_sggp_2014_ecuacion_mr_cbr_trrl", "mtc_man_sggp_2014_mtc_man_sggp_2014_cuadro_6_15_trafico_tp", "mtc_man_sggp_2014_mtc_man_sggp_2014_parametros_aashto_flexible", "mtc_man_sggp_2014_mtc_man_sggp_2014_cuadro_12_13_coeficientes_ai", "mtc_man_sggp_2014_mtc_man_sggp_2014_cuadro_12_16_catalogo_sn"], "relation": "shares_data_with", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "source_location": "L2180-L2452"}, {"id": "mtc_man_sggp_2014_he_diseno_rigido_aashto93", "label": "Flujo de Dise\u00f1o Estructural de Pavimento R\u00edgido MTC-2014", "nodes": ["mtc_man_sggp_2014_mtc_man_sggp_2014_cuadro_4_11_subrasante_s0_s5", "mtc_man_sggp_2014_mtc_man_sggp_2014_cuadro_6_15_trafico_tp", "mtc_man_sggp_2014_mtc_man_sggp_2014_ecuacion_rigido_kc_mr_ec", "mtc_man_sggp_2014_mtc_man_sggp_2014_juntas_dowels_amarre", "mtc_man_sggp_2014_mtc_man_sggp_2014_cap16_comportamiento_hdm"], "relation": "shares_data_with", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "MTC-MAN-SGGP-2014/MTC-MAN-SGGP-2014.md", "source_location": "L3315-L3822"}];
+// afterDrawing passes ctx already transformed to network coordinate space.
+// Draw node positions raw — no manual pan/zoom/DPR math needed.
+
+// Andrew's monotone chain. Returns the hull in counter-clockwise order, which
+// is what the perimeter must be traced in. Collinear and duplicate points
+// collapse to the extremes, so degenerate member sets render as a segment
+// rather than a zero-area crossed path.
+function convexHull(pts) {
+    const p = pts.slice().sort((a, b) => (a.x - b.x) || (a.y - b.y));
+    if (p.length < 3) return p;
+    const cross = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+    const build = seq => {
+        const out = [];
+        for (const q of seq) {
+            while (out.length >= 2 && cross(out[out.length - 2], out[out.length - 1], q) <= 0) out.pop();
+            out.push(q);
+        }
+        out.pop();
+        return out;
+    };
+    const hull = build(p).concat(build(p.slice().reverse()));
+    return hull.length >= 3 ? hull : p;
+}
+network.on('afterDrawing', function(ctx) {
+    hyperedges.forEach(h => {
+        // Legend toggles only set `hidden` on nodes; getPositions() still
+        // returns them, so skip hidden members or their hull lingers.
+        const positions = h.nodes
+            .filter(nid => { const n = nodesDS.get(nid); return n && n.hidden !== true; })
+            .map(nid => network.getPositions([nid])[nid])
+            .filter(p => p !== undefined);
+        if (positions.length < 2) return;
+        ctx.save();
+        ctx.globalAlpha = 0.12;
+        ctx.fillStyle = '#6366f1';
+        ctx.strokeStyle = '#6366f1';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        // Centroid and expanded hull in network coordinates.
+        // The perimeter must follow hull order, not h.nodes order: tracing the
+        // raw member order self-intersects whenever the layout does not happen
+        // to place members in angular order, filling as crossed wedges.
+        const cx = positions.reduce((s, p) => s + p.x, 0) / positions.length;
+        const cy = positions.reduce((s, p) => s + p.y, 0) / positions.length;
+        const hull = convexHull(positions);
+        const expanded = hull.map(p => ({
+            x: cx + (p.x - cx) * 1.15,
+            y: cy + (p.y - cy) * 1.15
+        }));
+        ctx.moveTo(expanded[0].x, expanded[0].y);
+        expanded.slice(1).forEach(p => ctx.lineTo(p.x, p.y));
+        ctx.closePath();
+        ctx.fill();
+        ctx.globalAlpha = 0.4;
+        ctx.stroke();
+        // Label
+        ctx.globalAlpha = 0.8;
+        ctx.fillStyle = '#4f46e5';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(h.label, cx, cy - 5);
+        ctx.restore();
+    });
+});
+</script>
+</body>
+</html>

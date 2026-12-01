@@ -1,0 +1,90 @@
+{
+  "fecha_verificacion": "2026-12-01",
+  "fuente": "14 capturas directas de los PDFs oficiales proporcionadas por el usuario",
+  "verificaciones": [
+    {
+      "id": "PDF-01",
+      "norma": "MTC-MAN-SGGP-2014",
+      "seccion": "Cap. XII — 12.1.1.II.g",
+      "elemento": "Ecuación de Número Estructural SN",
+      "valor_verificado": "SN = a1 * d1 + a2 * d2 * m2 + a3 * d3 * m3 (d1, d2, d3 en cm; a1, a2, a3 en /cm)",
+      "estado": "VERIFICADO_EN_PDF"
+    },
+    {
+      "id": "PDF-02",
+      "norma": "MTC-MAN-SGGP-2014",
+      "seccion": "Cap. XII — Cuadro 12.13",
+      "elemento": "Coeficientes estructurales capa superficial y nota (*)",
+      "valor_verificado": {
+        "CAC_2965MPa": "0.170 /cm (valor máximo; Marshall > 1000 kg-f)",
+        "CAF_emulsion": "0.125 /cm (<= 1'000,000 EE)",
+        "Micropavimento_25mm": "0.130 /cm (<= 1'000,000 EE)",
+        "TSB": "0 (nota *: no se considera por no tener aporte estructural; <= 500,000 EE; pendiente <= 8%)",
+        "Lechada_12mm": "0 (nota *: no se considera por no tener aporte estructural; <= 500,000 EE; pendiente <= 8%)"
+      },
+      "estado": "VERIFICADO_EN_PDF"
+    },
+    {
+      "id": "PDF-03",
+      "norma": "MTC-MAN-SGGP-2014",
+      "seccion": "Cap. XIII — Cuadro 13.1",
+      "elemento": "Coeficientes estructurales semirrígidos y resistencias a 7 días",
+      "valor_verificado": {
+        "CAC": "0.170 /cm",
+        "BTA_Marshall_1500lb": "0.115 /cm",
+        "BTC_fc7d_35kgcm2": "0.070 /cm (resistencia a compresión 7 días = 35 kg/cm²)",
+        "BTCal_fc7d_12kgcm2": "0.080 /cm (resistencia a compresión 7 días = 12 kg/cm²)"
+      },
+      "estado": "VERIFICADO_EN_PDF"
+    },
+    {
+      "id": "PDF-04",
+      "norma": "MTC-MAN-SGGP-2014",
+      "seccion": "Cap. XII — Cuadro 12.17",
+      "elemento": "Espesores mínimos Tp1 a Tp4",
+      "valor_verificado": "Tp1 y Tp2 muestran TSB / Lechada 12 mm / Micropavimento 25 mm / Carpeta en Frío (sin cifra impresa en PDF oficial) y Base Granular 150 mm; Tp3: Micro 25 / CAF 60 / CAC 70 / BG 150 mm; Tp4: Micro 25 / CAF 70 / CAC 80 / BG 200 mm.",
+      "estado": "VERIFICADO_EN_PDF"
+    },
+    {
+      "id": "PDF-05",
+      "norma": "MTC-MAN-SGGP-2014",
+      "seccion": "Cap. XIV — 14.1.1",
+      "elemento": "Ecuación AASHTO 93 Pavimento Rígido en SI",
+      "valor_verificado": "Log10(W8.2) = ZR*S0 + 7.35*Log10(D + 25.4) - 10.39 + Log10(dPSI/(4.5-1.5)) / (1 + 1.25e19 / (D + 25.4)^8.46) + (4.22 - 0.32*Pt) * Log10((Mr * Cd * (0.09*D^0.75 - 1.132)) / (1.51 * J * (0.09*D^0.75 - 7.38 / (Ec/k)^0.25)))",
+      "unidades": "D en mm, Mr en MPa, Ec en MPa, k en MPa/m",
+      "estado": "VERIFICADO_EN_PDF"
+    },
+    {
+      "id": "PDF-06",
+      "norma": "MTC-MAN-SGGP-2014",
+      "seccion": "Cap. XIII — 13.4, Cuadro 13.6 y Cuadro 13-8",
+      "elemento": "Pavimento semirrígido con adoquines de concreto",
+      "valor_verificado": "Método ICPI (Rada, Smith, Miller & Witczak + AASHTO 93). No define a1 explícito en 13.4 (remite a ICPI / Figuras 13.10–13.12). Cuadro 13-8: <=150,000 EE -> 60 mm + 40 mm arena; 150,001–7,500,000 -> 80 mm + 40 mm arena; 7,500,001–15,000,000 -> 100 mm + 40 mm arena. Mínimos base: BG 100 mm, BTA 90 mm, BTC 100 mm.",
+      "estado": "VERIFICADO_EN_PDF"
+    },
+    {
+      "id": "PDF-07",
+      "norma": "CE.010 Pavimentos Urbanos",
+      "seccion": "Cap. 3 Tabla 22 y Cap. 4 Tabla 30",
+      "elemento": "Resistencia de adoquines y espesores mínimos urbanos",
+      "valor_verificado": "Tabla 22 impresa literal: Tipo I (40/60mm: 31/28 MPa), Tipo II (60mm: 41/37; 80mm: 37/33), Tipo III (100mm: 35/32; >=80mm: 55/50). Tabla 30 confirmada: Flexible >=50/60/70/80 mm; Rígido >=150 mm (Locales, Colectoras, Arteriales) y >=200 mm (Expresas), MR >= 34 kg/cm² (3.4 MPa); Adoquines >=60 mm (Locales), >=80 mm (Colectoras), NR (Arteriales/Expresas), f'c >= 38 MPa, cama arena 25-40 mm.",
+      "estado": "VERIFICADO_EN_PDF"
+    },
+    {
+      "id": "PDF-08",
+      "norma": "CE.010 Pavimentos Urbanos",
+      "seccion": "Anexo F",
+      "elemento": "Ecuación de EALs ajustados",
+      "valor_verificado": "EALs ajustados = FR x EALs",
+      "estado": "VERIFICADO_EN_PDF"
+    },
+    {
+      "id": "PDF-09",
+      "norma": "MTC-DG-2018",
+      "seccion": "Cap. III — Tablas 304.01 y 304.02",
+      "elemento": "Anchos mínimos de calzada y bermas",
+      "valor_verificado": "Tabla 304.01: Tercera Clase 50 km/h -> Oro1=6.60, Oro2=6.60, Oro3=6.00; Autopista 2da Oro4 (60-80 km/h)=7.20; Nota b) impresa literal '500 m' (errata oficial por 5.00 m). Tabla 304.02: Autopista 2da Oro2 (60-100 km/h)=3.00 m; Nota b) berma izquierda 1.50 m (Autopista 1ra) y 1.20 m (Autopista 2da).",
+      "estado": "VERIFICADO_EN_PDF"
+    }
+  ]
+}

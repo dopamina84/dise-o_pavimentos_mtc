@@ -1,0 +1,836 @@
+{
+  "metadata": {
+    "norma": "Norma Técnica de Edificación CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+    "marco": "Reglamento Nacional de Edificaciones (RNE) - Sub-Título II.2 Componentes Estructurales - Habilitaciones Urbanas",
+    "archivo_fuente": "C:\\Users\\anton\\Documents\\00_DISENO_ESTRUCTURAL_PAVIMENTO\\CE.010 Pavimentos Urbanos DS N° 010-2010\\CE.010 Pavimentos Urbanos DS N° 010-2010.md",
+    "total_lineas_auditadas": 1558,
+    "ambito_aplicacion": "Límite urbano de todas las ciudades del Perú",
+    "estructura_norma": "7 Capítulos y 7 Anexos (A a G)",
+    "reporte_ocr": "c:\\Users\\anton\\Documents\\00_DISENO_ESTRUCTURAL_PAVIMENTO\\normativa_db\\dudas_ocr_ce_010.md",
+    "cita": {
+      "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+      "capitulo": "Capítulo 1 Generalidades y Definiciones",
+      "numeral": "1.1 - 1.3",
+      "tabla_o_ecuacion": "N/A",
+      "lineas_md": "L1-L58",
+      "criterio": "Organización, denominación, objetivo y ámbito de aplicación circunscrito al límite urbano de todas las ciudades del Perú."
+    }
+  },
+  "clasificacion_vias_urbanas": {
+    "tipos_vias": [
+      {
+        "tipo": "Vías Expresas",
+        "definicion": "Permiten conexiones interurbanas con fluidez alta, unen zonas de elevada generación de tráfico, grandes volúmenes de vehículos livianos a alta velocidad y limitadas condiciones de accesibilidad. No se permite estacionamiento, descarga de mercancías ni tránsito de peatones.",
+        "equivalencia_anexo_d_pca": "Comerciales (11,000 a 17,000 vpd; 400 a 700 ADTT; ejes máx. 116 kN simple / 196 kN tandem) — nota: el texto en L1283 asocia Comerciales a Vías Expresas.",
+        "ejemplo_eals_anexo_f": {
+          "eals_millones": 7.5,
+          "confiabilidad_pct": 90,
+          "factor_confiabilidad_Fr": 3.775,
+          "eals_diseno_millones": 28.4
+        },
+        "cita": {
+          "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+          "capitulo": "Anexo A / Anexo D / Anexo F",
+          "numeral": "Glosario VÍAS EXPRESAS / Clasificación Calles Urbanas / Tabla F2",
+          "tabla_o_ecuacion": "Tabla F2",
+          "lineas_md": "L1028-L1037, L1283, L1442",
+          "criterio": "Definición funcional y parámetros de referencia de tráfico y confiabilidad para vías expresas."
+        }
+      },
+      {
+        "tipo": "Vías Arteriales",
+        "definicion": "Permiten conexiones interurbanas con fluidez media, limitada accesibilidad y relativa integración con áreas colindantes. Se integran con vías expresas y distribuyen tráfico a colectoras y locales. No se permite descarga de mercancías; todo tipo de tránsito vehicular.",
+        "equivalencia_anexo_d_pca": "Arteriales menores (4,000-15,000 vpd; 300-600 ADTT; 116 kN simple / 196 kN tandem) y Arteriales mayores (4,000-30,000 vpd; 700-1,500 ADTT; 133 kN simple / 231 kN tandem).",
+        "ejemplo_eals_anexo_f": {
+          "eals_millones": 2.8,
+          "confiabilidad_pct": 85,
+          "factor_confiabilidad_Fr": 2.929,
+          "eals_diseno_millones": 8.3
+        },
+        "cita": {
+          "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+          "capitulo": "Anexo A / Anexo D / Anexo F",
+          "numeral": "Glosario VÍAS ARTERIALES / Clasificación Calles Urbanas / Tabla F2",
+          "tabla_o_ecuacion": "Tabla F2",
+          "lineas_md": "L1038-L1041, L1287, L1442",
+          "criterio": "Definición funcional y rangos referenciales de tráfico para vías arteriales."
+        }
+      },
+      {
+        "tipo": "Vías Colectoras",
+        "definicion": "Llevan el tránsito de las vías locales a las arteriales, dando servicio tanto al tránsito vehicular como acceso a propiedades adyacentes. Flujo interrumpido frecuentemente por intersecciones semaforizadas o controles simples. Todo tipo de vehículo.",
+        "equivalencia_anexo_d_pca": "Colectoras (1,000-8,000 vpd; 50-500 ADTT; 116 kN simple / 196 kN tandem) e Industriales (2,000-4,000 vpd; 300-800 ADTT; 133 kN simple / 231 kN tandem).",
+        "ejemplo_eals_anexo_f": {
+          "eals_millones": 1.3,
+          "confiabilidad_pct": 80,
+          "factor_confiabilidad_Fr": 2.390,
+          "eals_diseno_millones": 3.0
+        },
+        "cita": {
+          "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+          "capitulo": "Anexo A / Anexo D / Anexo F",
+          "numeral": "Glosario VÍAS COLECTORAS / Clasificación Calles Urbanas / Tabla F2",
+          "tabla_o_ecuacion": "Tabla F2",
+          "lineas_md": "L1042-L1045, L1281, L1285, L1442",
+          "criterio": "Definición funcional y rangos referenciales de tráfico para vías colectoras."
+        }
+      },
+      {
+        "tipo": "Vías Locales",
+        "definicion": "Tienen por objeto el acceso directo a las áreas residenciales, comerciales e industriales y circulación dentro de ellas.",
+        "equivalencia_anexo_d_pca": "Residencial Ligera (<200 vpd; 2-4 ADTT; 80 kN simple / 160 kN tandem) y Residenciales (200-1,000 vpd; 10-50 ADTT; 98 kN simple / 160 kN tandem).",
+        "ejemplo_eals_anexo_f": {
+          "eals_millones": 0.43,
+          "confiabilidad_pct": 75,
+          "factor_confiabilidad_Fr": 2.010,
+          "eals_diseno_millones": 0.84
+        },
+        "cita": {
+          "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+          "capitulo": "Anexo A / Anexo D / Anexo F",
+          "numeral": "Glosario VÍAS LOCALES / Clasificación Calles Urbanas / Tabla F2",
+          "tabla_o_ecuacion": "Tabla F2",
+          "lineas_md": "L1046-L1049, L1277-L1279, L1442",
+          "criterio": "Definición funcional y rangos referenciales de tráfico para vías locales."
+        }
+      }
+    ],
+    "clasificacion_trafico_esals": {
+      "eje_estandar": "Eje simple con ruedas duales con una carga de 80 kN (8,2 t ó 18 kips; en Anexo F L1434 indica 8,16 t)",
+      "rangos": [
+        {
+          "categoria": "Tráfico Ligero",
+          "rango_esals_texto_md": "menor de 104 ESALs (VERIFICAR_EN_PDF: OCR-02 perdió exponente, corresponde a < 10^4 ESALs)",
+          "estado_ocr": "VERIFICAR_EN_PDF"
+        },
+        {
+          "categoria": "Tráfico Medio",
+          "rango_esals_texto_md": "mayor o igual a 104 ESALs y menor de 106 ESALs (VERIFICAR_EN_PDF: OCR-02 perdió exponentes, corresponde a >= 10^4 y < 10^6 ESALs)",
+          "estado_ocr": "VERIFICAR_EN_PDF"
+        },
+        {
+          "categoria": "Tráfico Alto",
+          "rango_esals_texto_md": "mayor a 10^6 ESALs",
+          "estado_ocr": "OK"
+        }
+      ],
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Anexo A Glosario de Términos",
+        "numeral": "EJE ESTANDAR / TRÁFICO",
+        "tabla_o_ecuacion": "N/A",
+        "lineas_md": "L820-L826, L1010-L1019",
+        "criterio": "Definición de eje estándar de 80 kN y clasificación cualitativa de tráfico por ESALs acumulados durante el período de diseño."
+      }
+    }
+  },
+  "subrasante_y_estudios": {
+    "obligatoriedad_ems": {
+      "requisito": "Obligatorio presentar Informe Técnico (Memoria Descriptiva del EMS y DP) para todo tipo de Habilitación Urbana, pavimentos nuevos, rehabilitaciones y rotura/reposición por servicios. Se puede usar un EMS con fines de cimentación si cumple el número de puntos de la Tabla 2 y se añaden certificados de CBR de suelos de fundación y subrasante.",
+      "responsabilidad": "Refrendado por Ingeniero Civil Colegiado (PR).",
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Capítulo 1 Generalidades y Definiciones",
+        "numeral": "1.4 - 1.6",
+        "tabla_o_ecuacion": "Tabla 2",
+        "lineas_md": "L59-L83",
+        "criterio": "Obligatoriedad de EMS y DP, reutilización condicionada de EMS de cimentaciones y responsabilidad profesional."
+      }
+    },
+    "numero_puntos_investigacion": {
+      "minimo_absoluto": 3,
+      "frecuencia_por_area_tabla_2": [
+        { "tipo_via": "Expresas", "frecuencia": "1 cada 1000 m²" },
+        { "tipo_via": "Arteriales", "frecuencia": "1 cada 1200 m²" },
+        { "tipo_via": "Colectoras", "frecuencia": "1 cada 1500 m²" },
+        { "tipo_via": "Locales", "frecuencia": "1 cada 1800 m²" }
+      ],
+      "ubicacion": "Preferentemente en cruces de vías, pudiendo emplearse puntos intermedios.",
+      "reposicion_servicios": "1 punto de investigación cada 100 m con un mínimo de 3.",
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Capítulo 3 Técnicas de Investigación, Ensayos de Laboratorio, Requisitos de Materiales y Pruebas de Control",
+        "numeral": "3.2.2 - 3.2.4",
+        "tabla_o_ecuacion": "Tabla 2",
+        "lineas_md": "L118-L127",
+        "criterio": "Densidad mínima de exploración geotécnica (calicatas/pozos) según jerarquía vial urbana y reposición de servicios."
+      }
+    },
+    "profundidad_exploracion": {
+      "minima_general_m": 1.50,
+      "referencia_cota": "Por debajo de la cota de rasante final de la vía",
+      "suelos_blandos": "Ampliar profundidad a criterio del PR si se encuentran suelos blandos o altamente compresibles.",
+      "rellenos_no_controlados": "Investigar en todo su espesor y profundizar no menos de 0,50 m dentro del suelo natural.",
+      "macizos_rocosos": "Registrar profundidad, grado de fracturamiento y estimar resistencia a compresión.",
+      "suelos_finos_no_plasticos": "Ejecutar ensayos para determinar su densidad natural.",
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Capítulo 3",
+        "numeral": "3.2.5 - 3.2.10",
+        "tabla_o_ecuacion": "N/A",
+        "lineas_md": "L128-L141",
+        "criterio": "Profundidad mínima de exploración de 1,50 m bajo rasante final y criterios de ampliación ante suelos blandos o rellenos."
+      }
+    },
+    "requisitos_cbr_y_muestreo": {
+      "frecuencia_cbr_laboratorio": "1 CBR por cada 5 puntos de investigación o menos (según Tabla 2) y por lo menos 1 CBR por cada tipo de suelo de subrasante (NTP 339.145:1999).",
+      "frecuencia_cbr_insitu_y_compactacion_tabla_23": [
+        { "tipo_via": "Expresas", "controles_cada_100m": 4 },
+        { "tipo_via": "Arteriales", "controles_cada_100m": 3 },
+        { "tipo_via": "Colectoras", "controles_cada_100m": 2 },
+        { "tipo_via": "Locales", "controles_cada_100m": 1 }
+      ],
+      "nota_ocr_tabla_23": "VERIFICAR_EN_PDF (OCR-15): Encabezado dice 'POR CADA 100 m IDE VÍA' (verificar si es 100 ml).",
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Capítulo 3",
+        "numeral": "3.2.11, 3.2.12, 3.5.1 c)",
+        "tabla_o_ecuacion": "Tabla 23",
+        "lineas_md": "L142-L145, L295-L299",
+        "criterio": "Frecuencia mínima de ensayos CBR en laboratorio durante el EMS y de controles de compactación y CBR in-situ durante la obra."
+      }
+    },
+    "compactacion_y_tolerancias_subrasante": {
+      "humedad_compactacion": "± 2% del Óptimo Contenido de Humedad (OCH).",
+      "grado_compactacion_granular": "≥ 95% MDS Proctor Modificado (NTP 339.141:1999).",
+      "grado_compactacion_fino_cohesivo": "≥ 95% MDS Proctor Estándar (NTP 339.142:1999).",
+      "tolerancia_aislada": "Hasta -2 puntos porcentuales en caso aislado, siempre que la media aritmética de 6 puntos sea ≥ 95%.",
+      "espesor_compactado_tabla_30": {
+        "vias_locales_y_colectoras_mm": ">= 250 mm (Nota OCR-17: Anexo A L746 indica 20 cm = 200 mm; verificar discrepancia interna)",
+        "vias_arteriales_y_expresas_mm": ">= 300 mm"
+      },
+      "tolerancia_cotas": "± 20 mm respecto a cotas del proyecto.",
+      "tolerancia_bombeo": "Hasta +20% por exceso; 0% de tolerancia por defecto en la flecha del bombeo.",
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Capítulo 3 y Capítulo 4",
+        "numeral": "3.5.1, 4.3.2",
+        "tabla_o_ecuacion": "Tabla 30",
+        "lineas_md": "L290-L303, L482-L485, L744-L746",
+        "criterio": "Requisitos de compactación, humedad, espesor compactado y tolerancias geométricas de la subrasante."
+      }
+    },
+    "estabilizacion_y_mejoramiento": {
+      "umbral_reemplazo_o_estabilizacion_anexo_f": "Suelos con Mr <= 4,500 psi (31 MPa) o CBR <= 3% deberán evaluarse para reemplazo o mejoramiento mediante estabilización.",
+      "clasificacion_subrasante_anexo_b": {
+        "excelente": "Mr >= 170 MPa (25,000 psi); CBR >= 17% (VERIFICAR_EN_PDF: OCR-03 dice 'CBR 217%')",
+        "bueno": "80 MPa (12,000 psi) < Mr < 170 MPa (25,000 psi); 8% < CBR < 17% (VERIFICAR_EN_PDF: OCR-03)",
+        "regular": "30 MPa (4,500 psi) < Mr < 80 MPa (12,000 psi); 3% < CBR < 8%",
+        "pobre": "Mr <= 30 MPa (4,500 psi); CBR <= 3%"
+      },
+      "control_estabilizacion": "Mínimo 3 verificaciones por cada tipo de agente estabilizador utilizado.",
+      "normas_mtc_referenciadas": "Sección 220 (Mejoramiento de Suelos a Nivel de Subrasante), Sección 306 (Suelo Estabilizado con Cemento Portland), Sección 307 (Suelo Estabilizado con Cal) de las EG del MTC; además geosintéticos (3.4.1).",
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Cap. 3 / Anexo B / Anexo E / Anexo F / Anexo G",
+        "numeral": "3.4.1, 3.5.1 f), Sub-rasante",
+        "tabla_o_ecuacion": "N/A",
+        "lineas_md": "L158, L302, L1090-L1096, L1384, L1452, L1524",
+        "criterio": "Criterios de clasificación de subrasante, umbral CBR <= 3% para mejoramiento/reemplazo y remisión a EG del MTC para estabilización."
+      }
+    },
+    "drenaje_urbano": {
+      "bombeo_minimo_vias_y_estacionamientos": "No menor de 1,5% en vías, accesos y pendientes hacia sumideros/cunetas en playas de estacionamiento.",
+      "elementos": "Tuberías, cunetas, sumideros y sub-drenajes o drenes interceptores cuando se requiera remover agua superficial o subterránea.",
+      "coeficientes_drenaje_aashto": {
+        "Cd_rigidos_tabla_A1": {
+          "Excelente_2h": { "<1%": "1,25-1,20", "1-5%": "VERIFICAR_EN_PDF (OCR-18: dice 1,0-1,15)", "5-25%": "1,15-1,10", ">25%": "1,10" },
+          "Bueno_1d": { "<1%": "1,20-1,15", "1-5%": "1,15-1,10", "5-25%": "1,10-1,00", ">25%": "1,00" },
+          "Regular_1sem": { "<1%": "1,15-1,10", "1-5%": "1,10-1,00", "5-25%": "1,00-0,90", ">25%": "0,90" },
+          "Pobre_1mes": { "<1%": "1,10-1,00", "1-5%": "1,00-0,90", "5-25%": "0,90-0,80", ">25%": "0,80" },
+          "Muy_pobre_nunca": { "<1%": "1,00-0,90", "1-5%": "0,90-0,80", "5-25%": "0,80-0,70", ">25%": "0,70" }
+        },
+        "mi_flexibles_tabla_A2": {
+          "Excelente_2h": { "<1%": "1,40-1,35", "1-5%": "1,35-1,30", "5-25%": "1,30-1,20", ">25%": "1,20" },
+          "Bueno_1d": { "<1%": "1,35-1,25", "1-5%": "1,25-1,15", "5-25%": "1,15-1,00", ">25%": "1,00" },
+          "Regular_1sem": { "<1%": "1,25-1,15", "1-5%": "1,15-1,05", "5-25%": "1,00-0,80", ">25%": "0,80" },
+          "Pobre_1mes": { "<1%": "1,15-1,05", "1-5%": "1,05-0,80", "5-25%": "0,80-0,60", ">25%": "0,60" },
+          "Muy_pobre_nunca": { "<1%": "1,05-0,95", "1-5%": "0,95-0,75", "5-25%": "0,75-0,40", ">25%": "0,40" }
+        }
+      },
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Anexo A y Anexo B",
+        "numeral": "COEFICIENTES DE DRENAJE / DRENAJE",
+        "tabla_o_ecuacion": "Tablas A1 y A2",
+        "lineas_md": "L770-L787, L1158-L1166",
+        "criterio": "Bombeo mínimo de 1,5% para drenaje superficial urbano y coeficientes de drenaje AASHTO 93 (Cd y mi)."
+      }
+    }
+  },
+  "parametros_diseno_urbano": {
+    "metodos_diseno_aceptados": {
+      "regla_general": "Cualquier método de diseño estructural sustentado en teorías y experiencias a largo plazo, tales como AASHTO-93 y PCA, siempre en la última versión vigente en su país de origen. Cualquier otra metodología obliga a incluirla como anexo a la Memoria Descriptiva.",
+      "metodos_referenciales_anexos": [
+        { "anexo": "Anexo B", "tipo": "Pavimentos asfálticos urbanos (locales, colectoras, estacionamientos)", "base_metodologica": "Instituto del Asfalto IS-91 (Full-Depth) modificada por Comité CE.010 usando coeficientes de capa AASHTO 93; para arteriales/expresas remite a MS-1 o AASHTO; para cargas excepcionales a MS-23." },
+        { "anexo": "Anexo D", "tipo": "Pavimentos urbanos de concreto de cemento Portland", "base_metodologica": "ACPA IS108.02P / PCA (Diseño de Espesores de Pavimentos de Concreto para Calles y Carreteras, software PCAPAV)." },
+        { "anexo": "Anexo F", "tipo": "Pavimentos urbanos con adoquines intertrabados de concreto", "base_metodologica": "Procedimiento simplificado basado en Rada et al. (1990) 'Structural Design of Concrete Block Pavements' (ASCE) y AASHTO 1993." }
+      ],
+      "nota_icpi_mtc": "CE.010 NO menciona explícitamente al ICPI por sus siglas en el texto; para adoquines remite a Rada et al. (1990) y AASHTO 1993. Al MTC remite extensivamente para ensayos (MTC E), Especificaciones Generales (EG-2000 / vigentes) y Reglamento Nacional de Vehículos, pero no exige un método de diseño estructural del MTC.",
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Capítulo 4 y Anexos B, D, F",
+        "numeral": "4.1, 4.1.1",
+        "tabla_o_ecuacion": "N/A",
+        "lineas_md": "L460-L465, L1063-L1068, L1118-L1120, L1224, L1239, L1420, L1505-L1508",
+        "criterio": "Libertad de método racional vigente (AASHTO-93, PCA, Instituto del Asfalto) y metodologías referenciales en los Anexos B, D y F."
+      }
+    },
+    "periodos_diseno": {
+      "pavimento_rigido_anexo_d": "30 años en tablas de diseño (ajustable proporcionalmente multiplicando ADTT por N/30, ej. 20/30 para 20 años).",
+      "pavimento_adoquines_anexo_f": "20 años (Tabla F2 y paso 1 de curvas de diseño).",
+      "pavimento_flexible_general": "No fija un número único obligatorio en Cap. 4 ni en Anexo B; lo define el PR según el método seleccionado.",
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Anexo A, Anexo D, Anexo F",
+        "numeral": "PERIODO DE DISEÑO / Tabla F2",
+        "tabla_o_ecuacion": "Tabla F2",
+        "lineas_md": "L962-L964, L1297-L1299, L1442, L1486",
+        "criterio": "Períodos de diseño referenciales de 30 años para concreto (ajustable) y 20 años para adoquines."
+      }
+    },
+    "confiabilidad_R": {
+      "valores_recomendados_tabla_F2": [
+        { "clase_via": "Expresas", "R_pct": 90, "Fr": 3.775, "desviacion_estandar_So": 0.45 },
+        { "clase_via": "Arteriales", "R_pct": 85, "Fr": 2.929, "desviacion_estandar_So": 0.45 },
+        { "clase_via": "Colectoras", "R_pct": 80, "Fr": 2.390, "desviacion_estandar_So": 0.45 },
+        { "clase_via": "Locales", "R_pct": 75, "Fr": 2.010, "desviacion_estandar_So": 0.45 }
+      ],
+      "nota": "En el cuerpo principal (Cap. 1-7) no hay tabla general de confiabilidad R; los valores aparecen en la Tabla F2 del Anexo F (basados en So = 0,45) y el texto indica que el PR deberá definir los factores de confiabilidad para su diseño en particular.",
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Anexo F",
+        "numeral": "Tráfico",
+        "tabla_o_ecuacion": "Tabla F2",
+        "lineas_md": "L1438-L1443",
+        "criterio": "Niveles de confiabilidad (75%-90%) y factores Fr recomendados por clase de vía urbana."
+      }
+    },
+    "serviciabilidad": {
+      "serviciabilidad_inicial_po": {
+        "pavimentos_rigidos": 4.5,
+        "pavimentos_flexibles": 4.2,
+        "fuente": "AASHTO '93 (si no se tiene información disponible para diseño)"
+      },
+      "serviciabilidad_final_pt_tabla_A3": [
+        { "tipo_via": "Expresas", "pt": 3.00 },
+        { "tipo_via": "Arteriales", "pt": 2.50 },
+        { "tipo_via": "Colectoras", "pt": 2.25 },
+        { "tipo_via": "Locales y estacionamientos", "pt": 2.00 }
+      ],
+      "ecuacion_perdida_serviciabilidad": "ΔPSI = po - pt",
+      "escala_psi_tabla_A4": [
+        { "rango": "0,0", "calificacion": "Intransitable" },
+        { "rango": "0,1 - 1,0", "calificacion": "Muy malo" },
+        { "rango": "1,1 - 2,0", "calificacion": "Malo" },
+        { "rango": "2,1 - 3,0", "calificacion": "Regular" },
+        { "rango": "3,1 - 4,0", "calificacion": "Bueno" },
+        { "rango": "4,1 - 4,9", "calificacion": "Muy bueno" },
+        { "rango": "5,0", "calificacion": "Excelente" }
+      ],
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Anexo A Glosario de Términos",
+        "numeral": "ÍNDICE DE SERVICIABILIDAD FINAL / INICIAL / NIVEL DE SERVICIO PSI / PÉRDIDA DE SERVICIABILIDAD",
+        "tabla_o_ecuacion": "Tablas A3 y A4; Ec. ΔPSI = po - pt",
+        "lineas_md": "L864-L877, L922-L929, L954-L960",
+        "criterio": "Parámetros de serviciabilidad inicial, final por jerarquía vial y escala PSI."
+      }
+    }
+  },
+  "pavimento_flexible_urbano": {
+    "espesores_minimos_constructivos_tabla_30": {
+      "carpeta_rodadura_concreto_asfaltico": {
+        "vias_locales_mm": ">= 50",
+        "vias_colectoras_mm": ">= 60",
+        "vias_arteriales_mm": ">= 70",
+        "vias_expresas_mm": ">= 80"
+      },
+      "base_y_subbase_espesor_minimo": "No fija espesor mínimo numérico de base o subbase en la Tabla 30; se determinan por diseño estructural. (Nota: en Anexo B se convierte la diferencia respecto al espesor mínimo de carpeta de 50 mm en Tabla B2 o 60 mm en Tabla B3).",
+      "imprimacion": "Penetración de la imprimación >= 5 mm.",
+      "restricciones": "En ningún caso la capa de rodadura será la base granular o el afirmado. Concreto asfáltico preferentemente en caliente; si es en frío, con asfalto emulsificado. Bajo responsabilidad de la entidad se pueden considerar micropavimentos, lechadas bituminosas (slurry seal), tratamientos asfálticos superficiales, etc.",
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Capítulo 4 Diseño Estructural de Pavimentos Urbanos",
+        "numeral": "4.3.2",
+        "tabla_o_ecuacion": "Tabla 30",
+        "lineas_md": "L480-L496",
+        "criterio": "Espesores mínimos de carpeta asfáltica según tipo de vía urbana y requisitos mínimos de imprimación y rodadura."
+      }
+    },
+    "requisitos_materiales": {
+      "subbase_granular": {
+        "cbr_minimo_pct": 40,
+        "abrasion_los_angeles_max_pct": 50,
+        "limite_liquido_max_pct": 25,
+        "indice_plasticidad_max_pct": { "<3000_msnmm": 6, ">=3000_msnmm": 4 },
+        "equivalente_arena_min_pct": { "<3000_msnmm": 25, ">=3000_msnmm": 35 },
+        "sales_solubles_max_pct": 1.0,
+        "gradacion": "Tabla 4 (Gradaciones A, B, C, D; Gradación A obligatoria en altitud >= 3000 msnmm; VERIFICAR_EN_PDF OCR-10 en tamiz N°40).",
+        "compactacion_minima": "100% MDS Proctor Modificado (Método C), tolerancia -2% aislado con media de 6 puntos >= 100%; cotas ± 10 mm.",
+        "cita": {
+          "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+          "capitulo": "Capítulo 3 y Capítulo 4",
+          "numeral": "3.4.2, 3.5.2, 4.3.2",
+          "tabla_o_ecuacion": "Tablas 4, 5, 24 y 30",
+          "lineas_md": "L160-L176, L304-L320, L484",
+          "criterio": "Requisitos granulométricos, físico-mecánicos y de compactación para subbase granular en pavimentos flexibles."
+        }
+      },
+      "base_granular": {
+        "cbr_minimo_pct_tabla_7": {
+          "vias_locales_y_colectoras": 80,
+          "vias_arteriales_y_expresas": 100
+        },
+        "cbr_minimo_tabla_30": ">= 80% (general en Tabla 30)",
+        "agregado_grueso_tabla_8": {
+          "una_cara_fracturada_min_pct": 80,
+          "dos_caras_fracturadas_min_pct": { "<3000_msnmm": 40, ">=3000_msnmm": 50 },
+          "abrasion_los_angeles_max_pct": 40,
+          "sales_solubles_max_pct": 0.5,
+          "perdida_sulfato_sodio_max_pct_ge3000": 12,
+          "perdida_sulfato_magnesio_max_pct_ge3000": 18
+        },
+        "agregado_fino_tabla_9": {
+          "indice_plastico_max_pct": { "<3000_msnmm": 4, ">3000_msnmm": 2 },
+          "equivalente_arena_min_pct": { "<3000_msnmm": 35, ">3000_msnmm": 45 },
+          "sales_solubles_max_pct": 0.5,
+          "indice_durabilidad_min_pct": 35
+        },
+        "gradacion": "Tabla 6 (Gradaciones A, B, C, D; Gradación A en >= 3000 msnmm; VERIFICAR_EN_PDF OCR-10).",
+        "compactacion_minima": "100% MDS Proctor Modificado (Método C), tolerancia -2% aislado con media de 6 puntos >= 100%; cotas ± 10 mm.",
+        "cita": {
+          "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+          "capitulo": "Capítulo 3 y Capítulo 4",
+          "numeral": "3.4.3, 3.5.2, 4.3.2",
+          "tabla_o_ecuacion": "Tablas 6, 7, 8, 9, 24 y 30",
+          "lineas_md": "L178-L200, L304-L320, L484",
+          "criterio": "Requisitos de CBR diferenciado por tipo de vía (80%/100%), calidad de agregados y compactación para base granular."
+        }
+      },
+      "mezcla_asfaltica_en_caliente": {
+        "grados_asfalto_tabla_B1": [
+          { "condicion": "Frío (T media anual <= 7 °C)", "grado_pen": "PEN 120/150, 85/100" },
+          { "condicion": "Templado (7 °C < T < 24 °C)", "grado_pen": "PEN 85/100, 60/70" },
+          { "condicion": "Caliente (T media anual >= 24 °C)", "grado_pen": "PEN 60/70, 40/50" }
+        ],
+        "agregado_grueso_tabla_10": {
+          "abrasion_los_angeles_max_pct": { "<3000": 40, ">3000": 35 },
+          "perdida_sulfato_sodio_max_pct": { "<3000": 12, ">3000": 10 },
+          "perdida_sulfato_magnesio_max_pct": { "<3000": 18, ">3000": 15 },
+          "indice_durabilidad_min_pct": 35,
+          "particulas_chatas_alargadas_5a1_max_pct": 15,
+          "sales_solubles_max_pct": 0.5,
+          "absorcion_pct": { "<3000": "1,00%", ">3000": "Según Diseño" },
+          "adherencia_MTC_E_519": "+95",
+          "caras_fracturadas_tabla_12": {
+            "locales_y_colectoras": { "<100mm": "65/40", ">100mm": "50/30" },
+            "arteriales_y_expresas": { "<100mm": "85/50", ">100mm": "60/40" }
+          }
+        },
+        "agregado_fino_tablas_11_13_14": {
+          "equivalente_arena_min_pct_tabla_13": { "locales_y_colectoras": 45, "arteriales_y_expresas": 50 },
+          "angularidad_min_pct_tabla_14": { "locales_y_colectoras": 30, "arteriales_y_expresas": 40 },
+          "adhesividad_riedel_weber_min_pct": { "<3000": 4, ">=3000": 6 },
+          "indice_durabilidad_min": 35,
+          "indice_plasticidad": { "<3000": "Máximo 4", ">=3000": "NP" },
+          "sales_solubles_max_pct": 0.5
+        },
+        "gradaciones_tabla_15": "MAC-1 (TM 25 mm), MAC-2 (TM 19 mm), MAC-3 (TM 9,5 mm); libre de terrones de arcilla, <= 1% partículas deleznables (MTC E-221), <= 0,5% materia orgánica (NTP 400.018:2002).",
+        "control_carpeta_terminada_3_5_4": {
+          "compactacion": "Dm >= 0,98 De (Marshall, 4 probetas/jornada) y Di >= 0,97 Dm; mínimo 1 cada 250 m² y mínimo 6 determinaciones por tramo.",
+          "espesor": "em >= ed y ei >= 0,95 ed; mínimo 2 testigos cada 350 m² o fracción.",
+          "lisura_regla_3m": "<= 5 mm en capas de rodadura (<= 10 mm en bacheos), sin depresiones.",
+          "rugosidad_iri": "<= 2,5 m/km en Vías Expresas y donde lo indique el PR.",
+          "deflexiones": "Cada 50 m en tresbolillo en Vías Expresas y donde lo indique el PR (Viga Benkelman MTC E-1002 o equivalente)."
+        },
+        "cita": {
+          "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+          "capitulo": "Capítulo 3 y Anexo B",
+          "numeral": "3.4.4, 3.5.3, 3.5.4, Medio Ambiente",
+          "tabla_o_ecuacion": "Tablas 10-15, 25, B1; Ec. Dm>=0.98De, Di>=0.97Dm, em>=ed, ei>=0.95ed",
+          "lineas_md": "L202-L237, L322-L399, L1106-L1113",
+          "criterio": "Requisitos de agregados, grados PEN de asfalto, tolerancias de mezcla y controles de carpeta terminada."
+        }
+      }
+    },
+    "criterios_diseno_anexo_b": {
+      "coeficientes_capa_aashto_93": {
+        "concreto_asfaltico_caliente": "0,44 / pulg",
+        "base_granular_CBR_100": "0,14 / pulg (1\" MAC = 3,14\" base granular)",
+        "subbase_granular_CBR_30": "0,11 / pulg (1\" MAC = 4,00\" subbase granular)"
+      },
+      "espesores_full_depth_tabla_B2_vehiculos_ligeros": {
+        "seccion_A_locales_y_estac_hasta_200": { "bueno_excelente": "100 mm (4\")", "mediana": "100 mm (4\")", "pobre": "100 mm (4\")" },
+        "seccion_B_estac_200_a_500": { "bueno_excelente": "100 mm (4\")", "mediana": "100 mm (4\")", "pobre": "115 mm (VERIFICAR_EN_PDF OCR-04: 4 ½\")" },
+        "espesor_minimo_carpeta_mm": 50
+      },
+      "espesores_full_depth_tabla_B3_camiones_colectoras": {
+        "seccion_A_hasta_20_camiones_pesados_dia": { "bueno_excelente": "100 mm (4\")", "mediana": "140 mm (VERIFICAR_EN_PDF OCR-04: 5 ½\")", "pobre": "190 mm (VERIFICAR_EN_PDF OCR-04: 7 ½\")" },
+        "seccion_B_21_a_400_camiones_pesados_dia": { "bueno_excelente": "215 mm (8 ½\")", "mediana": "265 mm (VERIFICAR_EN_PDF OCR-04: 10 ½\")", "pobre": "320 mm (VERIFICAR_EN_PDF OCR-04: 12 ½\")" },
+        "espesor_minimo_carpeta_mm": 60
+      },
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Anexo A y Anexo B",
+        "numeral": "COEFICIENTE DE CAPA / ESPESORES DE PAVIMENTOS / FACTORES DE EQUIVALENCIA",
+        "tabla_o_ecuacion": "Tablas B2 y B3",
+        "lineas_md": "L764-L769, L1114-L1153",
+        "criterio": "Conversión de espesores Full-Depth (IS-91) a estructura multicapa flexible mediante coeficientes de capa AASHTO 93."
+      }
+    }
+  },
+  "pavimento_semirrigido_urbano": {
+    "clasificacion_en_ce010": "CE.010 NO define una categoría normativa independiente titulada 'pavimento semirrígido'. Sin embargo, contempla explícitamente: (1) Bases tratadas con asfalto o cemento y suelos estabilizados (cemento/cal) bajo pavimentos flexibles, rígidos o de adoquines; (2) Pavimentos con adoquines intertrabados clasificados en el Glosario como 'PAVIMENTOS SEMI FLEXIBLES (INTERTRABADOS)'; (3) Suelo-cemento y concreto compactado con rodillo (CCR) incluidos dentro de 'PAVIMENTOS RÍGIDOS' en el Glosario y Cap. 4.",
+    "bases_estabilizadas_y_tratadas": {
+      "base_tratada_con_asfalto_anexo_f": {
+        "estabilidad_marshall_minima": "1,800 lb (8,000 N), concreto asfáltico de gradación densa bien compactado",
+        "espesor_minimo_mm": 75,
+        "factor_equivalencia_capa_vs_subbase": "3,40 (25 mm de base tratada con asfalto equivale a 85 mm de subbase granular)"
+      },
+      "base_tratada_con_cemento_anexo_f": {
+        "resistencia_compresion_no_confinada_7d_minima": "650 psi (4,5 MPa)",
+        "espesor_minimo_mm": 100,
+        "factor_equivalencia_capa_vs_subbase": "2,50 (25 mm de base tratada con cemento equivale a 65 mm de subbase granular)"
+      },
+      "subbases_estabilizadas_bajo_rigido": "En pavimentos rígidos sobre subbases estabilizadas (cemento, cal o asfalto), la profundidad de corte de juntas transversales de contracción debe incrementarse de D/4 a D/3 (Anexo D L1345). Se remite a EG del MTC Secciones 306 (suelo-cemento) y 307 (suelo-cal).",
+      "capa_base_asfaltica_base_negra": "Definida en Anexo A (L740-L742) y considerada en Anexo C (L1202-L1206).",
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Cap. 4 / Anexo A / Anexo C / Anexo D / Anexo E / Anexo F / Anexo G",
+        "numeral": "4.3.2 c), Glosario, Materiales del Pavimento",
+        "tabla_o_ecuacion": "Figuras F1(b), F3, F4",
+        "lineas_md": "L492, L702-L704, L740-L742, L946-L953, L1202-L1206, L1345, L1384-L1390, L1414, L1476-L1491, L1524-L1530",
+        "criterio": "Menciones y requisitos técnicos para bases tratadas con asfalto/cemento, suelos estabilizados y soluciones semirrígidas/intertrabadas."
+      }
+    }
+  },
+  "pavimento_adoquinado_urbano": {
+    "denominacion_y_comportamiento": "Pavimentos con Bloques Intertrabados (Adoquines) de Concreto de Cemento Portland; clasificados como 'Pavimentos Semi Flexibles (Intertrabados)' cuyo mecanismo estructural transfiere cargas verticales por corte a través de la arena de sello de las juntas.",
+    "aplicabilidad_y_espesores_minimos_adoquin": {
+      "tabla_30_vias_vehiculares": {
+        "vias_locales": ">= 60 mm",
+        "vias_colectoras": ">= 80 mm",
+        "vias_arteriales": "NR (No Recomendable)",
+        "vias_expresas": "NR (No Recomendable)"
+      },
+      "tabla_31_pavimentos_especiales": {
+        "aceras_veredas_y_pasajes_peatonales": ">= 40 mm",
+        "ciclovias": "NR (No Recomendable) en fila de material de Tabla 31"
+      },
+      "patron_colocacion_vehicular": "Se recomienda espesor mínimo de 60 mm y patrón de colocación en forma de espiga (Anexo F L1462); trama definida por el PR que garantice intertrabado (Anexo G L1542).",
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Capítulo 4, Anexo F y Anexo G",
+        "numeral": "4.3.2, 4.4.2, Materiales del Pavimento",
+        "tabla_o_ecuacion": "Tablas 30 y 31",
+        "lineas_md": "L482-L486, L508-L512, L1462, L1540-L1542",
+        "criterio": "Espesores mínimos de adoquines por tipo de vía (40/60/80 mm), restricciones en arteriales/expresas y recomendación de trama en espiga."
+      }
+    },
+    "resistencia_compresion_y_tipos_ntp_399_611": {
+      "requisito_minimo_tabla_30_vehicular": "f'c >= 380 kg/cm² (38 MPa)",
+      "requisito_minimo_tabla_31_peatonal": "f'c >= 320 kg/cm² (32 MPa)",
+      "tipos_tabla_21": [
+        { "tipo": "Tipo I", "uso": "Adoquines para pavimentos de uso peatonal" },
+        { "tipo": "Tipo II", "uso": "Adoquines para pavimentos de tránsito vehicular ligero" },
+        { "tipo": "Tipo III", "uso": "Adoquines para tránsito vehicular pesado, patios industriales y de contenedores" }
+      ],
+      "tabla_22_resistencia_compresion_muestra_3_unidades": [
+        { "tipo": "Tipo I", "espesor_mm": "40", "promedio_MPa": 31, "minimo_MPa": 28, "estado_ocr": "OK" },
+        { "tipo": "Tipo I", "espesor_mm": "60", "promedio_MPa": 31, "minimo_MPa": 28, "estado_ocr": "OK" },
+        { "tipo": "Tipo II", "espesor_mm": "60", "promedio_MPa": 41, "minimo_MPa": 37, "estado_ocr": "OK" },
+        { "tipo": "Tipo II", "espesor_mm": "80", "promedio_MPa": 37, "minimo_MPa": 33, "estado_ocr": "OK" },
+        { "tipo": "VERIFICAR_EN_PDF (OCR-01: aparece bajo Tipo III, posiblemente Tipo II)", "espesor_mm": "100", "promedio_MPa": 35, "minimo_MPa": 32, "estado_ocr": "VERIFICAR_EN_PDF" },
+        { "tipo": "Tipo III", "espesor_mm": ">= 80", "promedio_MPa": 55, "minimo_MPa": 50, "estado_ocr": "OK" }
+      ],
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Capítulo 3, Capítulo 4 y Anexo G",
+        "numeral": "3.4.6, 4.3.2, 4.4.2",
+        "tabla_o_ecuacion": "Tablas 21, 22, 30 y 31 (NTP 399.611:2003)",
+        "lineas_md": "L274-L284, L484, L510, L1542",
+        "criterio": "Clasificación de adoquines (Tipos I, II, III) y requisitos mínimos de resistencia a compresión por espesor."
+      }
+    },
+    "cama_de_arena": {
+      "espesor_compactado_mm": "Entre 25 mm y 40 mm después de la compactación de los adoquines.",
+      "restriccion_material": "No se debe usar arena proveniente del triturado, ni polvo de piedra.",
+      "granulometria_tabla_19_y_F6": {
+        "norma_tabla_19": "NTP 400.037 (Nota OCR-01: tabla partida entre L268 y L272)",
+        "mallas_tabla_19": { "3/8\"": "100", "N°4": "95-100", "N°8": "80-100", "N°16": "50-80", "N°30": "25-60", "N°50": "05-30", "N°100": "00-10" },
+        "mallas_tabla_F6": { "3/8\" (9,5mm)": "100", "N°4 (4,75mm)": "95-100", "N°8 (2,36mm)": "80-100", "N°16 (1,18mm)": "50-85", "N°30 (600μm)": "25-60", "N°50 (300μm)": "10-30", "N°100 (150μm)": "02-10" }
+      },
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Cap. 3, Cap. 4 y Anexo F",
+        "numeral": "3.4.6, 4.3.2, Materiales del Pavimento",
+        "tabla_o_ecuacion": "Tablas 19, 30 y F6",
+        "lineas_md": "L266-L273, L484, L1464-L1466",
+        "criterio": "Espesor compactado (25-40 mm), prohibición de arena triturada/polvo de piedra y husos granulométricos de cama de arena."
+      }
+    },
+    "arena_de_sello": {
+      "funcion": "Proporciona trabazón vertical y transferencia de corte entre adoquines adyacentes.",
+      "granulometria_tabla_20": {
+        "norma": "NTP 400.011 (Nota OCR-01: valores desplazados a L276)",
+        "mallas": { "N°4": "100", "N°8": "95-100", "N°16": "70-100", "N°30": "40-75", "N°50": "10-35", "N°100": "02-15", "N°200": "00-05" }
+      },
+      "criterio_anexo_f": "Puede ser ligeramente más fina que la cama de arena; máximo 100% pasando malla N° 16 (1,18 mm) y no más de 10% pasando malla N° 200 (75 μm).",
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Cap. 3 y Anexo F",
+        "numeral": "3.4.6, Materiales del Pavimento",
+        "tabla_o_ecuacion": "Tabla 20",
+        "lineas_md": "L270-L276, L1468",
+        "criterio": "Requisitos granulométricos de la arena de sello para asegurar el intertrabado."
+      }
+    },
+    "confinamiento_lateral": {
+      "requisito": "Obligatorio a lo largo de los bordes para prevenir el movimiento de las unidades debido a las fuerzas del tráfico, evitar abertura de juntas y pérdida de trabazón. Se consigue con diferentes diseños de sardineles (Figura F1).",
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Anexo F",
+        "numeral": "Introducción",
+        "tabla_o_ecuacion": "Figura F1",
+        "lineas_md": "L1412-L1418",
+        "criterio": "Exigencia de restricción/confinamiento lateral mediante sardineles."
+      }
+    },
+    "base_y_subbase_adoquines": {
+      "tabla_30_cap_4": {
+        "subbase_cbr_min_pct": 30,
+        "base_cbr_min_pct": 80
+      },
+      "tabla_F7_anexo_f": {
+        "base_granular": {
+          "cbr_min_pct": 80,
+          "ip_max": 6,
+          "ll_max": 25,
+          "compactacion_AASHTO_T180": ">= 95% (Nota: Cap. 3 numeral 3.5.2 b exige 100% Proctor Modificado para base y subbase)",
+          "espesor_minimo_mm": "100 mm para EAL < 500,000; 150 mm para EAL >= 500,000"
+        },
+        "subbase_granular": {
+          "cbr_min_pct": 30,
+          "ip_max": 10,
+          "ll_max": 25,
+          "compactacion_AASHTO_T180": ">= 95%",
+          "espesor_minimo_mm": 100
+        }
+      },
+      "factores_equivalencia_sustitucion_por_subbase": {
+        "base_granular": "1,75 (25 mm base granular = 45 mm subbase granular)",
+        "base_tratada_asfalto": "3,40 (25 mm = 85 mm subbase granular; espesor mín. 75 mm)",
+        "base_tratada_cemento": "2,50 (25 mm = 65 mm subbase granular; espesor mín. 100 mm)"
+      },
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Cap. 3, Cap. 4 y Anexo F",
+        "numeral": "3.4.2, 3.5.2, 4.3.2, Materiales del Pavimento, Curvas de Diseño",
+        "tabla_o_ecuacion": "Tablas 5, 30 y F7",
+        "lineas_md": "L174-L176, L318, L484, L1472-L1491",
+        "criterio": "Requisitos de CBR, plasticidad, espesores mínimos y factores de sustitución de base y subbase bajo adoquines."
+      }
+    },
+    "metodo_diseno_y_control_terminado": {
+      "metodo_anexo_f": "Basado en Rada et al. (1990) y AASHTO 1993: (1) Calcular EAL a 20 años usando Tabla F1 (pt=2,0) y aplicar factor de confiabilidad Fr de Tabla F2 (ecuación omitida en L1438-L1440 -> VERIFICAR_EN_PDF OCR-07); (2) Caracterizar subrasante (Mr o CBR; en ausencia de ensayos usar Tablas F3 SUCS o F4 AASHTO con Tabla F5 de drenaje y conversión 1500 psi = 1% CBR); (3) Entrar a curvas de diseño Figuras F2 (base granular), F3 (base tratada con asfalto) o F4 (base tratada con cemento) [IMÁGENES NO TRANSCRITAS -> VERIFICAR_EN_PDF OCR-08].",
+      "lisura_terminada_3_5_7": "Irregularidades <= 5 mm con regla de 3 m paralela y perpendicular al eje de la vía.",
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Cap. 3 y Anexo F",
+        "numeral": "3.5.7, Curvas de Diseño Estructural",
+        "tabla_o_ecuacion": "Tablas F1-F5, Figuras F2-F4",
+        "lineas_md": "L450-L456, L1434-L1502",
+        "criterio": "Procedimiento de diseño estructural de adoquines y control de lisura en pavimento terminado."
+      }
+    }
+  },
+  "pavimento_rigido_urbano": {
+    "espesores_minimos_losa_tabla_30": {
+      "vias_locales_mm": ">= 150",
+      "vias_colectoras_mm": ">= 150",
+      "vias_arteriales_mm": ">= 150 (VERIFICAR_EN_PDF OCR-17: rowspan=3 en Tabla 30)",
+      "vias_expresas_mm": ">= 200",
+      "otras_soluciones_permitidas": "Concreto con refuerzo secundario, refuerzo principal, concreto con fibras, concreto compactado con rodillo (bajo responsabilidad de la entidad).",
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Capítulo 4",
+        "numeral": "4.3.2",
+        "tabla_o_ecuacion": "Tabla 30",
+        "lineas_md": "L482-L493",
+        "criterio": "Espesores mínimos de losa de concreto hidráulico por jerarquía vial urbana."
+      }
+    },
+    "resistencia_concreto_y_agregados": {
+      "modulo_rotura_MR_minimo_tabla_30": ">= 34 kg/cm² (3,4 MPa) a los 28 días (ensayo viga 150x150x500 mm carga en los tercios ASTM C78 / NTP 339.078:2001).",
+      "fc_aceras_veredas_tabla_31": ">= 175 kg/cm² (17,5 MPa).",
+      "fc_pistas": "Tabla 30 especifica MR >= 34 kg/cm² (no fija un f'c mínimo directo para pistas); numeral 3.5.5 c)-d) permite correlacionar flexo-tracción con compresión (NTP 339.034:1999) cumpliendo Norma E.060 Concreto Armado.",
+      "mr_diseno_anexo_d": "En Tablas D4(a) y D4(b) se usa el MR promedio a 28 días (usualmente 10% a 15% mayor que la resistencia mínima especificada para aceptación).",
+      "tolerancia_aceptacion_MR_3_5_6": "MR a 28 días no menor que resistencia de diseño; se tolera hasta 3,5 kg/cm² por debajo en probetas prismáticas si al menos el 80% de los ensayos son >= resistencia de diseño.",
+      "agregados_tablas_16_17_18": {
+        "particulas_deleznables_max_pct": 3,
+        "pasa_malla_200_max_pct": { "fino": "3% (5% si arena triturada libre de limos/arcillas)", "grueso": "1%" },
+        "carbon_lignito_max_pct": 0.5,
+        "abrasion_los_angeles_grueso_max_pct": 50,
+        "perdida_sulfatos_congelacion_deshielo": { "fino_Na2SO4": "10%", "fino_MgSO4": "15%", "grueso_Na2SO4": "12%", "grueso_MgSO4": "18%" },
+        "equivalente_arena_fino_min_pct": 75,
+        "variacion_modulo_fineza_fino": "± 0,2%",
+        "total_sustancias_perjudiciales_max_pct": 4
+      },
+      "control_obra_y_terminado": {
+        "consistencia": "1 cada 3 m³ en punto de vaciado (MTC E-705).",
+        "resistencia": "1 muestra cada 450 m², mínimo 1 por día.",
+        "lisura_regla_3m": "<= 3 mm paralela y perpendicular al eje de la vía.",
+        "espesor_testigos": "Mínimo 2 testigos cada 350 m² o fracción después de 7 días; si promedio < ed - 15 mm, extraer 4 testigos adicionales."
+      },
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Cap. 3, Cap. 4 y Anexo D",
+        "numeral": "3.4.5, 3.5.5, 3.5.6, 4.3.2, Resistencia a Flexión",
+        "tabla_o_ecuacion": "Tablas 16-18, 26-31",
+        "lineas_md": "L238-L257, L400-L449, L484, L510, L1247-L1252",
+        "criterio": "Requisitos de MR mínimo (3,4 MPa), calidad de agregados, frecuencias de control y tolerancias de resistencia, lisura y espesor."
+      }
+    },
+    "subbase_rigido": {
+      "cbr_minimo_pct": 30,
+      "base": "N.A. (No Aplicable en Tabla 30).",
+      "modulo_k_tabla_D1": [
+        { "tipo_suelo": "Suelos de granos finos (limos y arcillas)", "soporte": "Bajo", "k_pci": "75 - 120", "k_MPa_m": "20 - 34" },
+        { "tipo_suelo": "Arenas y mezclas arena-grava con cantidades moderadas de limo y arcilla", "soporte": "Medio", "k_pci": "130 - 170", "k_MPa_m": "35 - 49" },
+        { "tipo_suelo": "Arenas y mezclas arena-grava relativamente libres de finos plásticos", "soporte": "Alto", "k_pci": "180 - 220", "k_MPa_m": "50 - 60" }
+      ],
+      "normas_mtc_subbase_anexo_e": "Secciones 301 (Capa Anticontaminante), 303 (Subbase Granular), 306 (Suelo-Cemento), 307 (Suelo-Cal) de las EG del MTC.",
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Cap. 3, Cap. 4, Anexo D y Anexo E",
+        "numeral": "3.4.2, 4.3.2, Módulo k, 4.1 Sub-base",
+        "tabla_o_ecuacion": "Tablas 5, 30 y D1; Figura D1",
+        "lineas_md": "L174-L176, L484, L1253-L1266, L1388-L1391",
+        "criterio": "CBR mínimo de subbase (30%) y rangos aproximados del módulo de reacción k de Westergaard."
+      }
+    },
+    "juntas_pasadores_y_barras_amarre": {
+      "juntas_longitudinales": {
+        "espaciamiento": "Coincidir con marcas de carriles (2,4 a 3,7 m); máximo 4,0 m salvo experiencia local satisfactoria.",
+        "profundidad": "D/4 a D/3 del espesor de losa."
+      },
+      "juntas_transversales_contraccion": {
+        "profundidad": "D/4 del espesor de losa; incrementar a D/3 sobre subbases estabilizadas (cemento, cal o asfalto).",
+        "espaciamiento_concreto_simple_tabla_D5": [
+          { "espesor_losa": "5 in (125 mm)", "espaciamiento_m": "3,00 - 3,80" },
+          { "espesor_losa": "6 in (150 mm)", "espaciamiento_m": "3,70 - 4,60" },
+          { "espesor_losa": "7 in (175 mm)", "espaciamiento_m": "4,30 - 4,60" },
+          { "espesor_losa": ">= 8 in (200 mm)", "espaciamiento_m": "4,60" }
+        ],
+        "espaciamiento_concreto_reforzado": "Hasta un máximo de 9,0 m (mallas o fibras metálicas) — siempre requiere dowels de acero en juntas de control."
+      },
+      "juntas_construccion": "Entre concretos de diferentes edades; el PR detallará el procedimiento para adecuada transferencia de carga.",
+      "juntas_dilatacion_expansion": "Se ubicarán y dimensionarán para controlar expansiones por gradiente térmico.",
+      "juntas_aislamiento": "Para evitar contacto con objetos fijos o en intersecciones (buzones, drenajes, cruces de calles).",
+      "pasadores_dowels": {
+        "criterio_uso": "No se requieren en pavimentos residenciales o calles con tráfico ligero (transferencia por trabazón de agregados); pueden requerirse en calles arteriales con altos volúmenes/pesos de camiones; obligatorios en concreto reforzado con juntas espaciadas hasta 9,0 m.",
+        "dimensionamiento_diametro_longitud_espaciamiento": "CE.010 NO proporciona tabla de diámetros, longitudes ni espaciamientos de dowels; en Anexo E (L1394) indica que el PR debe especificar sus características físicas y comportamiento esperado, y remite a Sección 501 EG MTC y PCA IS061P.",
+        "efecto_en_espesor_tablas_D4": "VERIFICAR_EN_PDF (OCR-05 y OCR-06): En Tablas D4(a) y D4(b) las notas de reducción/adición de espesor por dowels están corruptas ('12\"' por '½\"' y símbolos faltantes)."
+      },
+      "barras_amarre": "CE.010 NO menciona explícitamente ni dimensiona 'barras de amarre' (tie bars) en el texto auditado; el Anexo D (L1311) remite a detalles típicos de juntas (no extraídos en el .md — VERIFICAR_EN_PDF OCR-20) y a PCA IS061P.",
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Anexo D y Anexo E",
+        "numeral": "Diseño Estructural, Juntas, 4.2 Losa",
+        "tabla_o_ecuacion": "Tablas D4(a), D4(b) y D5",
+        "lineas_md": "L1241, L1309-L1316, L1331-L1364, L1394",
+        "criterio": "Criterios de espaciamiento y profundidad de juntas, uso de dowels y ausencia de dimensionamiento explícito de barras de amarre."
+      }
+    },
+    "criterios_diseno_anexo_d": {
+      "criterios_limite_pca": "Dos criterios: (1) Erosión (bombeo/erosión de subrasante o subbase en juntas/bordes) y (2) Fatiga por flexión (controla el diseño en esta metodología).",
+      "sardineles_integrales": "Reducen esfuerzos y deflexiones en borde, permitiendo menor espesor de losa (Tabla D4(a) CON sardinel vs Tabla D4(b) SIN sardinel).",
+      "tablas_espesores_D4a_y_D4b": "VERIFICAR_EN_PDF (OCR-05 y OCR-06): Tablas D4(a) y D4(b) presentan corrupción severa en filas de Arterial Mayor, Industrial ADTT=800, Residencial ADTT=20 y notas de dowels.",
+      "factores_proyeccion_tabla_D3": "Tasas 1% a 6% anual para 30 años -> factores de 1,2 a 2,4 (VERIFICAR_EN_PDF OCR-19 en tasas fraccionarias 3½%, 4½%, 5½%).",
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Anexo D",
+        "numeral": "Diseño Estructural, ADTT, Período de Diseño, Sardineles Integrales",
+        "tabla_o_ecuacion": "Tablas D2, D3, D4(a), D4(b)",
+        "lineas_md": "L1237-L1245, L1289-L1308, L1317-L1342",
+        "criterio": "Metodología PCA/ACPA para pavimentos urbanos rígidos con y sin sardinel integral."
+      }
+    }
+  },
+  "pavimentos_especiales": {
+    "tabla_31_aceras_pasajes_ciclovias": {
+      "subrasante": "95% compactación (Granulares Proctor Modificado / Cohesivos Proctor Estándar); espesor compactado >= 150 mm.",
+      "base_cbr_min": { "aceras_veredas_y_pasajes": ">= 30%", "ciclovias": ">= 60%" },
+      "espesor_rodadura": { "asfaltico": ">= 30 mm", "concreto_portland": ">= 100 mm", "adoquines": ">= 40 mm sobre cama de arena fina de 25 a 40 mm" },
+      "material": { "asfaltico": "Concreto asfáltico (preferentemente en caliente; en frío con asfalto emulsificado)", "concreto_portland": "f'c >= 175 kg/cm² (17,5 MPa)", "adoquines": "f'c >= 320 kg/cm² (32 MPa) en aceras/pasajes; N.R. en ciclovías" },
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Capítulo 4",
+        "numeral": "4.4.1 - 4.4.2",
+        "tabla_o_ecuacion": "Tabla 31",
+        "lineas_md": "L498-L512",
+        "criterio": "Requisitos mínimos estructurales y de materiales para aceras/veredas, pasajes peatonales y ciclovías."
+      }
+    }
+  },
+  "rotura_reposicion_y_mantenimiento": {
+    "rotura_y_reposicion_cap_5": {
+      "corte": "Formas geométricas regulares, ángulos rectos, bordes perpendiculares con disco diamantado; rompe-pavimento solo para demolición.",
+      "entibado": "Evaluar necesidad de entibado para excavaciones > 1,50 m de profundidad.",
+      "rellenos": "Cama de apoyo (>= 90% PM), Relleno de confinamiento 15-20 cm sobre ductos (>= 90% PM), Relleno masivo (>= 90% PM cohesivos, >= 95% PM granulares); 1 control cada 50 m por capa.",
+      "reposicion": "Mismas características que pavimento original; si rígido rehabilitado con sobrecapa asfáltica, PR puede reponer con concreto asfáltico de igual SN.",
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Capítulo 5",
+        "numeral": "5.1 - 5.7",
+        "tabla_o_ecuacion": "N/A",
+        "lineas_md": "L514-L591",
+        "criterio": "Criterios técnicos para rotura, excavación, relleno compactado y reposición de pavimentos por servicios públicos."
+      }
+    },
+    "mantenimiento_cap_6": {
+      "responsable": "Municipalidades.",
+      "actividades": ["Mantenimiento rutinario", "Mantenimiento recurrente", "Mantenimiento periódico", "Mantenimiento urgente", "Rehabilitación (refuerzo estructural al cumplir vida de servicio)"],
+      "cita": {
+        "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+        "capitulo": "Capítulo 6",
+        "numeral": "6.1 - 6.4",
+        "tabla_o_ecuacion": "N/A",
+        "lineas_md": "L592-L629",
+        "criterio": "Clasificación de actividades y tareas de gestión del mantenimiento vial urbano."
+      }
+    }
+  },
+  "referencias_cruzadas": {
+    "normas_mtc": [
+      "Especificaciones Generales para Construcción de Carreteras EG-2000 / vigentes del MTC (Secciones 220, 301, 302, 303, 304, 306, 307, 501)",
+      "Manual de Ensayo de Materiales del MTC: MTC E-101, E-111, E-117, E-205, E-207, E-209, E-210, E-211, E-212, E-214, E-215, E-220, E-221 (y E-0221 OCR-16), E-222, E-502, E-504, E-506, E-507, E-508, E-509, E-510, E-519, E-705, E-1001, E-1002",
+      "Reglamento Nacional de Vehículos / Reglamento Nacional de Pesos y Dimensiones Vehiculares"
+    ],
+    "normas_rne": [
+      "Norma E.060 Concreto Armado (L438, L1394)"
+    ],
+    "normas_ntp_indecopi": [
+      "NTP 339.034:1999, 339.076:1982, 339.078:2001, 339.090:1998, 339.126:1998 a 339.129:1998, 339.131:1998, 339.132:1998, 339.134:1998, 339.135:1998, 339.139:1999 a 339.147:2000, 339.150:2001, 339.152:2002, 339.161:2001, 339.169:2002, 339.172:2002, 339.175:2002, 339.177:2002 (y 333.177 OCR-16), 339.178:2002",
+      "NTP 334.099:2001",
+      "NTP 399.611:2003 (Adoquines de concreto)",
+      "NTP 400.011, 400.016:1999, 400.018:2002, 400.019:2002, 400.021:2002, 400.024:1999, 400.037"
+    ],
+    "normas_internacionales": [
+      "AASHTO Guide for Design of Pavement Structures (1993) / AASHTO T-99, T-180",
+      "Instituto del Asfalto: IS-91 (Full-Depth), MS-1 (Thickness Design), MS-23",
+      "PCA / ACPA: IS108.02P, IS061P (1992), PCAPAV MC003X (1990)",
+      "ASTM: C78, C-84 (VERIFICAR_EN_PDF OCR-16), D2487-00, D4791, D4944, D6951",
+      "Rada, G.R. et al. (1990) ASCE Journal of Transportation Vol. 116 N° 5"
+    ],
+    "cita": {
+      "norma": "CE.010 Pavimentos Urbanos (D.S. N° 010-2010-VIVIENDA)",
+      "capitulo": "Cap. 3, Cap. 4 y Anexos A-G",
+      "numeral": "3.1 c), 3.2-3.5, 4.1, Referencias",
+      "tabla_o_ecuacion": "Tablas 1, 3, 5, 8-14, 16-21, 24-29",
+      "lineas_md": "L106, L114-L456, L462, L1063-L1068, L1224, L1365-L1369, L1503-L1509",
+      "criterio": "Inventario completo de normas peruanas e internacionales referenciadas explícitamente en CE.010 (siempre se usará la última versión vigente)."
+    }
+  }
+}

@@ -1,0 +1,1010 @@
+{
+  "metadata": {
+    "norma": "MTC-MAN-SGGP-2014",
+    "titulo": "Manual de Carreteras: Suelos, Geología, Geotecnia y Pavimentos - Sección Suelos y Pavimentos",
+    "resolucion_aprobacion": "R.D. N° 10-2014-MTC/14 (Lima, 09 de abril del 2014; deja sin efecto R.D. N° 05-2013-MTC/14)",
+    "entidad": "Ministerio de Transportes y Comunicaciones (MTC) - Dirección General de Caminos y Ferrocarriles - Dirección de Normatividad Vial",
+    "archivo_fuente": "C:\\Users\\anton\\Documents\\00_DISENO_ESTRUCTURAL_PAVIMENTO\\MTC-MAN-SGGP-2014\\MTC-MAN-SGGP-2014.md",
+    "total_lineas_auditadas": 4330,
+    "ambito_aplicacion": {
+      "aplica_a": [
+        "Carreteras del Sistema Nacional de Carreteras (SINAC): Red Vial Nacional, Red Vial Departamental o Regional y Red Vial Vecinal",
+        "Diseño de nuevas carreteras y de mejoramientos de carreteras",
+        "Proyectos de reconstrucción de carreteras",
+        "Proyectos de refuerzo de pavimentos",
+        "Carreteras en todo su recorrido en forma ininterrumpida, incluso a su paso por la zona urbana"
+      ],
+      "no_aplica_estudio_especial": [
+        "Pavimentos sobre puentes",
+        "Túneles de carreteras",
+        "Carreteras o caminos en áreas de protección ecológica, reservas nacionales, zonas arqueológicas, parques y zonas protegidas",
+        "Tráficos mayores a 1,100 vehículos pesados/día (ambos sentidos, año base) o mayores a 30'000,000 EE (20 años en el carril de diseño) para uso de los Catálogos",
+        "Suelos de subrasante con CBR < 6% en los últimos 0.60 m (requieren estudio geotécnico especial de estabilización/mejoramiento)"
+      ],
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo II",
+        "numeral": "Ámbito de Aplicación",
+        "tabla_o_ecuacion": "Numerales 1 a 6",
+        "lineas_md": "L442-L467",
+        "criterio": "Define el ámbito obligatorio en el SINAC y los casos excluidos que requieren Estudio Especial, incluyendo el tope de 30 millones de EE para catálogos y CBR >= 6% en los últimos 0.60 m."
+      }
+    }
+  },
+  "clasificacion_subrasante": {
+    "categorias_cbr": {
+      "nota_ocr": "En Cuadro 4.11 (L745) y Cuadro 13.7 (L3193), MinerU perdió varios subíndices numéricos de S1..S5. En Cuadro 12.4 (L2231) se confirman So, S3, S4, S5 y los seis rangos exactos de CBR.",
+      "categorias": [
+        { "codigo": "S0", "denominacion": "Sub rasante Inadecuada", "cbr_min_incl": null, "cbr_max_excl": 3.0, "rango_texto": "CBR < 3%", "requiere_estabilizacion": true },
+        { "codigo": "S1", "denominacion": "Sub rasante Insuficiente", "cbr_min_incl": 3.0, "cbr_max_excl": 6.0, "rango_texto": "3% <= CBR < 6%", "requiere_estabilizacion": true },
+        { "codigo": "S2", "denominacion": "Sub rasante Regular", "cbr_min_incl": 6.0, "cbr_max_excl": 10.0, "rango_texto": "6% <= CBR < 10%", "requiere_estabilizacion": false },
+        { "codigo": "S3", "denominacion": "Sub rasante Buena", "cbr_min_incl": 10.0, "cbr_max_excl": 20.0, "rango_texto": "10% <= CBR < 20%", "requiere_estabilizacion": false },
+        { "codigo": "S4", "denominacion": "Sub rasante Muy Buena", "cbr_min_incl": 20.0, "cbr_max_excl": 30.0, "rango_texto": "20% <= CBR < 30%", "requiere_estabilizacion": false },
+        { "codigo": "S5", "denominacion": "Sub rasante Excelente / Extraordinaria", "cbr_min_incl": 30.0, "cbr_max_excl": null, "rango_texto": "CBR >= 30%", "requiere_estabilizacion": false }
+      ],
+      "condicion_ensayo_cbr": "Ensayo MTC E 132 (ASTM D-1883), referido al 95% de la Máxima Densidad Seca (MDS) y penetración de carga de 2.54 mm.",
+      "criterio_obtencion_cbr_diseno": {
+        "con_6_o_mas_valores": "Promedio del total de los valores analizados por sector de características homogéneas.",
+        "con_menos_de_6_valores": "Si los valores son parecidos/similares (dentro de un mismo rango de categoría del Cuadro 4.11), tomar promedio; si no son similares, tomar el valor crítico (el más bajo) o subdividir en subsectores homogéneos de longitud >= 100 m."
+      },
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo IV / Capítulo XII / Capítulo XIII",
+        "numeral": "4.3.g / 12.1 / 13.4.1.c",
+        "tabla_o_ecuacion": "Cuadro 4.11, Cuadro 12.4, Cuadro 13.7",
+        "lineas_md": "L729-L747, L2227-L2235, L3189-L3197",
+        "criterio": "Clasifica la subrasante en 6 categorías (S0 a S5) según CBR al 95% MDS y define las reglas estadísticas para determinar el CBR de diseño por sector homogéneo."
+      }
+    },
+    "criterios_estabilizacion_y_subrasante": {
+      "cbr_minimo_apto_porcentaje": 6.0,
+      "espesor_minimo_subrasante_apta_m": 0.60,
+      "espesor_compactacion_95_mds_m": 0.30,
+      "ensayo_proctor": "Proctor Modificado (MTC EM 115 / ASTM D-1557)",
+      "criterio_cbr_menor_6": "Cuando el CBR < 6% (S0 Inadecuada o S1 Insuficiente), corresponde estabilizar, mejorar o reemplazar los suelos mediante Estudio Especial geotécnico de estabilidad y asentamientos. Con el suelo estabilizado, la estructura de pavimento a colocar corresponderá a la de un Suelo Regular (6% <= CBR < 10%).",
+      "espesor_minimo_para_asignar_categoria_m": 0.60,
+      "regla_espesor_insuficiente": "Si los suelos debajo del nivel superior de la subrasante tienen menos de 0.60 m del material correspondiente a la categoría asignada, se asignará a la categoría inmediata de calidad inferior.",
+      "altura_minima_sobre_napa_freatica_m": {
+        "S4_S5_muy_buena_excelente": 0.60,
+        "S2_S3_regular_buena": 0.80,
+        "S1_insuficiente": 1.00,
+        "S0_inadecuada": 1.20
+      },
+      "capa_anticontaminante_minima_cm": 10,
+      "alternativa_anticontaminante": "Geosintético (geotextil) en subrasantes arcillosas o limosas.",
+      "criterio_heladas_altitud_msnm": 4000,
+      "suelos_susceptibles_heladas": "Suelos limosos y suelos con más del 3% en peso de partículas < 0.02 mm (excepto arenas finas uniformes hasta 10% < 0.02 mm). Reemplazar últimos 0.60 m o elevar rasante.",
+      "sustitucion_suelos_3_a_6_cbr": {
+        "aplicacion": "Solo para subrasantes Insuficientes (3% <= CBR < 6%), plasticidad media, no expansivos.",
+        "material_reemplazo": "CBR >= 10% e IP < 10.",
+        "ecuacion_espesor_reemplazo": "VERIFICAR_EN_PDF (omitida por OCR en L1774-L1778; el texto define E = espesor de reemplazo en cm, ai = coeficiente estructural/cm, mi = coeficiente de drenaje, a partir de la diferencia algebraica entre SNe y SNm).",
+        "espesores_recomendados_cuadro_9_3_cm": [
+          { "ee_min": 0, "ee_max": 25000, "espesor_cm": 25.0 },
+          { "ee_min": 25001, "ee_max": 75000, "espesor_cm": 30.0 },
+          { "ee_min": 75001, "ee_max": 150000, "espesor_cm": 30.0 },
+          { "ee_min": 150001, "ee_max": 300000, "espesor_cm": 35.0 },
+          { "ee_min": 300001, "ee_max": 500000, "espesor_cm": 40.0 },
+          { "ee_min": 500001, "ee_max": 750000, "espesor_cm": 40.0 },
+          { "ee_min": 750001, "ee_max": 1000000, "espesor_cm": 45.0 },
+          { "ee_min": 1000001, "ee_max": 1500000, "espesor_cm": 55.0 },
+          { "ee_min": 1500001, "ee_max": 3000000, "espesor_cm": 55.0 },
+          { "ee_min": 3000001, "ee_max": 5000000, "espesor_cm": 60.0 },
+          { "ee_min": 5000001, "ee_max": 7500000, "espesor_cm": 60.0 },
+          { "ee_min": 7500001, "ee_max": 10000000, "espesor_cm": 65.0 },
+          { "ee_min": 10000001, "ee_max": 12500000, "espesor_cm": 65.0 },
+          { "ee_min": 12500001, "ee_max": 15000000, "espesor_cm": 65.0, "nota_ocr": "En L1786 aparece 12 000 001 a 15 000 00 (VERIFICAR_EN_PDF)" },
+          { "ee_min": 15000001, "ee_max": 20000000, "espesor_cm": 70.0 },
+          { "ee_min": 20000001, "ee_max": 25000000, "espesor_cm": 75.0 },
+          { "ee_min": 25000001, "ee_max": 30000000, "espesor_cm": 75.0 }
+        ],
+        "parametros_asumidos_cuadro_9_3": { "ai_cbr_10_por_cm": 0.021, "m": 1.0 }
+      },
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo III / Capítulo IV / Capítulo IX",
+        "numeral": "3.3 / 4.5.4 / 9.1 / 9.4.1",
+        "tabla_o_ecuacion": "Cuadro 9.3",
+        "lineas_md": "L505-L509, L822-L836, L1695-L1705, L1768-L1788",
+        "criterio": "Establece el umbral obligatorio CBR >= 6% en 0.60 m, alturas mínimas sobre napa freática, protección contra contaminación y heladas, y tabla referencial de reemplazo para 3% <= CBR < 6%."
+      }
+    },
+    "modulo_resiliente": {
+      "criterio_normativo_laboratorio": "Para diseño de pavimentos nuevos se debe obtener MR mediante ensayo de laboratorio según MTC E 128 (AASHTO T274) en vez de correlaciones. El manual señala explícitamente que la correlación TRRL (1983) fue cuestionada en NCHRP 1-40A y no se incluye en AASHTO 2008.",
+      "correlacion_usada_en_catalogos": {
+        "ecuacion_psi": "MR = 2555 * (CBR)^0.64",
+        "unidades_entrada": "CBR en porcentaje (ej. 6 para 6%)",
+        "unidades_salida": "psi (1 MPa = 145.0377 psi; Cuadro 12.5 reporta psi y MPa)",
+        "fuente_declarada": "Correlación CBR - MR emitida por TRRL (usada solo con fines ilustrativos en los catálogos del Manual)",
+        "tabla_cuadro_12_5": [
+          { "cbr_pct": 6, "mr_psi": 8043.0, "mr_mpa": 55.45 },
+          { "cbr_pct": 7, "mr_psi": 8877.0, "mr_mpa": 61.20 },
+          { "cbr_pct": 8, "mr_psi": 9669.0, "mr_mpa": 66.67 },
+          { "cbr_pct": 9, "mr_psi": 10426.0, "mr_mpa": 71.88 },
+          { "cbr_pct": 10, "mr_psi": 11153.0, "mr_mpa": 76.90 },
+          { "cbr_pct": 11, "mr_psi": 11854.0, "mr_mpa": 81.73 },
+          { "cbr_pct": 12, "mr_psi": 12533.0, "mr_mpa": 86.41 },
+          { "cbr_pct": 13, "mr_psi": 13192.0, "mr_mpa": 90.96 },
+          { "cbr_pct": 14, "mr_psi": 13833.0, "mr_mpa": 95.38 },
+          { "cbr_pct": 15, "mr_psi": 14457.0, "mr_mpa": 99.68 },
+          { "cbr_pct": 16, "mr_psi": 15067.0, "mr_mpa": 103.88 },
+          { "cbr_pct": 17, "mr_psi": 15663.0, "mr_mpa": 107.99 },
+          { "cbr_pct": 18, "mr_psi": 16247.0, "mr_mpa": 112.02 },
+          { "cbr_pct": 19, "mr_psi": 16819.0, "mr_mpa": 115.96 },
+          { "cbr_pct": 20, "mr_psi": 17380.0, "mr_mpa": 119.83 },
+          { "cbr_pct": 21, "mr_psi": 17931.0, "mr_mpa": 123.63 },
+          { "cbr_pct": 22, "mr_psi": 18473.0, "mr_mpa": 127.37 },
+          { "cbr_pct": 23, "mr_psi": 19006.0, "mr_mpa": 131.04 },
+          { "cbr_pct": 24, "mr_psi": 19531.0, "mr_mpa": 134.66 },
+          { "cbr_pct": 25, "mr_psi": 20048.0, "mr_mpa": 138.23 },
+          { "cbr_pct": 26, "mr_psi": 20558.0, "mr_mpa": 141.74 },
+          { "cbr_pct": 27, "mr_psi": 21060.0, "mr_mpa": 145.20 },
+          { "cbr_pct": 28, "mr_psi": 21556.0, "mr_mpa": 148.62 },
+          { "cbr_pct": 29, "mr_psi": 22046.0, "mr_mpa": 152.00 },
+          { "cbr_pct": 30, "mr_psi": 22529.0, "mr_mpa": 155.33 }
+        ]
+      },
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo IV / Capítulo XII",
+        "numeral": "4.3.h / 12.1.1.II.b / 12.2.2",
+        "tabla_o_ecuacion": "Cuadro 12.5 y encabezados de Figuras 12.2 a 12.5",
+        "lineas_md": "L754-L768, L2265-L2277, L2524, L2542",
+        "criterio": "Prioriza ensayo de laboratorio MTC E 128, pero emplea MR (psi) = 2555 * CBR^0.64 (TRRL) en los catálogos ilustrativos del Manual."
+      }
+    }
+  },
+  "clasificacion_trafico": {
+    "eje_estandar": "Eje simple de ruedas dobles de 8.2 ton (18,000 lb / 80 kN) con presión de neumáticos de 80 psi.",
+    "factores_distribucion_fd_fc": {
+      "tabla_cuadro_6_1": [
+        { "calzadas": 1, "sentidos": 1, "carriles_por_sentido": 1, "fd": 1.00, "fc": 1.00, "fd_x_fc": 1.00 },
+        { "calzadas": 1, "sentidos": 1, "carriles_por_sentido": 2, "fd": 1.00, "fc": 0.80, "fd_x_fc": 0.80 },
+        { "calzadas": 1, "sentidos": 1, "carriles_por_sentido": 3, "fd": 1.00, "fc": 0.60, "fd_x_fc": 0.60 },
+        { "calzadas": 1, "sentidos": 1, "carriles_por_sentido": 4, "fd": 1.00, "fc": 0.50, "fd_x_fc": 0.50 },
+        { "calzadas": 1, "sentidos": 2, "carriles_por_sentido": 1, "fd": 0.50, "fc": 1.00, "fd_x_fc": 0.50 },
+        { "calzadas": 1, "sentidos": 2, "carriles_por_sentido": 2, "fd": 0.50, "fc": 0.80, "fd_x_fc": 0.40 },
+        { "calzadas": 2, "sentidos": 2, "carriles_por_sentido": 1, "fd": 0.50, "fc": 1.00, "fd_x_fc": 0.50 },
+        { "calzadas": 2, "sentidos": 2, "carriles_por_sentido": 2, "fd": 0.50, "fc": 0.80, "fd_x_fc": 0.40 },
+        { "calzadas": 2, "sentidos": 2, "carriles_por_sentido": 3, "fd": 0.50, "fc": 0.60, "fd_x_fc": 0.30 },
+        { "calzadas": 2, "sentidos": 2, "carriles_por_sentido": 4, "fd": 0.50, "fc": 0.50, "fd_x_fc": 0.25 }
+      ],
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo VI",
+        "numeral": "6.2",
+        "tabla_o_ecuacion": "Cuadro 6.1",
+        "lineas_md": "L1327-L1341",
+        "criterio": "Define factores direccional (Fd), de carril (Fc) y ponderado (Fd x Fc) para determinar el tránsito en el carril de diseño."
+      }
+    },
+    "proyeccion_y_crecimiento": {
+      "ecuacion_proyeccion": "Ton = To * (1 + r)^(n - 1)",
+      "ecuacion_fca": "Fca = ((1 + r)^n - 1) / r",
+      "rango_tipico_tasa_r_pct": "2% a 6%",
+      "nota_ocr_cuadro_6_2": "Cuadro 6.2 (L1367) contiene valores anómalos por OCR/edición: año 5 r=3% dice 3.19 (fórmula da 5.31) y año 14 r=5% dice 19.16 (fórmula da 19.60). VERIFICAR_EN_PDF.",
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo VI",
+        "numeral": "6.3",
+        "tabla_o_ecuacion": "Cuadro 6.2 y Ecuaciones de proyección y Fca",
+        "lineas_md": "L1343-L1383",
+        "criterio": "Fórmulas de proyección geométrica anual y Factor de Crecimiento Acumulado (Fca)."
+      }
+    },
+    "factores_equivalencia_carga_por_eje": {
+      "afirmados_flexibles_semirrigidos_cuadro_6_3": {
+        "eje_simple_rueda_simple_EEs1": "[P / 6.6]^4.0",
+        "eje_simple_rueda_doble_EEs2": "[P / 8.2]^4.0",
+        "eje_tandem_1RD_1RS_EETA1": "[P / 14.8]^4.0",
+        "eje_tandem_2RD_EETA2": "[P / 15.1]^4.0",
+        "eje_tridem_2RD_1RS_EETR1": "VERIFICAR_EN_PDF (en L1405 aparece '[ P / 20.7 ].9', exponente truncado por OCR; Cuadro 6.9 confirma cálculo con 3.9 para tridem)",
+        "eje_tridem_3RD_EETR2": "VERIFICAR_EN_PDF (en L1405 aparece '[ P / 21.8 ].9', exponente truncado por OCR; Cuadro 6.9 para P=23t da 1.232 que coincide con (23/21.8)^3.9)",
+        "unidades_P": "toneladas métricas"
+      },
+      "pavimentos_rigidos_cuadro_6_4": {
+        "eje_simple_rueda_simple_EEs1": "[P / 6.6]^4.1",
+        "eje_simple_rueda_doble_EEs2": "[P / 8.2]^4.1",
+        "eje_tandem_1RD_1RS_EETA1": "[P / 13.0]^4.1",
+        "eje_tandem_2RD_EETA2": "[P / 13.3]^4.1",
+        "eje_tridem_2RD_1RS_EETR1": "[P / 16.6]^4.0",
+        "eje_tridem_3RD_EETR2": "[P / 17.5]^4.0",
+        "unidades_P": "toneladas métricas"
+      },
+      "factor_presion_neumaticos_fp": {
+        "afirmados_y_rigidos": 1.0,
+        "flexibles_y_semirrigidos": "Cuadro 6.13 (L1504-L1506) según espesor de capa de rodadura (50 a 200 mm) y Presión de Contacto del Neumático PCN = 0.90 * Presión de inflado (80 a 140 psi). Para PCN = 80 psi, Fp = 1.00.",
+        "nota_ocr": "Las notas al pie del Cuadro 6.13 (L1506) están gravemente corruptas por OCR (VERIFICAR_EN_PDF)."
+      },
+      "ecuacion_nrep_ee": {
+        "ecuacion": "VERIFICAR_EN_PDF (celda vacía en L1510: 'Nrep de EE 8.2 ton =')",
+        "ecuacion_ee_dia_carril": "EEdía-carril = IMDpi * Fd * Fc * Fvpi * Fpi",
+        "parametros_definidos": ["EEdía-carril", "Fca", "365", "Sumatoria de todos los tipos de vehículo pesado"]
+      },
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo VI",
+        "numeral": "6.4",
+        "tabla_o_ecuacion": "Cuadro 6.3, Cuadro 6.4, Cuadro 6.13",
+        "lineas_md": "L1385-L1515",
+        "criterio": "Relaciones simplificadas de ejes equivalentes por tipo de eje y pavimento, y factor de ajuste por presión de neumáticos."
+      }
+    },
+    "rangos_caminos_no_pavimentados": {
+      "tabla_cuadro_6_14": [
+        { "categoria": "TONP1", "ee_min_excl": 0, "ee_max_incl": 25000, "rango_texto": "<= 25,000 EE" },
+        { "categoria": "TONP2", "ee_min_excl": 25000, "ee_max_incl": 75000, "rango_texto": "> 25,000 EE <= 75,000 EE" },
+        { "categoria": "TONP3", "ee_min_excl": 75000, "ee_max_incl": 150000, "rango_texto": "> 75,000 EE <= 150,000 EE" },
+        { "categoria": "TONP4", "ee_min_excl": 150000, "ee_max_incl": 300000, "rango_texto": "> 150,000 EE <= 300,000 EE" }
+      ],
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo VI",
+        "numeral": "6.5.1",
+        "tabla_o_ecuacion": "Cuadro 6.14",
+        "lineas_md": "L1522-L1536",
+        "criterio": "Clasifica el tráfico en caminos no pavimentados (afirmados) hasta 300,000 EE en 4 categorías."
+      }
+    },
+    "rangos_caminos_pavimentados": {
+      "tabla_cuadro_6_15_12_1_a_12_3_14_1_a_14_3": [
+        { "categoria": "Tp0", "grupo": "Bajo Volumen de Tránsito", "ee_min_excl": 75000, "ee_max_incl": 150000, "rango_texto": "> 75,000 EE <= 150,000 EE" },
+        { "categoria": "Tp1", "grupo": "Bajo Volumen de Tránsito", "ee_min_excl": 150000, "ee_max_incl": 300000, "rango_texto": "> 150,000 EE <= 300,000 EE" },
+        { "categoria": "Tp2", "grupo": "Bajo Volumen de Tránsito", "ee_min_excl": 300000, "ee_max_incl": 500000, "rango_texto": "> 300,000 EE <= 500,000 EE" },
+        { "categoria": "Tp3", "grupo": "Bajo Volumen de Tránsito", "ee_min_excl": 500000, "ee_max_incl": 750000, "rango_texto": "> 500,000 EE <= 750,000 EE" },
+        { "categoria": "Tp4", "grupo": "Bajo Volumen de Tránsito", "ee_min_excl": 750000, "ee_max_incl": 1000000, "rango_texto": "> 750,000 EE <= 1'000,000 EE" },
+        { "categoria": "Tp5", "grupo": "Resto de Caminos", "ee_min_excl": 1000000, "ee_max_incl": 1500000, "rango_texto": "> 1'000,000 EE <= 1'500,000 EE" },
+        { "categoria": "Tp6", "grupo": "Resto de Caminos", "ee_min_excl": 1500000, "ee_max_incl": 3000000, "rango_texto": "> 1'500,000 EE <= 3'000,000 EE" },
+        { "categoria": "Tp7", "grupo": "Resto de Caminos", "ee_min_excl": 3000000, "ee_max_incl": 5000000, "rango_texto": "> 3'000,000 EE <= 5'000,000 EE" },
+        { "categoria": "Tp8", "grupo": "Resto de Caminos", "ee_min_excl": 5000000, "ee_max_incl": 7500000, "rango_texto": "> 5'000,000 EE <= 7'500,000 EE" },
+        { "categoria": "Tp9", "grupo": "Resto de Caminos", "ee_min_excl": 7500000, "ee_max_incl": 10000000, "rango_texto": "> 7'500,000 EE <= 10'000,000 EE" },
+        { "categoria": "Tp10", "grupo": "Resto de Caminos", "ee_min_excl": 10000000, "ee_max_incl": 12500000, "rango_texto": "> 10'000,000 EE <= 12'500,000 EE" },
+        { "categoria": "Tp11", "grupo": "Resto de Caminos", "ee_min_excl": 12500000, "ee_max_incl": 15000000, "rango_texto": "> 12'500,000 EE <= 15'000,000 EE" },
+        { "categoria": "Tp12", "grupo": "Resto de Caminos", "ee_min_excl": 15000000, "ee_max_incl": 20000000, "rango_texto": "> 15'000,000 EE <= 20'000,000 EE" },
+        { "categoria": "Tp13", "grupo": "Resto de Caminos", "ee_min_excl": 20000000, "ee_max_incl": 25000000, "rango_texto": "> 20'000,000 EE <= 25'000,000 EE" },
+        { "categoria": "Tp14", "grupo": "Resto de Caminos", "ee_min_excl": 25000000, "ee_max_incl": 30000000, "rango_texto": "> 25'000,000 EE <= 30'000,000 EE" },
+        { "categoria": "Tp15", "grupo": "Estudio Específico", "ee_min_excl": 30000000, "ee_max_incl": null, "rango_texto": "> 30'000,000 EE (Estudio Específico)" }
+      ],
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo VI / Capítulo XII / Capítulo XIV",
+        "numeral": "6.5.2 / 12.1 / 14.1.1",
+        "tabla_o_ecuacion": "Cuadro 6.15, Cuadros 12.1-12.3, Cuadros 14.1-14.3",
+        "lineas_md": "L1538-L1552, L2197-L2225, L3371-L3400",
+        "criterio": "Define categorías Tp0 a Tp15 según Ejes Equivalentes acumulados en el carril de diseño; <= 1'000,000 EE es bajo volumen y > 30'000,000 EE requiere Estudio Específico."
+      }
+    },
+    "periodos_de_diseno": {
+      "afirmados_anios": 10,
+      "bajo_volumen_pavimentado_anios": 10,
+      "pavimento_flexible": "Hasta 10 años (bajo volumen), dos etapas de 10 años (total 20 años) o una etapa de 20 años.",
+      "pavimento_semirrigido_base_tratada": "20 años (dos etapas de 10 años o una etapa de 20 años), para tráfico > 1'000,000 EE.",
+      "pavimento_semirrigido_adoquines": "20 años (hasta 15'000,000 EE).",
+      "pavimento_rigido": "Mínimo 20 años.",
+      "refuerzo_pavimento_flexible": "Mínimo 5 años y máximo 10 años.",
+      "refuerzo_pavimento_semirrigido": "Mínimo 10 años y máximo 20 años.",
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulos VI, XI, XII, XIII, XIV",
+        "numeral": "6.5.2, 11.1, 12.1.1.I, 12.4.3, 13.1.1, 13.3, 13.4.1.b, 14.1.1.I",
+        "tabla_o_ecuacion": "Texto normativo",
+        "lineas_md": "L1552, L2082, L2253, L2711, L2919, L3145, L3177, L3361",
+        "criterio": "Períodos de diseño reglamentarios según tipo de pavimento e intervención."
+      }
+    }
+  },
+  "parametros_generales": {
+    "confiabilidad_flexible_semirrigido": {
+      "una_etapa_10_o_20_anios": [
+        { "trafico": "Tp0", "ee_rango": "75,000 - 150,000", "R_pct": 65, "ZR": -0.385 },
+        { "trafico": "Tp1", "ee_rango": "150,001 - 300,000", "R_pct": 70, "ZR": -0.524 },
+        { "trafico": "Tp2", "ee_rango": "300,001 - 500,000", "R_pct": 75, "ZR": -0.674 },
+        { "trafico": "Tp3", "ee_rango": "500,001 - 750,000", "R_pct": 80, "ZR": -0.842 },
+        { "trafico": "Tp4", "ee_rango": "750,001 - 1'000,000", "R_pct": 80, "ZR": -0.842 },
+        { "trafico": "Tp5", "ee_rango": "1'000,001 - 1'500,000", "R_pct": 85, "ZR": -1.036 },
+        { "trafico": "Tp6", "ee_rango": "1'500,001 - 3'000,000", "R_pct": 85, "ZR": -1.036 },
+        { "trafico": "Tp7", "ee_rango": "3'000,001 - 5'000,000", "R_pct": 85, "ZR": -1.036 },
+        { "trafico": "Tp8", "ee_rango": "5'000,001 - 7'500,000", "R_pct": 90, "ZR": -1.282 },
+        { "trafico": "Tp9", "ee_rango": "7'500,001 - 10'000,000", "R_pct": 90, "ZR": -1.282 },
+        { "trafico": "Tp10", "ee_rango": "10'000,001 - 12'500,000", "R_pct": 90, "ZR": -1.282 },
+        { "trafico": "Tp11", "ee_rango": "12'500,001 - 15'000,000", "R_pct": 90, "ZR": -1.282 },
+        { "trafico": "Tp12", "ee_rango": "15'000,001 - 20'000,000", "R_pct": 95, "ZR": -1.645 },
+        { "trafico": "Tp13", "ee_rango": "20'000,001 - 25'000,000", "R_pct": 95, "ZR": -1.645 },
+        { "trafico": "Tp14", "ee_rango": "25'000,001 - 30'000,000", "R_pct": 95, "ZR": -1.645 },
+        { "trafico": "Tp15", "ee_rango": "> 30'000,000", "R_pct": 95, "ZR": -1.645 }
+      ],
+      "dos_etapas_10_anios_cada_una": [
+        { "trafico": "Tp0", "R_etapa_pct": 81, "R_total_pct": 65, "ZR_etapa": -0.878 },
+        { "trafico": "Tp1", "R_etapa_pct": 84, "R_total_pct": 70, "ZR_etapa": -0.994 },
+        { "trafico": "Tp2", "R_etapa_pct": 87, "R_total_pct": 75, "ZR_etapa": -1.126 },
+        { "trafico": "Tp3", "R_etapa_pct": 89, "R_total_pct": 80, "ZR_etapa": -1.227 },
+        { "trafico": "Tp4", "R_etapa_pct": 89, "R_total_pct": 80, "ZR_etapa": -1.227 },
+        { "trafico": "Tp5", "R_etapa_pct": 92, "R_total_pct": 85, "ZR_etapa": -1.405 },
+        { "trafico": "Tp6", "R_etapa_pct": 92, "R_total_pct": 85, "ZR_etapa": -1.405 },
+        { "trafico": "Tp7", "R_etapa_pct": 92, "R_total_pct": 85, "ZR_etapa": -1.405 },
+        { "trafico": "Tp8", "R_etapa_pct": 95, "R_total_pct": 90, "ZR_etapa": -1.645 },
+        { "trafico": "Tp9", "R_etapa_pct": 95, "R_total_pct": 90, "ZR_etapa": -1.645 },
+        { "trafico": "Tp10", "R_etapa_pct": 95, "R_total_pct": 90, "ZR_etapa": -1.645 },
+        { "trafico": "Tp11", "R_etapa_pct": 95, "R_total_pct": 90, "ZR_etapa": -1.645 },
+        { "trafico": "Tp12", "R_etapa_pct": 97, "R_total_pct": 95, "ZR_etapa": -1.881 },
+        { "trafico": "Tp13", "R_etapa_pct": 97, "R_total_pct": 95, "ZR_etapa": -1.881 },
+        { "trafico": "Tp14", "R_etapa_pct": 97, "R_total_pct": 95, "ZR_etapa": -1.881 },
+        { "trafico": "Tp15", "R_etapa_pct": 97, "R_total_pct": 95, "ZR_etapa": -1.881 }
+      ],
+      "ecuacion_confiabilidad_por_etapas": "VERIFICAR_EN_PDF (omitida por OCR entre L2295 y L2297; el texto indica 'elevado a la potencia inversa del número de etapas')",
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo XII",
+        "numeral": "12.1.1.II.c y 12.1.1.II.d",
+        "tabla_o_ecuacion": "Cuadros 12.6, 12.7, 12.8 y 12.9",
+        "lineas_md": "L2279-L2324",
+        "criterio": "Niveles de confiabilidad R y desviación estándar normal ZR para diseño en 1 etapa y en 2 etapas de 10 años."
+      }
+    },
+    "confiabilidad_rigido": {
+      "una_etapa_20_anios": [
+        { "trafico": "Tp0", "ee_rango": "100,000 - 150,000", "R_pct": 65, "ZR": -0.385 },
+        { "trafico": "Tp1", "ee_rango": "150,001 - 300,000", "R_pct": 70, "ZR": -0.524 },
+        { "trafico": "Tp2", "ee_rango": "300,001 - 500,000", "R_pct": 75, "ZR": -0.674 },
+        { "trafico": "Tp3", "ee_rango": "500,001 - 750,000", "R_pct": 80, "ZR": -0.842 },
+        { "trafico": "Tp4", "ee_rango": "750,001 - 1'000,000", "R_pct": 80, "ZR": -0.842 },
+        { "trafico": "Tp5", "ee_rango": "1'000,001 - 1'500,000", "R_pct": 85, "ZR": -1.036 },
+        { "trafico": "Tp6", "ee_rango": "1'500,001 - 3'000,000", "R_pct": 85, "ZR": -1.036 },
+        { "trafico": "Tp7", "ee_rango": "3'000,001 - 5'000,000", "R_pct": 85, "ZR": -1.036 },
+        { "trafico": "Tp8", "ee_rango": "5'000,001 - 7'500,000", "R_pct": 90, "ZR": -1.282 },
+        { "trafico": "Tp9", "ee_rango": "7'500,001 - 10'000,000", "R_pct": 90, "ZR": -1.282 },
+        { "trafico": "Tp10", "ee_rango": "10'000,001 - 12'500,000", "R_pct": 90, "ZR": -1.282 },
+        { "trafico": "Tp11", "ee_rango": "12'500,001 - 15'000,000", "R_pct": 90, "ZR": -1.282 },
+        { "trafico": "Tp12", "ee_rango": "15'000,001 - 20'000,000", "R_pct": 90, "ZR": -1.282 },
+        { "trafico": "Tp13", "ee_rango": "20'000,001 - 25'000,000", "R_pct": 90, "ZR": -1.282 },
+        { "trafico": "Tp14", "ee_rango": "25'000,001 - 30'000,000", "R_pct": 90, "ZR": -1.282 },
+        { "trafico": "Tp15", "ee_rango": "> 30'000,000", "R_pct": 95, "ZR": -1.645 }
+      ],
+      "nota_diferencia_con_flexible": "En Cuadro 14.5 para pavimentos rígidos, TP12 a TP14 tienen R=90% (ZR=-1.282), mientras que en Cuadros 12.6/12.8 para flexibles tienen R=95% (ZR=-1.645).",
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo XIV",
+        "numeral": "14.1.1.II",
+        "tabla_o_ecuacion": "Cuadro 14.5",
+        "lineas_md": "L3425-L3433",
+        "criterio": "Niveles de confiabilidad R y ZR para pavimentos rígidos en una sola etapa de 20 años."
+      }
+    },
+    "desviacion_estandar_combinada_S0": {
+      "flexible_y_semirrigido": {
+        "rango_aashto": "0.40 a 0.50",
+        "valor_adoptado_manual": 0.45,
+        "cita": {
+          "norma": "MTC-MAN-SGGP-2014",
+          "capitulo": "Capítulo XII",
+          "numeral": "12.1.1.II.e",
+          "tabla_o_ecuacion": "Texto normativo",
+          "lineas_md": "L2325-L2327",
+          "criterio": "Adopta S0 = 0.45 para pavimentos flexibles y semirrígidos."
+        }
+      },
+      "rigido": {
+        "rango_aashto": "0.30 a 0.40",
+        "valor_recomendado_manual": 0.35,
+        "cita": {
+          "norma": "MTC-MAN-SGGP-2014",
+          "capitulo": "Capítulo XIV",
+          "numeral": "14.1.1.II",
+          "tabla_o_ecuacion": "Texto normativo",
+          "lineas_md": "L3419-L3423",
+          "criterio": "Recomienda S0 = 0.35 para pavimentos rígidos."
+        }
+      }
+    },
+    "serviciabilidad": {
+      "flexible_y_semirrigido": {
+        "rangos": [
+          { "traficos": ["Tp0", "Tp1", "Tp2", "Tp3", "Tp4"], "ee_rango": "75,000 - 1'000,000", "pi": 3.80, "pt": 2.00, "delta_psi": 1.80 },
+          { "traficos": ["Tp5", "Tp6", "Tp7", "Tp8", "Tp9", "Tp10", "Tp11"], "ee_rango": "1'000,001 - 15'000,000", "pi": 4.00, "pt": 2.50, "delta_psi": 1.50 },
+          { "traficos": ["Tp12", "Tp13", "Tp14", "Tp15"], "ee_rango": "> 15'000,000", "pi": 4.20, "pt": 3.00, "delta_psi": 1.20 }
+        ],
+        "cita": {
+          "norma": "MTC-MAN-SGGP-2014",
+          "capitulo": "Capítulo XII",
+          "numeral": "12.1.1.II.f",
+          "tabla_o_ecuacion": "Cuadros 12.10, 12.11 y 12.12",
+          "lineas_md": "L2329-L2363",
+          "criterio": "Define Pi, Pt y delta_PSI por rango de tráfico para pavimentos flexibles y semirrígidos."
+        }
+      },
+      "rigido": {
+        "rangos": [
+          { "traficos": ["Tp1", "Tp2", "Tp3", "Tp4"], "ee_rango": "150,001 - 1'000,000", "pi": 4.10, "pt": 2.00, "delta_psi": 2.10 },
+          { "traficos": ["Tp5", "Tp6", "Tp7", "Tp8", "Tp9", "Tp10", "Tp11"], "ee_rango": "1'000,001 - 15'000,000", "pi": 4.30, "pt": 2.50, "delta_psi": 1.80 },
+          { "traficos": ["Tp12", "Tp13", "Tp14", "Tp15"], "ee_rango": "> 15'000,000", "pi": 4.50, "pt": 3.00, "delta_psi": 1.50 }
+        ],
+        "cita": {
+          "norma": "MTC-MAN-SGGP-2014",
+          "capitulo": "Capítulo XIV",
+          "numeral": "14.1.1.II",
+          "tabla_o_ecuacion": "Cuadro 14.4",
+          "lineas_md": "L3401-L3411",
+          "criterio": "Define Pi, Pt y delta_PSI por rango de tráfico para pavimentos rígidos."
+        }
+      }
+    },
+    "coeficientes_drenaje": {
+      "flexible_semirrigido_mi": {
+        "ecuacion_t50": "t50 = (nc * L^2) / (2 * K) * (H + S * L)",
+        "nota_ecuacion_t50": "En L2397 aparece '(H + SL)' multiplicando en vez de en el denominador; verificar en PDF original (VERIFICAR_EN_PDF).",
+        "calidad_drenaje_cuadro_12_14": {
+          "Excelente": "2 horas",
+          "Bueno": "1 día",
+          "Mediano": "1 semana",
+          "Malo": "1 mes",
+          "Muy malo": "El agua no evacua"
+        },
+        "tabla_cuadro_12_15": {
+          "Excelente": { "<1%": "1.40 - 1.35", "1%-5%": "1.35 - 1.30", "5%-25%": "1.30 - 1.20", ">25%": "1.20" },
+          "Bueno": { "<1%": "1.35 - 1.25", "1%-5%": "1.25 - 1.15", "5%-25%": "1.15 - 1.00", ">25%": "1.00" },
+          "Regular": { "<1%": "1.25 - 1.15", "1%-5%": "1.15 - 1.05", "5%-25%": "1.00 - 0.80", ">25%": "0.80" },
+          "Insuficiente": { "<1%": "1.15 - 1.05", "1%-5%": "1.05 - 0.80", "5%-25%": "0.80 - 0.60", ">25%": "0.60" },
+          "Muy Insuficiente": { "<1%": "1.05 - 0.95", "1%-5%": "0.95 - 0.75", "5%-25%": "0.75 - 0.40", ">25%": "0.40" }
+        },
+        "valor_asumido_catalogos": 1.00,
+        "cita": {
+          "norma": "MTC-MAN-SGGP-2014",
+          "capitulo": "Capítulo XII",
+          "numeral": "12.1.1.II.g",
+          "tabla_o_ecuacion": "Cuadro 12.14 y Cuadro 12.15",
+          "lineas_md": "L2387-L2427",
+          "criterio": "Valores recomendados del coeficiente de drenaje mi para bases y subbases granulares no tratadas en pavimentos flexibles (AASHTO 93)."
+        }
+      },
+      "rigido_Cd": {
+        "rango_general": "0.70 a 1.25",
+        "valor_asumido_catalogos": 1.00,
+        "condiciones_cuadro_14_8": {
+          "Excelente": { "50%_sat": "2 horas", "85%_sat": "2 horas" },
+          "Bueno": { "50%_sat": "1 día", "85%_sat": "2 a 5 horas" },
+          "Regular": { "50%_sat": "1 semana", "85%_sat": "5 a 10 horas" },
+          "Insuficiente": { "50%_sat": "1 mes", "85%_sat": "más de 10 horas" },
+          "Muy Insuficiente": { "50%_sat": "El agua no drena", "85%_sat": "mucho más de 10 horas" }
+        },
+        "tabla_cuadro_14_9": {
+          "Excelente": { "<1%": "1.25 - 1.20", "1%-5%": "1.20 - 1.15", "5%-25%": "1.15 - 1.10", ">25%": "1.10" },
+          "Bueno": { "<1%": "1.20 - 1.15", "1%-5%": "1.15 - 1.10", "5%-25%": "1.10 - 1.00", ">25%": "1.00" },
+          "Regular": { "<1%": "1.15 - 1.10", "1%-5%": "1.10 - 1.00", "5%-25%": "1.00 - 0.90", ">25%": "0.90" },
+          "Insuficiente": { "<1%": "1.10 - 1.00", "1%-5%": "1.00 - 0.90", "5%-25%": "0.90 - 0.80", ">25%": "0.80" },
+          "Muy Insuficiente": { "<1%": "1.00 - 0.90", "1%-5%": "0.90 - 0.80", "5%-25%": "0.80 - 0.70", ">25%": "0.70" }
+        },
+        "cita": {
+          "norma": "MTC-MAN-SGGP-2014",
+          "capitulo": "Capítulo XIV",
+          "numeral": "14.1.1.II",
+          "tabla_o_ecuacion": "Cuadro 14.8 y Cuadro 14.9",
+          "lineas_md": "L3498-L3527",
+          "criterio": "Define condiciones de drenaje y coeficiente Cd para capas granulares bajo losa de concreto."
+        }
+      }
+    }
+  },
+  "pavimento_flexible": {
+    "ecuacion_aashto_93_sn": {
+      "ecuacion": "VERIFICAR_EN_PDF",
+      "motivo": "MinerU omitió por completo la fórmula entre L2257 ('La ecuación básica para el diseño de la estructura de un pavimento flexible es la siguiente:') y L2259 ('A partir de esta ecuación se desprenden las siguientes definiciones:').",
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo XII",
+        "numeral": "12.1.1.II",
+        "tabla_o_ecuacion": "Ecuación básica de diseño flexible (AASHTO 93)",
+        "lineas_md": "L2257-L2264",
+        "criterio": "Ecuación omitida por OCR de MinerU; debe verificarse literalmente en el PDF original."
+      }
+    },
+    "ecuacion_numero_estructural_capas": {
+      "ecuacion": "VERIFICAR_EN_PDF",
+      "motivo": "En L2369 MinerU produjo una tabla vacía 'SN ='. En L2373-L2375 se definen los parámetros: a1, a2, a3 (coeficientes estructurales por cm), d1, d2, d3 (espesores en cm), m2, m3 (coeficientes de drenaje de base y subbase).",
+      "unidades_espesores": "cm",
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo XII",
+        "numeral": "12.1.1.II.g",
+        "tabla_o_ecuacion": "Ecuación SN por capas",
+        "lineas_md": "L2365-L2376",
+        "criterio": "Conversión de SN a espesores en cm mediante coeficientes estructurales ai (/cm) y coeficientes de drenaje m2, m3."
+      }
+    },
+    "coeficientes_estructurales_ai": {
+      "unidades": "1/cm (para espesores en centímetros)",
+      "tabla_cuadro_12_13": [
+        { "capa": "Capa Superficial", "material": "Carpeta Asfáltica en Caliente, módulo 2,965 MPa (430,000 PSI) a 20°C (68°F)", "simbolo": "a1", "valor_por_cm": 0.170, "observacion": "Valor máximo recomendado para todos los tipos de tráfico; requiere control de calidad riguroso, estabilidad Marshall y alerta por fisuramiento térmico/fatiga (AASHTO 1993)." },
+        { "capa": "Capa Superficial", "material": "Carpeta Asfáltica en Frío, mezcla asfáltica con emulsión (texto corrupto en L2383 como 'aaáltaemulsión', confirmado con Cuadro 12.18 L2462)", "simbolo": "a1", "valor_por_cm": 0.125, "observacion": "Recomendada para Tráfico <= 1'000,000 EE" },
+        { "capa": "Capa Superficial", "material": "Micropavimento 25 mm", "simbolo": "a1", "valor_por_cm": 0.130, "observacion": "Recomendada para Tráfico <= 1'000,000 EE" },
+        { "capa": "Capa Superficial", "material": "Tratamiento Superficial Bicapa (TSB)", "simbolo": "a1", "valor_por_cm": "VERIFICAR_EN_PDF (*)", "observacion": "Recomendada para Tráfico <= 500,000 EE; no aplica en pendiente > 8% ni curvas pronunciadas/frenado. Nota (*) faltante en MD." },
+        { "capa": "Capa Superficial", "material": "Lechada asfáltica (slurry seal) 12 mm", "simbolo": "a1", "valor_por_cm": "VERIFICAR_EN_PDF (*)", "observacion": "Recomendada para Tráfico <= 500,000 EE; no aplica en pendiente > 8% ni zonas de frenado. Nota (*) faltante en MD." },
+        { "capa": "Base", "material": "Base Granular CBR 80%, compactada al 100% de la MDS", "simbolo": "a2", "valor_por_cm": 0.052, "observacion": "Recomendada para Tráfico <= 10'000,000 EE" },
+        { "capa": "Base", "material": "Base Granular CBR 100%, compactada al 100% de la MDS", "simbolo": "a2", "valor_por_cm": 0.054, "observacion": "Recomendada para Tráfico > 10'000,000 EE" },
+        { "capa": "Base", "material": "Base Granular Tratada con Asfalto (Estabilidad Marshall = 1500 lb)", "simbolo": "a2a", "valor_por_cm": 0.115, "observacion": "Recomendada para todos los tipos de tráfico" },
+        { "capa": "Base", "material": "Base Granular Tratada con Cemento (resistencia a compresión 7 días = 35 kg/cm² según Cuadro 13.1; corrupto en Cuadro 12.13)", "simbolo": "a2b", "valor_por_cm": 0.070, "observacion": "Recomendada para todos los tipos de tráfico" },
+        { "capa": "Base", "material": "Base Granular Tratada con Cal (resistencia a compresión 7 días: VERIFICAR_EN_PDF)", "simbolo": "a2c", "valor_por_cm": 0.080, "observacion": "Recomendada para todos los tipos de tráfico" },
+        { "capa": "Subbase", "material": "Subbase Granular CBR 40%, compactada al 100% de la MDS", "simbolo": "a3", "valor_por_cm": 0.047, "observacion": "CBR mínimo 40%, para todos los tipos de tráfico" }
+      ],
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo XII",
+        "numeral": "12.1.1.II.g",
+        "tabla_o_ecuacion": "Cuadro 12.13",
+        "lineas_md": "L2379-L2385",
+        "criterio": "Coeficientes estructurales ai por centímetro para capas superficiales, bases granulares/tratadas y subbase granular."
+      }
+    },
+    "espesores_minimos": {
+      "minimos_constructivos_absolutos": {
+        "carpeta_asfaltica_en_caliente_mm": 40,
+        "base_granular_mm": 150,
+        "subbase_granular_mm": 150
+      },
+      "minimos_recomendados_por_trafico_cuadro_12_17": [
+        { "trafico": "Tp1", "ee_rango": "150,001 - 300,000", "capa_superficial": "TSB, o Lechada Asfáltica 12mm, o Micropavimento 25mm, o Carpeta Asfáltica en Frío (espesor truncado en OCR: VERIFICAR_EN_PDF)", "base_granular_mm": 150 },
+        { "trafico": "Tp2", "ee_rango": "300,001 - 500,000", "capa_superficial": "TSB, o Lechada Asfáltica 12mm, o Micropavimento 25mm, o Carpeta Asfáltica en Frío (espesor truncado en OCR: VERIFICAR_EN_PDF)", "base_granular_mm": 150 },
+        { "trafico": "Tp3", "ee_rango": "500,001 - 750,000", "capa_superficial": "Micropavimento 25mm; Carpeta Asfáltica en Frío 60mm; Carpeta Asfáltica en Caliente 70mm", "base_granular_mm": 150 },
+        { "trafico": "Tp4", "ee_rango": "750,001 - 1'000,000", "capa_superficial": "Micropavimento 25mm; Carpeta Asfáltica en Frío 70mm; Carpeta Asfáltica en Caliente 80mm", "base_granular_mm": 200 },
+        { "trafico": "Tp5", "ee_rango": "1'000,001 - 1'500,000", "capa_superficial": "Carpeta Asfáltica en Caliente 80mm", "base_granular_mm": 200 },
+        { "trafico": "Tp6", "ee_rango": "1'500,001 - 3'000,000", "capa_superficial": "Carpeta Asfáltica en Caliente 90mm", "base_granular_mm": 200 },
+        { "trafico": "Tp7", "ee_rango": "3'000,001 - 5'000,000", "capa_superficial": "Carpeta Asfáltica en Caliente 90mm", "base_granular_mm": 200 },
+        { "trafico": "Tp8", "ee_rango": "5'000,001 - 7'500,000", "capa_superficial": "Carpeta Asfáltica en Caliente 100mm", "base_granular_mm": 250 },
+        { "trafico": "Tp9", "ee_rango": "7'500,001 - 10'000,000", "capa_superficial": "Carpeta Asfáltica en Caliente 110mm", "base_granular_mm": 250 },
+        { "trafico": "Tp10", "ee_rango": "10'000,001 - 12'500,000", "capa_superficial": "Carpeta Asfáltica en Caliente 120mm", "base_granular_mm": 250 },
+        { "trafico": "Tp11", "ee_rango": "12'500,001 - 15'000,000", "capa_superficial": "Carpeta Asfáltica en Caliente 130mm", "base_granular_mm": 250 },
+        { "trafico": "Tp12", "ee_rango": "15'000,001 - 20'000,000", "capa_superficial": "Carpeta Asfáltica en Caliente 140mm", "base_granular_mm": 250 },
+        { "trafico": "Tp13", "ee_rango": "20'000,001 - 25'000,000", "capa_superficial": "Carpeta Asfáltica en Caliente 150mm", "base_granular_mm": 300 },
+        { "trafico": "Tp14", "ee_rango": "25'000,001 - 30'000,000", "capa_superficial": "Carpeta Asfáltica en Caliente 150mm", "base_granular_mm": 300 }
+      ],
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo XII",
+        "numeral": "12.2",
+        "tabla_o_ecuacion": "Cuadro 12.17 y texto L2452",
+        "lineas_md": "L2444-L2452",
+        "criterio": "Espesores mínimos constructivos (40 mm CAC, 150 mm granulares) y mínimos recomendados por categoría de tráfico."
+      }
+    },
+    "catalogos_sn_y_secciones": {
+      "cuadro_12_16_sn_requeridos_cac_20_anios": [
+        { "trafico": "Tp0", "S2_regular": 2.136, "S3_buena": 1.871, "S4_muy_buena": 1.557, "S5_excelente": 1.392 },
+        { "trafico": "Tp1", "S2_regular": 2.470, "S3_buena": 2.165, "S4_muy_buena": 1.809, "S5_excelente": 1.625 },
+        { "trafico": "Tp2", "S2_regular": 2.702, "S3_buena": 2.367, "S4_muy_buena": 1.979, "S5_excelente": 1.780 },
+        { "trafico": "Tp3", "S2_regular": 2.956, "S3_buena": 2.593, "S4_muy_buena": 2.173, "S5_excelente": 1.959 },
+        { "trafico": "Tp4", "S2_regular": 3.107, "S3_buena": 2.725, "S4_muy_buena": 2.283, "S5_excelente": 2.059 },
+        { "trafico": "Tp5", "S2_regular": 3.434, "S3_buena": 3.012, "S4_muy_buena": 2.521, "S5_excelente": 2.274 },
+        { "trafico": "Tp6", "S2_regular": 3.866, "S3_buena": 3.395, "S4_muy_buena": 2.841, "S5_excelente": 2.561 },
+        { "trafico": "Tp7", "S2_regular": 4.206, "S3_buena": 3.707, "S4_muy_buena": 3.105, "S5_excelente": 2.797 },
+        { "trafico": "Tp8", "S2_regular": 4.630, "S3_buena": 4.103, "S4_muy_buena": 3.449, "S5_excelente": 3.107, "nota_ocr": "En L2438 aparece 4.63 (verificar 3er decimal en PDF)" },
+        { "trafico": "Tp9", "S2_regular": 4.837, "S3_buena": 4.300, "S4_muy_buena": 3.624, "S5_excelente": 3.267 },
+        { "trafico": "Tp10", "S2_regular": 5.092, "S3_buena": 4.552, "S4_muy_buena": 3.869, "S5_excelente": 3.501 },
+        { "trafico": "Tp11", "S2_regular": 5.226, "S3_buena": 4.679, "S4_muy_buena": 3.985, "S5_excelente": 3.609 },
+        { "trafico": "Tp12", "S2_regular": 5.341, "S3_buena": 4.883, "S4_muy_buena": 4.173, "S5_excelente": 3.786 },
+        { "trafico": "Tp13", "S2_regular": 5.907, "S3_buena": 5.323, "S4_muy_buena": 4.580, "S5_excelente": 4.172 },
+        { "trafico": "Tp14", "S2_regular": 6.052, "S3_buena": 5.460, "S4_muy_buena": 4.708, "S5_excelente": 4.293 }
+      ],
+      "sn_adoptados_cac_12_2_1": [
+        { "trafico": "Tp0", "S2_regular": 2.150, "S3_buena": 1.890, "S4_muy_buena": 1.630, "S5_excelente": 1.630 },
+        { "trafico": "Tp1", "S2_regular": 2.476, "S3_buena": 2.216, "S4_muy_buena": 1.852, "S5_excelente": 1.800 },
+        { "trafico": "Tp2", "S2_regular": 2.765, "S3_buena": 2.372, "S4_muy_buena": 2.008, "S5_excelente": 1.800 },
+        { "trafico": "Tp3", "S2_regular": 2.982, "S3_buena": 2.594, "S4_muy_buena": 2.178, "S5_excelente": 1.970 },
+        { "trafico": "Tp4", "S2_regular": 3.152, "S3_buena": 2.764, "S4_muy_buena": 2.348, "S5_excelente": 2.140 },
+        { "trafico": "Tp5", "S2_regular": 3.459, "S3_buena": 3.105, "S4_muy_buena": 2.556, "S5_excelente": 2.296 },
+        { "trafico": "Tp6", "S2_regular": 3.911, "S3_buena": 3.431, "S4_muy_buena": 2.882, "S5_excelente": 2.570 },
+        { "trafico": "Tp7", "S2_regular": 4.218, "S3_buena": 3.757, "S4_muy_buena": 3.156, "S5_excelente": 2.844 },
+        { "trafico": "Tp8", "S2_regular": 4.652, "S3_buena": 4.135, "S4_muy_buena": 3.482, "S5_excelente": 3.118 },
+        { "trafico": "Tp9", "S2_regular": 4.847, "S3_buena": 4.305, "S4_muy_buena": 3.652, "S5_excelente": 3.288 },
+        { "trafico": "Tp10", "S2_regular": 5.134, "S3_buena": 4.582, "S4_muy_buena": 3.884, "S5_excelente": 3.506 },
+        { "trafico": "Tp11", "S2_regular": 5.257, "S3_buena": 4.705, "S4_muy_buena": 4.054, "S5_excelente": 3.676 },
+        { "trafico": "Tp12", "S2_regular": 5.380, "S3_buena": 4.922, "S4_muy_buena": 4.224, "S5_excelente": 3.846 },
+        { "trafico": "Tp13", "S2_regular": 5.914, "S3_buena": 5.327, "S4_muy_buena": 4.613, "S5_excelente": 4.178 },
+        { "trafico": "Tp14", "S2_regular": 6.084, "S3_buena": 5.497, "S4_muy_buena": 4.783, "S5_excelente": 4.348 }
+      ],
+      "secciones_en_imagenes_o_ocr_corrupto": [
+        "Figura 12.2 (L2524): Mortero Asfáltico 10 años (tabla legible con ruido OCR menor)",
+        "Figura 12.3 (L2542): TSB 10 años (tabla legible con ruido OCR menor)",
+        "Figura 12.4 (L2564): Micropavimento 10 años (VERIFICAR_EN_PDF - tabla HTML corrupta)",
+        "Figura 12.5 (L2574): Mezcla asfáltica en frío 10 años (VERIFICAR_EN_PDF - celdas mezcladas en Tp3/Tp4)",
+        "Figuras 12.6 y 12.7 (L2596, L2611): Catálogo flexible por etapas 10+10 años (VERIFICAR_EN_PDF - imágenes sin transcripción)",
+        "Figuras 12.8 y 12.9 (L2627, L2634): Catálogo flexible CAC 20 años 1 etapa (VERIFICAR_EN_PDF - imágenes sin transcripción)"
+      ],
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo XII",
+        "numeral": "12.1.1 / 12.2.1 a 12.2.4",
+        "tabla_o_ecuacion": "Cuadro 12.16, Catálogos 12.2.1, Figuras 12.2 a 12.9",
+        "lineas_md": "L2436-L2642",
+        "criterio": "Catálogos referenciales de SN requeridos, SN adoptados y secciones estructurales flexibles."
+      }
+    },
+    "bermas_y_refuerzo": {
+      "bermas_ancho_menor_igual_1_20m": "Prolongación de la estructura del pavimento de la calzada, ejecución simultánea sin junta longitudinal.",
+      "bermas_ancho_mayor_1_20m": "Diseño con 5% del total de EE del carril de diseño y mismo CBR/MR; mínimo constructivo CAC 40 mm (Cuadro 12.19).",
+      "ecuacion_deflexion_admisible_conrevial": "Dadm = (1.15 / N)^0.25 (Dadm en mm, N en millones de EE, viga Benkelman).",
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo XII",
+        "numeral": "12.3 y 12.4.6",
+        "tabla_o_ecuacion": "Cuadro 12.19, Cuadro 12.22 y ecuación CONREVIAL",
+        "lineas_md": "L2644-L2685, L2788-L2803",
+        "criterio": "Reglas de diseño de bermas y criterio deflectométrico CONREVIAL para refuerzos."
+      }
+    }
+  },
+  "pavimento_semirrigido": {
+    "definicion_y_alcance": {
+      "definicion": "Estructura compuesta por carpeta asfáltica en caliente sobre base tratada con asfalto, con cemento o con cal; también incluye los pavimentos con adoquines de concreto.",
+      "condiciones_aplicacion_base_tratada": "Recomendado para tráfico > 1'000,000 EE (20 años, en 2 etapas de 10 años o 1 etapa de 20 años) y sobre subrasantes de categoría buena o con CBR >= 20%. En este tipo no se han considerado capas granulares de base o subbase según L2920 (Nota de auditoría: los Cuadros 13.3, 13.4 y 13.5 sí titulan '+ Subbase Granular' e incluyen Tp0-Tp4 y subrasante Regular/Buena).",
+      "parametros_diseno": "Mantiene los mismos criterios y parámetros de diseño AASHTO 93 del Capítulo 12 (pavimentos flexibles).",
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo XIII",
+        "numeral": "Introducción y 13.1.1",
+        "tabla_o_ecuacion": "Texto normativo",
+        "lineas_md": "L2905-L2923",
+        "criterio": "Define el alcance, tráfico mínimo y condiciones de subrasante de los pavimentos semirrígidos."
+      }
+    },
+    "bases_tratadas_y_coeficientes_estructurales": {
+      "tabla_cuadro_13_1": [
+        { "componente": "Carpeta Asfáltica en Caliente, módulo 2,965 MPa (430,000 PSI) a 20°C (68°F)", "simbolo": "a1", "valor_por_cm": 0.170 },
+        { "componente": "Base Granular Tratada con Asfalto (Estabilidad Marshall = 1500 lb)", "simbolo": "a2a", "valor_por_cm": 0.115 },
+        { "componente": "Base Granular Tratada con Cemento (resistencia a la compresión 7 días = 35 kg/cm²)", "simbolo": "a2b", "valor_por_cm": 0.070 },
+        { "componente": "Base Granular Tratada con Cal (resistencia a la compresión 7 días = VERIFICAR_EN_PDF kg/cm²)", "simbolo": "a2c", "valor_por_cm": 0.080 }
+      ],
+      "nota_base_emulsion": "El Cuadro 13.1 no asigna coeficiente separado a base tratada con emulsión asfáltica; en Cap. IX (9.11 y Cuadro 9.2) se trata la estabilización con emulsión (4-8%, Marshall modificado o Illinois).",
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo XIII",
+        "numeral": "13.1.1",
+        "tabla_o_ecuacion": "Cuadro 13.1",
+        "lineas_md": "L2924-L2930",
+        "criterio": "Coeficientes estructurales por cm para carpeta asfáltica y bases tratadas con asfalto, cemento y cal."
+      }
+    },
+    "espesores_minimos_carpeta_asfaltica": {
+      "tabla_cuadro_13_2": [
+        { "trafico": "Tp5", "ee_rango": "1'000,001 - 1'500,000", "cac_min_mm": 80 },
+        { "trafico": "Tp6", "ee_rango": "1'500,001 - 3'000,000", "cac_min_mm": 90 },
+        { "trafico": "Tp7", "ee_rango": "3'000,001 - 5'000,000", "cac_min_mm": 90 },
+        { "trafico": "Tp8", "ee_rango": "5'000,001 - 7'500,000", "cac_min_mm": 100 },
+        { "trafico": "Tp9", "ee_rango": "7'500,001 - 10'000,000", "cac_min_mm": 110 },
+        { "trafico": "Tp10", "ee_rango": "10'000,001 - 12'500,000", "cac_min_mm": 120 },
+        { "trafico": "Tp11", "ee_rango": "12'500,001 - 15'000,000", "cac_min_mm": 130 },
+        { "trafico": "Tp12", "ee_rango": "15'000,001 - 20'000,000", "cac_min_mm": 140 },
+        { "trafico": "Tp13", "ee_rango": "20'000,001 - 25'000,000", "cac_min_mm": 150 },
+        { "trafico": "Tp14", "ee_rango": "25'000,001 - 30'000,000", "cac_min_mm": 150 }
+      ],
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo XIII",
+        "numeral": "13.1.2",
+        "tabla_o_ecuacion": "Cuadro 13.2",
+        "lineas_md": "L2936-L2942",
+        "criterio": "Espesores mínimos recomendados de carpeta asfáltica en caliente para pavimentos semirrígidos."
+      }
+    },
+    "catalogos_sn_y_secciones": {
+      "cuadros_sn_adoptados": "Cuadro 13.3 (Base Tratada con Asfalto, L2968-L2974), Cuadro 13.4 (Base Tratada con Cemento, L2976-L2982; nota OCR: fila Tp14 desplazada a la derecha -> VERIFICAR_EN_PDF), Cuadro 13.5 (Base Tratada con Cal, L2984-L2990).",
+      "secciones_estructurales": "VERIFICAR_EN_PDF — Todas las láminas de catálogo (Figuras 13.1, 13.1a, 13.2, 13.2a, 13.3, 13.3a para 2 etapas de 10 años; Figuras 13.4, 13.4a, 13.5, 13.5a, 13.6, 13.6a para 1 etapa de 20 años) están en imágenes sin transcripción (L2996-L3135).",
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo XIII",
+        "numeral": "13.1.2a a 13.1.2g",
+        "tabla_o_ecuacion": "Cuadros 13.3-13.5 y Figuras 13.1-13.6a",
+        "lineas_md": "L2964-L3135",
+        "criterio": "Catálogos de SN adoptados y láminas de secciones de pavimentos semirrígidos."
+      }
+    }
+  },
+  "pavimento_adoquinado": {
+    "cubierto_por_manual": true,
+    "clasificacion_normativa": "Incluido dentro de Pavimentos Semirrígidos (Capítulo XIII, numeral 13.4). Recomendado en tramos donde la carretera atraviese poblados y para tráficos <= 15'000,000 EE en 20 años.",
+    "metodologia_diseno": "Método ICPI (Interlocking Concrete Pavement Institute), procedimiento simplificado basado en 'Structural Design of Concrete Block Pavements' (Rada, Smith, Miller y Witczak) y AASHTO 93.",
+    "especificacion_materiales": "Manual de Carreteras: Especificaciones Técnicas Generales para Construcción vigente, Sección 440 (numeral 10.9 y 13.4.2).",
+    "niveles_trafico_cuadro_13_6": [
+      { "nivel": "Nivel I", "rango_md": "VERIFICAR_EN_PDF (en L3183 aparece '> 1'000,000 EE <= 150,000 EE', incoherente; Cuadro 13.8 indica <= 150,000 EE)" },
+      { "nivel": "Nivel II", "rango_md": "> 150,000 EE <= 7'500,000 EE" },
+      { "nivel": "Nivel III", "rango_md": "> 7'500,000 EE <= 15'000,000 EE" }
+    ],
+    "espesores_minimos_cuadro_13_8": [
+      { "ee_rango": "<= 150,000", "adoquin_mm": 60, "cama_arena_mm": 40 },
+      { "ee_rango": "150,001 - 7'500,000", "adoquin_mm": 80, "cama_arena_mm": 40 },
+      { "ee_rango": "7'500,001 - 15'000,000", "adoquin_mm": 100, "cama_arena_mm": 40 }
+    ],
+    "espesores_minimos_constructivos_bases": {
+      "base_granular_mm": 100,
+      "base_tratada_asfalto_mm": 90,
+      "base_tratada_asfalto_requisito": "Estabilidad Marshall = 1,800 lb",
+      "base_tratada_cemento_mm": 100,
+      "base_tratada_cemento_requisito": "Resistencia a la compresión a los 7 días = 4.5 MPa"
+    },
+    "aspectos_constructivos": {
+      "bloqueos_requeridos": ["Bloqueo vertical (arena en juntas)", "Bloqueo rotacional (espesor, cercanía y sardineles extremos de confinamiento)", "Bloqueo horizontal (patrón de colocación)"],
+      "patron_recomendado": "Tipo 'espina de pescado' (Figura 13.12)"
+    },
+    "catalogos_secciones": "VERIFICAR_EN_PDF — Figuras 13.7, 13.7a, 13.9, 13.9a presentan tablas HTML gravemente corruptas por OCR; Figuras 13.8, 13.8a, 13.10, 13.10a son imágenes sin transcripción (L3227-L3286).",
+    "cita": {
+      "norma": "MTC-MAN-SGGP-2014",
+      "capitulo": "Capítulo X / Capítulo XIII",
+      "numeral": "10.9 / 13.4.1 / 13.4.2",
+      "tabla_o_ecuacion": "Cuadro 13.6, Cuadro 13.7, Cuadro 13.8, Figuras 13.7-13.13",
+      "lineas_md": "L2072-L2074, L3155-L3312",
+      "criterio": "Metodología ICPI/AASHTO 93, espesores mínimos de adoquín, cama de arena y bases, requisitos constructivos y catálogos."
+    }
+  },
+  "pavimento_rigido": {
+    "tipo_propuesto": "Pavimentos de concreto simple con juntas (para los caminos del Perú).",
+    "ecuacion_aashto_93_espesor_D": {
+      "transcripcion_literal_md": "Log10(W_82) = Z_R*S_o + 7.35*Log10(D + 25.4) - 10.39 + [Log10(DeltaPSI / (4.5 - 1.5))] / [1 + (1.25x10^19) / (D + 25.4)^846] + (4.22 - 0.32*P_t) * Log10( [M_r * C_dr * (0.09*D^0.75 - 1.132)] / [1.51 * x' * (0.09*D^0.75 - 7.38 / (E_c / k)^0.7)^1.8] )",
+      "estado_auditoria": "VERIFICAR_EN_PDF",
+      "errores_ocr_detectados": [
+        "W_82 debe ser W_8.2",
+        "(D + 25.4)^846 perdió el punto decimal (debe verificarse 8.46)",
+        "C_dr debe ser C_d",
+        "1.51 x' corrompió la variable J (coeficiente de transferencia de carga)",
+        "(E_c / k)^0.7 tiene exponente sospechoso (verificar 0.25 en PDF original)",
+        "Exponente ^1.8 al final del denominador del logaritmo parece artefacto OCR (verificar en PDF original)"
+      ],
+      "unidades_declaradas": {
+        "D": "mm",
+        "Mr": "MPa (resistencia media a flexotracción a los 28 días, tercios de luz)",
+        "Ec": "MPa",
+        "k": "MPa/m"
+      },
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo XIV",
+        "numeral": "14.1.1",
+        "tabla_o_ecuacion": "Ecuación de diseño AASHTO 93 en SI",
+        "lineas_md": "L3337-L3354",
+        "criterio": "Ecuación AASHTO 93 en unidades métricas (mm, MPa, MPa/m) severamente afectada por OCR de MinerU; requiere verificación obligatoria en PDF."
+      }
+    },
+    "modulo_reaccion_k_y_kc": {
+      "ensayo_placa": "ASTM D-1196 / AASHTO T-222 (en L3439 aparece deformación de '13 mm' -> VERIFICAR_EN_PDF, probable error OCR por '1.3 mm').",
+      "correlacion_cbr_k": "VERIFICAR_EN_PDF — Figura 14.1 (PCA 1971, L3445) es una imagen sin tabla transcrita.",
+      "ecuacion_kc_combinado": "Kc = [1 + (h / 38)^2 * (K1 / K0)^(2/3)]^0.5 * K0",
+      "parametros_kc": {
+        "K0": "Coeficiente de reacción de la subrasante (kg/cm³)",
+        "K1": "Coeficiente de reacción de la subbase granular (kg/cm³)",
+        "Kc": "Coeficiente de reacción combinado (kg/cm³)",
+        "h": "Espesor de la subbase granular (unidad no escrita explícitamente en L3460; verificar cm en PDF)"
+      },
+      "cbr_minimo_subbase_granular_cuadro_14_6": [
+        { "trafico": "<= 15 x 10^6 EE", "ensayo": "MTC E 132", "cbr_min_pct": 40, "referencia": "100% MDS, penetración 0.1\" (2.5 mm)" },
+        { "trafico": "> 15 x 10^6 EE", "ensayo": "MTC E 132", "cbr_min_pct": 60, "referencia": "100% MDS, penetración 0.1\" (2.5 mm)" }
+      ],
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo XIV",
+        "numeral": "14.1.1.II",
+        "tabla_o_ecuacion": "Figura 14.1, Ecuación Kc, Cuadro 14.6",
+        "lineas_md": "L3435-L3468",
+        "criterio": "Correlación CBR-K, efecto de subbase mediante módulo de reacción combinado Kc y CBR mínimo de subbase granular."
+      }
+    },
+    "modulo_rotura_Mr_y_modulo_elasticidad_Ec": {
+      "ensayo_Mr": "ASTM C-78 (vigas a los 28 días, carga en los tercios).",
+      "tabla_cuadro_14_7": [
+        { "rango_ee": "<= 5'000,000 EE", "Mr_min_kg_cm2": 40, "fc_min_equiv_kg_cm2": 280 },
+        { "rango_ee": "> 5'000,000 EE <= 15'000,000 EE", "Mr_min_kg_cm2": 42, "fc_min_equiv_kg_cm2": 300 },
+        { "rango_ee": "> 15'000,000 EE", "Mr_min_kg_cm2": 45, "fc_min_equiv_kg_cm2": 350 }
+      ],
+      "correlacion_Mr_fc_aci_363": "Mr = a * sqrt(f'c) (en kg/cm², con 'a' entre 1.99 y 3.18)",
+      "correlacion_Ec_aci": "E = 57,000 * (f'c)^0.5 (con f'c y E en PSI)",
+      "ensayo_Ec": "ASTM C-469",
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo XIV",
+        "numeral": "14.1.1.II",
+        "tabla_o_ecuacion": "Cuadro 14.7, ecuaciones ACI 363 y ACI para E",
+        "lineas_md": "L3470-L3496",
+        "criterio": "Resistencia mínima a flexotracción Mr y compresión f'c según tráfico, y correlaciones para Mr y Ec."
+      }
+    },
+    "transferencia_carga_J": {
+      "tabla_cuadro_14_10": {
+        "berma_granular_o_asfaltica": { "con_pasadores": 3.2, "sin_pasadores": "3.8 - 4.4" },
+        "berma_concreto_hidraulico": { "con_pasadores": 2.8, "sin_pasadores": 3.8 }
+      },
+      "valor_asumido_catalogos_base": 3.2,
+      "restriccion_J_4_0": "Pavimento rígido sin pasadores y berma granular/asfáltica (J = 4.0) solo aplica para tráfico máximo de 1'000,000 EE (nota Fig. 14.9, L3631).",
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo XIV",
+        "numeral": "14.1.1.II / 14.2",
+        "tabla_o_ecuacion": "Cuadro 14.10 y Nota Fig. 14.9",
+        "lineas_md": "L3529-L3541, L3631",
+        "criterio": "Coeficiente de transferencia de carga J según tipo de berma y presencia de pasadores."
+      }
+    },
+    "espesores_minimos_y_catalogos": {
+      "espesor_minimo_losa_mm": 150,
+      "espesor_minimo_subbase_granular_mm": 150,
+      "catalogos_figuras_14_2_a_14_9": "VERIFICAR_EN_PDF — Las gráficas (Fig. 14.2 a 14.5) y catálogos de secciones (Fig. 14.6, 14.6a, 14.7, 14.7a, 14.8, 14.9) están en imágenes sin transcripción (L3549-L3637).",
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo XIV",
+        "numeral": "14.2",
+        "tabla_o_ecuacion": "Texto L3547 y Figuras 14.2 a 14.9",
+        "lineas_md": "L3543-L3637",
+        "criterio": "Espesores mínimos de losa y subbase granular (150 mm cada uno) y catálogos referenciales."
+      }
+    },
+    "diseno_juntas_pasadores_y_barras_amarre": {
+      "dimensiones_losa": {
+        "regla_general": "Longitud de losa <= 1.25 * ancho de losa y <= 4.50 m. En zonas > 3,000 msnm se recomienda losas cuadradas o cortas conservando el espesor de diseño.",
+        "tabla_cuadro_14_11": [
+          { "ancho_carril_m": 2.70, "longitud_losa_m": 3.30 },
+          { "ancho_carril_m": 3.00, "longitud_losa_m": 3.70 },
+          { "ancho_carril_m": 3.30, "longitud_losa_m": 4.10 },
+          { "ancho_carril_m": 3.60, "longitud_losa_m": 4.50 }
+        ],
+        "corte_contraccion": "Profundidad = 1/3 del espesor de losa, con disco de 3 mm.",
+        "juntas_tipo_llave": "No recomendadas en pavimentos con espesor de losa < 25 cm.",
+        "juntas_dilatacion_ancho_mm": "18 a 25 mm (colocar pasadores en todas las juntas de contracción al menos a 30 m)."
+      },
+      "pasadores_dowels": {
+        "umbral_obligatorio_ee": "Trabazón de agregados puede funcionar para EE < 4'000,000; pasadores son necesarios para EE > 4'000,000 en el período de diseño.",
+        "criterio_diametro": "Barras de acero lisas, diámetro aproximado = 1/8 del espesor de la losa.",
+        "tabla_cuadro_14_12": [
+          { "espesor_losa_mm": "150 - 200", "diametro_mm": 25, "diametro_pulg": "1\"", "longitud_mm": 410, "separacion_mm": 300 },
+          { "espesor_losa_mm": "200 - 300", "diametro_mm": 32, "diametro_pulg": "1 1/4\"", "longitud_mm": 460, "separacion_mm": 300 },
+          { "espesor_losa_mm": "300 - 430", "diametro_mm": 38, "diametro_pulg": "1 1/2\"", "longitud_mm": 510, "separacion_mm": 380 }
+        ]
+      },
+      "barras_de_amarre": {
+        "material": "Acero corrugado colocado en la parte central de la junta longitudinal.",
+        "tabla_cuadro_14_13": [
+          { "espesor_losa_mm": 150, "diametro_cm": 1.27, "longitud_cm": 66, "espaciamiento_3_00m_cm": 76, "espaciamiento_3_60m_cm": 76 },
+          { "espesor_losa_mm": 160, "diametro_cm": 1.27, "longitud_cm": 69, "espaciamiento_3_00m_cm": 76, "espaciamiento_3_60m_cm": 76 },
+          { "espesor_losa_mm": 170, "diametro_cm": 1.27, "longitud_cm": 70, "espaciamiento_3_00m_cm": 76, "espaciamiento_3_60m_cm": 76 },
+          { "espesor_losa_mm": 180, "diametro_cm": 1.27, "longitud_cm": 71, "espaciamiento_3_00m_cm": 76, "espaciamiento_3_60m_cm": 76 },
+          { "espesor_losa_mm": 190, "diametro_cm": 1.27, "longitud_cm": 74, "espaciamiento_3_00m_cm": 76, "espaciamiento_3_60m_cm": 76 },
+          { "espesor_losa_mm": 200, "diametro_cm": 1.27, "longitud_cm": 76, "espaciamiento_3_00m_cm": 76, "espaciamiento_3_60m_cm": 76 },
+          { "espesor_losa_mm": 210, "diametro_cm": 1.27, "longitud_cm": 78, "espaciamiento_3_00m_cm": 76, "espaciamiento_3_60m_cm": 76 },
+          { "espesor_losa_mm": 220, "diametro_cm": 1.27, "longitud_cm": 79, "espaciamiento_3_00m_cm": 76, "espaciamiento_3_60m_cm": 76 },
+          { "espesor_losa_mm": 230, "diametro_cm": 1.59, "longitud_cm": 76, "espaciamiento_3_00m_cm": 91, "espaciamiento_3_60m_cm": 91 },
+          { "espesor_losa_mm": 240, "diametro_cm": 1.59, "longitud_cm": 79, "espaciamiento_3_00m_cm": 91, "espaciamiento_3_60m_cm": 91 },
+          { "espesor_losa_mm": 250, "diametro_cm": 1.59, "longitud_cm": 81, "espaciamiento_3_00m_cm": 91, "espaciamiento_3_60m_cm": 91 },
+          { "espesor_losa_mm": 260, "diametro_cm": 1.59, "longitud_cm": 82, "espaciamiento_3_00m_cm": 91, "espaciamiento_3_60m_cm": 91 },
+          { "espesor_losa_mm": 270, "diametro_cm": 1.59, "longitud_cm": 84, "espaciamiento_3_00m_cm": 91, "espaciamiento_3_60m_cm": 91 },
+          { "espesor_losa_mm": 280, "diametro_cm": 1.59, "longitud_cm": 86, "espaciamiento_3_00m_cm": 91, "espaciamiento_3_60m_cm": 91 },
+          { "espesor_losa_mm": 290, "diametro_cm": 1.59, "longitud_cm": 89, "espaciamiento_3_00m_cm": 91, "espaciamiento_3_60m_cm": 91 },
+          { "espesor_losa_mm": 300, "diametro_cm": 1.59, "longitud_cm": 91, "espaciamiento_3_00m_cm": 91, "espaciamiento_3_60m_cm": 91 }
+        ]
+      },
+      "sellado_juntas": {
+        "ecuacion_movimiento_junta": "DeltaL = C * L * (alpha * DeltaT + epsilon) (en L3762 alpha aparece como 'q' por OCR)",
+        "ecuacion_sello_preformado": "Sc = (1 - Pc) * W; Pc = Cmin + ((T_inst - T_min) / (T_max - T_min)) * (Cmax - Cmin)",
+        "profundidad_sellador_bajo_superficie_mm": "6 a 10 mm",
+        "elongacion_maxima_recomendada_pct": 50
+      },
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo XIV",
+        "numeral": "14.3.1 a 14.3.5",
+        "tabla_o_ecuacion": "Cuadros 14.11, 14.12, 14.13, 14.14, 14.15",
+        "lineas_md": "L3639-L3822",
+        "criterio": "Especificaciones geométricas y estructurales de juntas, pasadores, barras de amarre y sellos."
+      }
+    }
+  },
+  "ejemplos_resueltos": [
+    {
+      "id": "ej_fca_cap6",
+      "descripcion": "Cálculo del Factor de Crecimiento Acumulado (Fca)",
+      "entradas": { "r": 0.05, "n_anios": 10 },
+      "resultado_esperado": { "Fca": 12.58 },
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo VI",
+        "numeral": "6.3",
+        "tabla_o_ecuacion": "Ejemplo de Fca",
+        "lineas_md": "L1375-L1383",
+        "criterio": "Ejemplo aritmético directo de la fórmula Fca = ((1+r)^n - 1)/r."
+      }
+    },
+    {
+      "id": "ej_fvp_aashto_cuadro_6_4a",
+      "descripcion": "Cómputo del Factor de Vehículos Pesados (Fvp) en balanza (165 vehículos)",
+      "entradas": { "cantidad_vehiculos": 165, "sumatoria_EE": 255.15 },
+      "resultado_esperado": { "Fvp": 1.55 },
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo VI",
+        "numeral": "6.4",
+        "tabla_o_ecuacion": "Cuadro 6.4.a",
+        "lineas_md": "L1427-L1432",
+        "criterio": "Ejemplo de cálculo de Fvp promedio desde pesaje en balanza."
+      }
+    },
+    {
+      "id": "ej_camion_c2_flex_rig",
+      "descripcion": "Factor Vehículo Camión C2 (E1=7t RS, E2=10t RD)",
+      "entradas": { "vehiculo": "C2", "E1_simple_RS_ton": 7, "E2_simple_RD_ton": 10 },
+      "resultado_esperado": {
+        "flexible_semirrigido": { "EE_E1": 1.265, "EE_E2": 2.212, "Fvp_total": 3.477 },
+        "rigido": { "EE_E1": 1.273, "EE_E2": 2.256, "Fvp_total": 3.529 }
+      },
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo VI",
+        "numeral": "6.4",
+        "tabla_o_ecuacion": "Cuadro 6.5 y Cuadro 6.6",
+        "lineas_md": "L1436-L1450",
+        "criterio": "Validación numérica de las ecuaciones de Cuadros 6.3 y 6.4 para camión C2."
+      }
+    },
+    {
+      "id": "ej_camion_c3_flex_rig",
+      "descripcion": "Factor Vehículo Camión C3 (E1=7t RS, E2+E3=16t Tandem 2RD)",
+      "entradas": { "vehiculo": "C3", "E1_simple_RS_ton": 7, "E2_E3_tandem_2RD_ton": 16 },
+      "resultado_esperado": {
+        "flexible_semirrigido": { "Fvp_total": 2.526 },
+        "rigido": { "EE_E1": 1.273, "EE_tandem": 2.134, "Fvp_total": 3.406 }
+      },
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo VI",
+        "numeral": "6.4",
+        "tabla_o_ecuacion": "Cuadro 6.7 y Cuadro 6.8",
+        "lineas_md": "L1452-L1466",
+        "criterio": "Validación numérica de las ecuaciones de Cuadros 6.3 y 6.4 para camión C3."
+      }
+    },
+    {
+      "id": "ej_camion_t3s3_flex_rig",
+      "descripcion": "Factor Vehículo Camión T3S3 (E1=7t RS, E2+E3=16t Tandem 2RD, E4+E5+E6=23t Tridem 3RD)",
+      "entradas": { "vehiculo": "T3S3", "E1_simple_RS_ton": 7, "E2_E3_tandem_2RD_ton": 16, "E4_E5_E6_tridem_3RD_ton": 23 },
+      "resultado_esperado": {
+        "flexible_semirrigido": { "EE_E1": 1.265, "EE_tandem": 1.261, "EE_tridem": 1.232, "Fvp_total": 3.758 },
+        "rigido": { "Fvp_total": 6.390 }
+      },
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo VI",
+        "numeral": "6.4",
+        "tabla_o_ecuacion": "Cuadro 6.9 y Cuadro 6.10",
+        "lineas_md": "L1468-L1482",
+        "criterio": "Validación numérica de las ecuaciones de Cuadros 6.3 y 6.4 para T3S3 (permite detectar el exponente 3.9 truncado en Cuadro 6.3)."
+      }
+    },
+    {
+      "id": "ej_bus_b3_1_flex_rig",
+      "descripcion": "Factor Vehículo Bus B3-1 (E1=7t RS, E2+E3=15t Tandem 1RD+1RS)",
+      "entradas": { "vehiculo": "B3-1", "E1_simple_RS_ton": 7, "E2_E3_tandem_1RD_1RS_ton": 15 },
+      "resultado_esperado": {
+        "flexible_semirrigido": { "Fvp_total": 2.321 },
+        "rigido": { "Fvp_total": 3.071 }
+      },
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo VI",
+        "numeral": "6.4",
+        "tabla_o_ecuacion": "Cuadro 6.11 y Cuadro 6.12",
+        "lineas_md": "L1484-L1498",
+        "criterio": "Validación numérica de las ecuaciones de Cuadros 6.3 y 6.4 para Bus B3-1."
+      }
+    },
+    {
+      "id": "ej_verificacion_rigidos_cap16",
+      "descripcion": "Espesores de losa y subbase de ejemplos de verificación HDM en Pavimentos Rígidos (20 años)",
+      "entradas_y_resultados_legibles": [
+        { "trafico": "Tp6 (1.5M-3.0M EE)", "subrasante_cbr": "10%-20%", "losa_J2_8_cm": 19, "losa_J3_2_cm": 21, "subbase_cm": 15 },
+        { "trafico": "Tp9 (7.5M-10.0M EE)", "subrasante_cbr": "6%-10%", "losa_J2_8_cm": 24, "losa_J3_2_cm": 26, "subbase_cm": 15 },
+        { "trafico": "Tp11 (12.5M-15.0M EE)", "subrasante_cbr": "20%-30%", "losa_J2_8_cm": 26, "losa_J3_2_cm": 28, "subbase_cm": 15 },
+        { "trafico": "Tp13 (20.0M-25.0M EE)", "subrasante_cbr": "6%-10%", "losa_J2_8_cm": 29, "losa_J3_2_cm": 31, "subbase_cm": 15 }
+      ],
+      "nota_ocr": "Las curvas HDM (IRI, desgaste y escalonamiento) de 16.3 están en imágenes o tablas HTML corruptas (VERIFICAR_EN_PDF).",
+      "cita": {
+        "norma": "MTC-MAN-SGGP-2014",
+        "capitulo": "Capítulo XVI",
+        "numeral": "16.3",
+        "tabla_o_ecuacion": "Ejemplos de verificación de estructuras de pavimento rígido",
+        "lineas_md": "L4136-L4175",
+        "criterio": "Casos de prueba reales del catálogo de pavimentos rígidos verificados por niveles de servicio."
+      }
+    }
+  ]
+}

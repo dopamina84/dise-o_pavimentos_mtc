@@ -1,0 +1,694 @@
+{
+  "metadata": {
+    "norma": "MTC-DG-2018",
+    "titulo": "Manual de Carreteras: Diseño Geométrico DG-2018",
+    "entidad": "Ministerio de Transportes y Comunicaciones (MTC) - Dirección General de Caminos y Ferrocarriles (Perú)",
+    "antecedente_normativo": "Actualización del Manual de Diseño Geométrico de Carreteras (DG-2014), aprobado por R.D. N° 028-2014-MTC/14; en el marco del D.S. N° 034-2008-MTC.",
+    "archivo_fuente": "C:\\Users\\anton\\Documents\\00_DISENO_ESTRUCTURAL_PAVIMENTO\\MTC-DG-2018\\MTC-DG-2018.md",
+    "total_lineas_archivo": 4945,
+    "cobertura_auditada": "L1-L4945 (100%)",
+    "politica_auditoria": "CERO suposiciones. Todo valor corrupto, truncado o perdido por OCR de MinerU está marcado explícitamente como VERIFICAR_EN_PDF y documentado en dudas_ocr_mtc_dg_2018.md."
+  },
+  "clasificacion_carreteras": {
+    "por_demanda": {
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Capítulo I",
+        "numeral": "Sección 101 (101.01 - 101.06)",
+        "tabla_o_ecuacion": "Texto normativo Sección 101",
+        "lineas_md": "L398-L438",
+        "criterio": "Clasificación de las carreteras del Perú en función a la demanda (IMDA), definiendo carriles, anchos mínimos de carril, separador central y tipo de superficie de rodadura requerida."
+      },
+      "categorias": [
+        {
+          "codigo": "101.01",
+          "nombre": "Autopistas de Primera Clase",
+          "imda_veh_dia": "> 6,000",
+          "calzadas": "Calzadas divididas por separador central mínimo de 6.00 m",
+          "carriles_por_calzada": ">= 2 carriles por calzada",
+          "ancho_minimo_carril_m": 3.60,
+          "control_accesos": "Control total de accesos (ingresos y salidas), flujos vehiculares continuos, sin cruces o pasos a nivel, con puentes peatonales en zonas urbanas",
+          "superficie_rodadura": "Debe ser pavimentada",
+          "cita": {
+            "norma": "MTC-DG-2018",
+            "capitulo": "Capítulo I",
+            "numeral": "101.01",
+            "tabla_o_ecuacion": "Texto normativo",
+            "lineas_md": "L404-L408",
+            "criterio": "Exige superficie pavimentada y carriles mínimos de 3.60 m para IMDA > 6,000 veh/día."
+          }
+        },
+        {
+          "codigo": "101.02",
+          "nombre": "Autopistas de Segunda Clase",
+          "imda_veh_dia": "4,001 - 6,000",
+          "calzadas": "Calzadas divididas por separador central de 6.00 m hasta 1.00 m (en cuyo caso se instalará sistema de contención vehicular)",
+          "carriles_por_calzada": ">= 2 carriles por calzada",
+          "ancho_minimo_carril_m": 3.60,
+          "control_accesos": "Control parcial de accesos; pueden tener cruces o pasos vehiculares a nivel y puentes peatonales en zonas urbanas",
+          "superficie_rodadura": "Debe ser pavimentada",
+          "cita": {
+            "norma": "MTC-DG-2018",
+            "capitulo": "Capítulo I",
+            "numeral": "101.02",
+            "tabla_o_ecuacion": "Texto normativo",
+            "lineas_md": "L410-L414",
+            "criterio": "Exige superficie pavimentada y carriles mínimos de 3.60 m para IMDA entre 4,001 y 6,000 veh/día."
+          }
+        },
+        {
+          "codigo": "101.03",
+          "nombre": "Carreteras de Primera Clase",
+          "imda_veh_dia": "2,001 - 4,000",
+          "calzadas": "Una calzada",
+          "carriles_por_calzada": 2,
+          "ancho_minimo_carril_m": 3.60,
+          "control_accesos": "Puede tener cruces o pasos vehiculares a nivel; en zonas urbanas recomendable puentes peatonales o dispositivos de seguridad vial",
+          "superficie_rodadura": "Debe ser pavimentada",
+          "cita": {
+            "norma": "MTC-DG-2018",
+            "capitulo": "Capítulo I",
+            "numeral": "101.03",
+            "tabla_o_ecuacion": "Texto normativo",
+            "lineas_md": "L416-L420",
+            "criterio": "Exige superficie pavimentada y dos carriles de 3.60 m mínimo para IMDA entre 2,001 y 4,000 veh/día."
+          }
+        },
+        {
+          "codigo": "101.04",
+          "nombre": "Carreteras de Segunda Clase",
+          "imda_veh_dia": "400 - 2,000",
+          "calzadas": "Una calzada",
+          "carriles_por_calzada": 2,
+          "ancho_minimo_carril_m": 3.30,
+          "control_accesos": "Puede tener cruces o pasos vehiculares a nivel; en zonas urbanas recomendable puentes peatonales o dispositivos de seguridad vial",
+          "superficie_rodadura": "Debe ser pavimentada",
+          "cita": {
+            "norma": "MTC-DG-2018",
+            "capitulo": "Capítulo I",
+            "numeral": "101.04",
+            "tabla_o_ecuacion": "Texto normativo",
+            "lineas_md": "L422-L426",
+            "criterio": "Exige superficie pavimentada y dos carriles de 3.30 m mínimo para IMDA entre 400 y 2,000 veh/día."
+          }
+        },
+        {
+          "codigo": "101.05",
+          "nombre": "Carreteras de Tercera Clase",
+          "imda_veh_dia": "< 400",
+          "calzadas": "Una calzada",
+          "carriles_por_calzada": 2,
+          "ancho_minimo_carril_m": 3.00,
+          "ancho_excepcional_carril_m": 2.50,
+          "condicion_excepcional": "De manera excepcional hasta 2.50 m contando con el sustento técnico correspondiente",
+          "superficie_rodadura": "Soluciones básicas o económicas (estabilizadores de suelos, emulsiones asfálticas y/o micro pavimentos) o afirmado. Regla crítica: En caso de ser pavimentadas deberán cumplirse con las condiciones geométricas estipuladas para las carreteras de segunda clase.",
+          "cita": {
+            "norma": "MTC-DG-2018",
+            "capitulo": "Capítulo I",
+            "numeral": "101.05",
+            "tabla_o_ecuacion": "Texto normativo",
+            "lineas_md": "L428-L432",
+            "criterio": "Define soluciones básicas o afirmado para IMDA < 400 veh/día; impone exigencia de geometría de Segunda Clase si se decide pavimentar."
+          }
+        },
+        {
+          "codigo": "101.06",
+          "nombre": "Trochas Carrozables",
+          "imda_veh_dia": "< 200 (por lo general)",
+          "calzadas": "Ancho mínimo de calzada de 4.00 m con plazoletas de cruce por lo menos cada 500 m",
+          "carriles_por_calzada": "No alcanza características geométricas de una carretera",
+          "ancho_minimo_calzada_m": 4.00,
+          "superficie_rodadura": "Afirmada o sin afirmar",
+          "cita": {
+            "norma": "MTC-DG-2018",
+            "capitulo": "Capítulo I",
+            "numeral": "101.06",
+            "tabla_o_ecuacion": "Texto normativo",
+            "lineas_md": "L434-L438",
+            "criterio": "Vías transitables de bajo estándar (IMDA < 200 veh/día), calzada mínima 4.00 m con plazoletas cada 500 m, afirmadas o sin afirmar."
+          }
+        }
+      ]
+    },
+    "por_orografia": {
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Capítulo I",
+        "numeral": "Sección 102 (102.01 - 102.04)",
+        "tabla_o_ecuacion": "Texto normativo Sección 102 (encabezado de sección omitido en OCR)",
+        "lineas_md": "L440-L456",
+        "criterio": "Clasificación en función a la orografía predominante del terreno (pendientes transversales al eje y longitudinales predominantes)."
+      },
+      "tipos": [
+        {
+          "codigo": "102.01",
+          "tipo": 1,
+          "nombre": "Terreno plano (tipo 1)",
+          "pendiente_transversal_pct": "<= 10%",
+          "pendiente_longitudinal_pct": "< 3% (por lo general)",
+          "movimiento_tierras": "Mínimo movimiento de tierras",
+          "cita": {
+            "norma": "MTC-DG-2018",
+            "capitulo": "Capítulo I",
+            "numeral": "102.01",
+            "tabla_o_ecuacion": "Texto normativo",
+            "lineas_md": "L442-L444",
+            "criterio": "Terreno plano: pendientes transversales <= 10% y longitudinales generalmente < 3%."
+          }
+        },
+        {
+          "codigo": "102.02",
+          "tipo": 2,
+          "nombre": "Terreno ondulado (tipo 2)",
+          "pendiente_transversal_pct": "11% - 50%",
+          "pendiente_longitudinal_pct": "3% - 6%",
+          "movimiento_tierras": "Moderado movimiento de tierras",
+          "cita": {
+            "norma": "MTC-DG-2018",
+            "capitulo": "Capítulo I",
+            "numeral": "102.02",
+            "tabla_o_ecuacion": "Texto normativo",
+            "lineas_md": "L446-L448",
+            "criterio": "Terreno ondulado: pendientes transversales 11%-50% y longitudinales 3%-6%."
+          }
+        },
+        {
+          "codigo": "102.03",
+          "tipo": 3,
+          "nombre": "Terreno accidentado (tipo 3)",
+          "pendiente_transversal_pct": "51% - 100%",
+          "pendiente_longitudinal_pct": "6% - 8% (predominantes)",
+          "movimiento_tierras": "Importantes movimientos de tierras",
+          "cita": {
+            "norma": "MTC-DG-2018",
+            "capitulo": "Capítulo I",
+            "numeral": "102.03",
+            "tabla_o_ecuacion": "Texto normativo",
+            "lineas_md": "L450-L452",
+            "criterio": "Terreno accidentado: pendientes transversales 51%-100% y longitudinales predominantes 6%-8%."
+          }
+        },
+        {
+          "codigo": "102.04",
+          "tipo": 4,
+          "nombre": "Terreno escarpado (tipo 4)",
+          "pendiente_transversal_pct": "> 100%",
+          "pendiente_longitudinal_pct": "> 8% (excepcionales)",
+          "movimiento_tierras": "Máximo movimiento de tierras",
+          "cita": {
+            "norma": "MTC-DG-2018",
+            "capitulo": "Capítulo I",
+            "numeral": "102.04",
+            "tabla_o_ecuacion": "Texto normativo",
+            "lineas_md": "L454-L456",
+            "criterio": "Terreno escarpado: pendientes transversales > 100% y longitudinales excepcionales > 8%."
+          }
+        }
+      ]
+    },
+    "velocidades_diseno_tramo_homogeneo": {
+      "estado_ocr": "VERIFICAR_EN_PDF",
+      "detalle": "La Tabla 204.01 (Rangos de la Velocidad de Diseño en función a la clasificación de la carretera por demanda y orografía, 30 a 130 km/h) fue extraída completamente vacía por MinerU porque los rangos en el PDF original se indican mediante celdas sombreadas.",
+      "criterios_tramo_homogeneo": {
+        "longitud_minima_km": {
+          "velocidades_20_a_50_kmh": 3.0,
+          "velocidades_60_a_120_kmh": 4.0
+        },
+        "diferencia_maxima_entre_tramos_adyacentes_kmh": 20,
+        "diferencia_maxima_sector_corto_kmh": 10
+      },
+      "periodo_diseno_transito_base_anios": 20,
+      "formula_proyeccion_transito": "Pf = P0 * (1 + Tc)^n",
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Capítulo II",
+        "numeral": "203.05, 204.01 y 204.02",
+        "tabla_o_ecuacion": "Tabla 204.01 y ecuación 203.05",
+        "lineas_md": "L1132-L1176",
+        "criterio": "Período de diseño práctico base de 20 años para tránsito y definición de velocidades de diseño de tramos homogéneos."
+      }
+    }
+  },
+  "ancho_calzada_y_carriles": {
+    "criterios_generales": {
+      "definicion": "Parte de la carretera destinada a la circulación de vehículos compuesta por uno o más carriles; no incluye la berma.",
+      "anchos_de_carril_estandar_m": [3.00, 3.30, 3.60],
+      "carriles_minimos_autopistas": "2 carriles por calzada",
+      "carriles_carretera_calzada_unica": "2 carriles por calzada",
+      "nota_carriles_adelantamiento": "Los carriles de adelantamiento no serán computables para el número de carriles.",
+      "condicion_ideal_hcm_referencia": {
+        "ancho_carril_m": 3.60,
+        "berma_libre_obstaculos_m": ">= 1.80",
+        "cita_especifica": "Numeral 211.03, L1687"
+      },
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Capítulo III",
+        "numeral": "304.03 y 304.03.01",
+        "tabla_o_ecuacion": "Texto normativo",
+        "lineas_md": "L3138-L3154",
+        "criterio": "Establece anchos estándar de carril (3.00, 3.30, 3.60 m) y número mínimo de carriles según nivel de servicio e IMDA."
+      }
+    },
+    "tabla_304_01_anchos_minimos_calzada_tangente_m": {
+      "unidad": "m",
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Capítulo III",
+        "numeral": "304.03.01",
+        "tabla_o_ecuacion": "Tabla 304.01 (Anchos mínimos de calzada en tangente)",
+        "lineas_md": "L3156-L3168",
+        "criterio": "Anchos mínimos de calzada en tangente (en metros) según clasificación por demanda, tipo de orografía (1-4) y velocidad de diseño (30-130 km/h)."
+      },
+      "advertencia_ocr": "Tabla dividida en dos bloques HTML (L3158 y L3166) con celdas duplicadas y columna Orografía 4 de Autopista 2da Clase partida ('7' y '.20'). Dos celdas de Tercera Clase 50 km/h son ambiguas ('6.60 6.00') y la Nota b) aparece truncada como '500 m'; todas marcadas como VERIFICAR_EN_PDF.",
+      "valores": {
+        "Autopista_Primera_Clase_IMDA_gt_6000": {
+          "orografia_1": {"80": 7.20, "90": 7.20, "100": 7.20, "110": 7.20, "120": 7.20, "130": 7.20},
+          "orografia_2": {"80": 7.20, "90": 7.20, "100": 7.20, "110": 7.20, "120": 7.20},
+          "orografia_3": {"70": 7.20, "80": 7.20, "90": 7.20, "100": 7.20},
+          "orografia_4": {"70": 7.20, "80": 7.20}
+        },
+        "Autopista_Segunda_Clase_IMDA_4001_6000": {
+          "orografia_1": {"60": 7.20, "70": 7.20, "80": 7.20, "90": 7.20, "100": 7.20, "110": 7.20, "120": 7.20},
+          "orografia_2": {"60": 7.20, "70": 7.20, "80": 7.20, "90": 7.20, "100": 7.20},
+          "orografia_3": {"60": 7.20, "70": 7.20, "80": 7.20, "90": 7.20, "100": 7.20},
+          "orografia_4": {"60": "7.20 (OCR partido '7' + '.20', VERIFICAR_EN_PDF)", "70": "7.20 (OCR partido '7' + '.20', VERIFICAR_EN_PDF)", "80": "7.20 (OCR partido '7' + '.20', VERIFICAR_EN_PDF)"}
+        },
+        "Carretera_Primera_Clase_IMDA_2001_4000": {
+          "orografia_1": {"60": 7.20, "70": 7.20, "80": 7.20, "90": 7.20, "100": 7.20},
+          "orografia_2": {"60": 7.20, "70": 7.20, "80": 7.20, "90": 7.20},
+          "orografia_3": {"50": 7.20, "60": 7.20, "70": 7.20, "80": 7.20},
+          "orografia_4": {"50": 7.20, "60": 7.20, "70": 7.20}
+        },
+        "Carretera_Segunda_Clase_IMDA_400_2000": {
+          "orografia_1": {"60": 7.20, "70": 7.20, "80": 7.20, "90": 7.20, "100": 7.20},
+          "orografia_2": {"60": 7.20, "70": 7.20, "80": 7.20},
+          "orografia_3": {"50": 6.60, "60": 6.60, "70": 6.60},
+          "orografia_4": {"40": 6.60, "50": 6.60, "60": 6.60}
+        },
+        "Carretera_Tercera_Clase_IMDA_lt_400": {
+          "orografia_1": {"40": 6.60, "50": 6.60, "60": 6.60, "70": 6.60, "80": 6.60, "90": 6.60},
+          "orografia_2": {"40": 6.60, "50": "VERIFICAR_EN_PDF (OCR literal: '6.60 6.00')", "60": 6.60, "70": 6.60, "80": 6.60, "90": 6.60},
+          "orografia_3": {"30": 6.00, "40": 6.00, "50": "VERIFICAR_EN_PDF (OCR literal: '6.60 6.00')"},
+          "orografia_4": {"30": 6.00}
+        }
+      },
+      "notas": {
+        "a": "Orografía: Plano (1), Ondulado (2), Accidentado (3), y Escarpado (4).",
+        "b": "VERIFICAR_EN_PDF: En carreteras de Tercera Clase, excepcionalmente podrán utilizarse calzadas de hasta [OCR dice '500 m', probablemente '5.00 m' en PDF, concordante con 101.05 carril excepcional 2.50 m], con el correspondiente sustento técnico y económico."
+      }
+    },
+    "ancho_en_curvas_y_carriles_adicionales": {
+      "sobreancho_en_curvas": "A los anchos mínimos de calzada en tangente de la Tabla 304.01 se adicionarán los sobreanchos correspondientes a las curvas (Tópico 302.09). El sobreancho no podrá darse a costa de una disminución del ancho de la berma.",
+      "carriles_adicionales": "Tendrán el mismo ancho que los carriles de la calzada, evitando longitudes menores a 250 m. Siempre que se amplíe la plataforma para disponer un carril adicional, se mantendrán las dimensiones de las bermas.",
+      "elementos_complementarios": "Cuando se requieran barreras de seguridad u otros elementos, se contemplarán anchos adicionales.",
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Capítulo III",
+        "numeral": "302.09.01, 303.03.05, 304.03.01 y 304.03.02",
+        "tabla_o_ecuacion": "Texto normativo",
+        "lineas_md": "L2505, L2808-L2817, L3170-L3174",
+        "criterio": "Garantiza que sobreanchos en curva y carriles adicionales preserven íntegro el ancho de las bermas."
+      }
+    },
+    "ramales_y_zonas_urbanas": {
+      "ramales_giro": "Ver Tabla 502.07 (anchos en función de radio, operación Caso I-III y composición A-C) y Tabla 502.08 (modificación por bermas y sardineles; p.ej. en Caso III deducir 0.60 m si berma pavimentada >= 1.20 m).",
+      "zonas_urbanas_semaforizadas": "Ancho en tramos en tangente: 3.0 m mínimo a 4.0 m máximo; ancho de carril en tramos en curva: 4.5 m mínimo a 6.0 m máximo (Tabla 504.01).",
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Capítulo V",
+        "numeral": "502.08.02 y Sección 504",
+        "tabla_o_ecuacion": "Tablas 502.07, 502.08 y 504.01",
+        "lineas_md": "L3881-L3892, L4441-L4443",
+        "criterio": "Anchos particulares de calzada en ramales de giro e intersecciones urbanas."
+      }
+    }
+  },
+  "bermas": {
+    "definicion_y_funcion_estructural": {
+      "definicion": "Franja longitudinal, paralela y adyacente a la calzada o superficie de rodadura de la carretera, que sirve de confinamiento de la capa de rodadura y se utiliza como zona de seguridad para estacionamiento de vehículos en caso de emergencias.",
+      "funciones_adicionales": "Protección al pavimento y a sus capas inferiores, detenciones ocasionales y zona de seguridad para maniobras de emergencia.",
+      "estructura_y_materiales": "Cualquiera sea la superficie de acabado de la berma, en general debe mantener el mismo nivel e inclinación (bombeo o peralte) de la superficie de rodadura o calzada, y acorde a la evaluación técnica y económica del proyecto, está constituida por materiales similares a la capa de rodadura de la calzada.",
+      "sobreancho_compactacion_sac": {
+        "requisito": "En el caso de que la berma se pavimente, será necesario añadir lateralmente a la misma para su adecuado confinamiento, una banda de mínimo 0.5 m de ancho sin pavimentar, denominada sobreancho de compactación (s.a.c.), que puede permitir la localización de señalización y defensas.",
+        "ancho_minimo_m": 0.5
+      },
+      "simetria_y_bermas_interiores": "Las autopistas contarán con bermas interiores y exteriores en cada calzada, siendo las primeras de un ancho inferior. En las carreteras de calzada única, las bermas deben tener anchos iguales.",
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Capítulo III",
+        "numeral": "304.04 y 304.04.02",
+        "tabla_o_ecuacion": "Texto normativo",
+        "lineas_md": "L3176-L3186, L3208",
+        "criterio": "Define el rol estructural de confinamiento de la berma, la posibilidad de constituirla con materiales similares a la calzada según evaluación técnico-económica (clave para confinamiento flexible y transferencia de carga J en rígido) y el s.a.c. mínimo de 0.5 m para bermas pavimentadas."
+      }
+    },
+    "tabla_304_02_ancho_minimo_bermas_m": {
+      "unidad": "m",
+      "aplica_a": "Berma lateral derecha (y ambas bermas en carreteras de calzada única)",
+      "berma_lateral_izquierda_autopistas_m": {
+        "Autopistas_Primera_Clase": 1.50,
+        "Autopistas_Segunda_Clase": 1.20
+      },
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Capítulo III",
+        "numeral": "304.04.01",
+        "tabla_o_ecuacion": "Tabla 304.02 (Ancho de bermas)",
+        "lineas_md": "L3188-L3200",
+        "criterio": "Anchos mínimos de bermas en función a la clasificación de la vía, velocidad de diseño y orografía, más anchos de berma lateral izquierda en autopistas."
+      },
+      "advertencia_ocr": "Tabla dividida en dos bloques HTML (L3194 y L3200). La columna Orografía 2 de Autopista Segunda Clase está truncada en el borde de página ('3.0' y '.0') y se marca como VERIFICAR_EN_PDF. Varias celdas presentan duplicación OCR '3.003.00'. Notas a), b) y c) aparecen desordenadas en L3198.",
+      "valores": {
+        "Autopista_Primera_Clase_IMDA_gt_6000": {
+          "orografia_1": {"80": 3.00, "90": 3.00, "100": 3.00, "110": 3.00, "120": 3.00, "130": 3.00},
+          "orografia_2": {"80": 3.00, "90": 3.00, "100": 3.00, "110": 3.00, "120": 3.00},
+          "orografia_3": {"70": 3.00, "80": 3.00, "90": 3.00, "100": 3.00},
+          "orografia_4": {"70": 3.00, "80": 3.00}
+        },
+        "Autopista_Segunda_Clase_IMDA_4001_6000": {
+          "orografia_1": {"60": 3.00, "70": 3.00, "80": 3.00, "90": 3.00, "100": 3.00, "110": 3.00, "120": 3.00},
+          "orografia_2": {
+            "60": "VERIFICAR_EN_PDF (OCR truncado: '3.0')",
+            "70": "VERIFICAR_EN_PDF (OCR truncado: '3.0')",
+            "80": "VERIFICAR_EN_PDF (OCR truncado: '3.0')",
+            "90": "VERIFICAR_EN_PDF (OCR truncado: '.0')",
+            "100": "VERIFICAR_EN_PDF (OCR truncado: '3.0')"
+          },
+          "orografia_3": {"60": 2.60, "70": 3.00, "80": 3.00, "90": 3.00, "100": 3.00},
+          "orografia_4": {"60": 2.60, "70": 3.00, "80": 3.00}
+        },
+        "Carretera_Primera_Clase_IMDA_2001_4000": {
+          "orografia_1": {"60": 3.00, "70": 3.00, "80": 3.00, "90": 3.00, "100": 3.00},
+          "orografia_2": {"60": 3.00, "70": 3.00, "80": 3.00, "90": 3.00},
+          "orografia_3": {"50": 2.60, "60": 2.60, "70": 3.00, "80": 3.00},
+          "orografia_4": {"50": 2.60, "60": 2.60, "70": 3.00}
+        },
+        "Carretera_Segunda_Clase_IMDA_400_2000": {
+          "orografia_1": {"60": 2.00, "70": 2.00, "80": 2.00, "90": 2.00, "100": 2.00},
+          "orografia_2": {"60": 2.00, "70": 2.00, "80": 2.00},
+          "orografia_3": {"50": 1.20, "60": 1.20, "70": 1.20},
+          "orografia_4": {"40": 1.20, "50": 1.20, "60": 1.20}
+        },
+        "Carretera_Tercera_Clase_IMDA_lt_400": {
+          "orografia_1": {"40": 1.20, "50": 1.20, "60": 1.20, "70": 1.20, "80": 1.20, "90": 1.20},
+          "orografia_2": {"40": 0.90, "50": 0.90, "60": 1.20, "70": 1.20, "80": 1.20, "90": 1.20},
+          "orografia_3": {"30": 0.50, "40": 0.50, "50": 0.90},
+          "orografia_4": {"30": 0.50}
+        }
+      },
+      "excepcion_nota_c": "Para carreteras de Primera, Segunda y Tercera Clase, en casos excepcionales y con la debida justificación técnica, la Entidad Contratante podrá aprobar anchos de berma menores a los establecidos en la Tabla 304.02, previendo áreas de ensanche de la plataforma a cada lado de la carretera según el Tópico 304.12 y reportando al órgano normativo del MTC."
+    },
+    "inclinacion_transversal_bermas": {
+      "vias_pavimento_superior": {
+        "referencia": "Figura 304.03 (diagrama gráfico no transcrito por OCR -> VERIFICAR_EN_PDF)",
+        "tabla_pendientes_transversales_minimas": [
+          {
+            "superficie_berma": "Pav. o Tratamiento",
+            "pendiente_normal_PN_pct": "4%",
+            "pendiente_especial_pct": "0% (nota 2: caso especial cuando el peralte de la curva es igual al 8% y la berma es exterior)"
+          },
+          {
+            "superficie_berma": "Grava o Afirmado",
+            "pendiente_normal_PN_pct": "4% - 6% (nota 1: depende de la intensidad promedio de precipitaciones de la zona; texto OCR truncado en L3224)",
+            "pendiente_especial_pct": "0% (nota 2)"
+          },
+          {
+            "superficie_berma": "Césped",
+            "pendiente_normal_PN_pct": "8%",
+            "pendiente_especial_pct": "0% (nota 2)"
+          }
+        ]
+      },
+      "vias_afirmado": "En los tramos en tangente las bermas seguirán la inclinación del pavimento. En los tramos en curva se ejecutará el peralte según el Tópico 304.06.",
+      "carreteras_bajo_transito": {
+        "tangente_pct": "4% hacia el exterior de la plataforma",
+        "lado_inferior_peralte": "Sigue la inclinación del peralte cuando su valor sea > 4%; en caso contrario será igual a 4%",
+        "lado_superior_peralte": "En lo posible inclinación en sentido contrario al peralte igual a 4% para escurrir hacia la cuneta",
+        "diferencia_algebraica_maxima_berma_superior_calzada_pct": 7,
+        "regla_peralte_7_o_mayor": "Cuando el peralte = 7%, la berma superior será horizontal (0%); cuando el peralte > 7%, la berma superior quedará con inclinación hacia la calzada igual a (peralte - 7%)."
+      },
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Capítulo III",
+        "numeral": "304.04.02",
+        "tabla_o_ecuacion": "Figura 304.03 y tabla de pendientes transversales mínimas de bermas",
+        "lineas_md": "L3202-L3226",
+        "criterio": "Define pendientes transversales mínimas de bermas según tipo de superficie y reglas de quiebre en peralte."
+      }
+    },
+    "ensanche_de_plataforma_por_bermas_menores": {
+      "condicion_activacion": "Carreteras donde las bermas tengan anchos menores a 2.60 m (áreas alternadas a cada lado con transiciones de ingreso y salida).",
+      "tabla_304_12": [
+        {"orografia": "Plano", "ancho_min_m": 3.0, "largo_min_m": 30.0, "sep_max_1ra_clase_m": 1000, "sep_max_2da_clase_m": 1500, "sep_max_3ra_clase_m": 2000},
+        {"orografia": "Ondulado", "ancho_min_m": 3.0, "largo_min_m": 30.0, "sep_max_1ra_clase_m": 1000, "sep_max_2da_clase_m": 1500, "sep_max_3ra_clase_m": 2000},
+        {"orografia": "Accidentado", "ancho_min_m": 3.0, "largo_min_m": 25.0, "sep_max_1ra_clase_m": 2000, "sep_max_2da_clase_m": 2500, "sep_max_3ra_clase_m": 2500},
+        {"orografia": "Escarpado", "ancho_min_m": 2.5, "largo_min_m": 25.0, "sep_max_1ra_clase_m": 2000, "sep_max_2da_clase_m": 2500, "sep_max_3ra_clase_m": 2500}
+      ],
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Capítulo III",
+        "numeral": "304.12.03",
+        "tabla_o_ecuacion": "Tabla 304.12",
+        "lineas_md": "L3496-L3506",
+        "criterio": "Dimensiones mínimas y separación máxima de ensanches de plataforma cuando el ancho de bermas es menor a 2.60 m."
+      }
+    }
+  },
+  "bombeo": {
+    "definicion": "Inclinación transversal mínima de la calzada en tramos en tangente o en curvas en contraperalte, con la finalidad de evacuar las aguas superficiales.",
+    "modalidades": [
+      "De dos aguas: inclinación parte del centro de la calzada hacia los bordes.",
+      "De una sola agua: un borde de la calzada por encima del otro (útil en tangentes de poco desarrollo entre curvas del mismo sentido)."
+    ],
+    "tabla_304_03_valores_bombeo_pct": {
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Capítulo III",
+        "numeral": "304.05",
+        "tabla_o_ecuacion": "Tabla 304.03 (Valores del bombeo de la calzada)",
+        "lineas_md": "L3228-L3247",
+        "criterio": "Valores de bombeo transversal (%) en función del tipo de superficie de rodadura y la precipitación pluvial anual (mm/año)."
+      },
+      "filas": [
+        {
+          "tipo_superficie": "Pavimento asfáltico y/o concreto Portland",
+          "precipitacion_lt_500_mm_anio_pct": "2.0",
+          "precipitacion_gt_500_mm_anio_pct": "2.5"
+        },
+        {
+          "tipo_superficie": "Tratamiento superficial",
+          "precipitacion_lt_500_mm_anio_pct": "2.5",
+          "precipitacion_gt_500_mm_anio_pct": "2.5 - 3.0"
+        },
+        {
+          "tipo_superficie": "Afirmado",
+          "precipitacion_lt_500_mm_anio_pct": "3.0 - 3.5",
+          "precipitacion_gt_500_mm_anio_pct": "3.0 - 4.0"
+        }
+      ],
+      "nota_limite_500": "El encabezado literal indica '<500 mm/año' y '>500 mm/año' (sin signo igual explícito en el OCR; verificar en PDF si corresponde '>=' en la segunda columna)."
+    },
+    "peralte_relacionado": {
+      "peralte_minimo_pct": 2.0,
+      "peralte_maximo_tabla_304_05": [
+        {"zona": "Atravesamiento de zonas urbanas", "absoluto_pct": "6.0%", "normal_pct": "4.0%"},
+        {"zona": "Zona rural (T. Plano, Ondulado o Accidentado)", "absoluto_pct": "8.0%", "normal_pct": "6.0%"},
+        {"zona": "Zona rural (T. Accidentado o Escarpado)", "absoluto_pct": "12.0%", "normal_pct": "8.0%"},
+        {"zona": "Zona rural con peligro de hielo", "absoluto_pct": "8.0%", "normal_pct": "6.0%"}
+      ],
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Capítulo III",
+        "numeral": "304.06.01",
+        "tabla_o_ecuacion": "Tabla 304.05 y Tabla 304.06",
+        "lineas_md": "L3265-L3288",
+        "criterio": "Valores de peralte máximo y mínimo que interactúan con el drenaje superficial de calzada y bermas."
+      }
+    }
+  },
+  "drenaje_y_seccion_transversal": {
+    "pendiente_longitudinal_minima_para_drenaje": {
+      "pendiente_minima_general_pct": 0.5,
+      "casos_particulares": [
+        "Con bombeo 2% y sin bermas ni cunetas: excepcionalmente hasta 0.2%.",
+        "Con bombeo 2.5%: excepcionalmente pendientes iguales a 0%.",
+        "Si existen bermas: pendiente mínima deseable 0.5% y mínima excepcional 0.35%.",
+        "En zonas de transición de peralte (donde la pendiente transversal se anula): pendiente mínima obligatoria de 0.5%."
+      ],
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Capítulo III",
+        "numeral": "303.03.01",
+        "tabla_o_ecuacion": "Texto normativo",
+        "lineas_md": "L2751-L2758",
+        "criterio": "Pendientes longitudinales mínimas exigidas para asegurar el drenaje superficial en todo punto de la calzada."
+      }
+    },
+    "cunetas": {
+      "funcion": "Canales construidos lateralmente a lo largo de la carretera para conducir escurrimientos superficiales y subsuperficiales procedentes de la plataforma vial, taludes y áreas adyacentes, a fin de proteger la estructura del pavimento.",
+      "geometria_y_tipos": "Triangular, trapezoidal, rectangular u otra; revestidas o sin revestir; abiertas o cerradas. En zonas urbanas o con limitaciones de espacio, las cunetas cerradas pueden diseñarse formando parte de la berma.",
+      "pendiente_longitudinal_minima_absoluta_pct": {
+        "cunetas_revestidas": 0.2,
+        "cunetas_sin_revestir": 0.5
+      },
+      "proteccion_erosion": "Si el material es fácilmente erosionable y la velocidad del flujo supera la máxima permisible, debe protegerse con revestimiento resistente a la erosión.",
+      "seguridad_vial_cunetas": "Su geometría no debe constituir riesgo de volcamiento ante despiste vehicular más allá del borde exterior de la berma (Numeral 602.02.02, L4683).",
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Capítulo III y Capítulo VI",
+        "numeral": "304.11 y 602.02.02",
+        "tabla_o_ecuacion": "Texto normativo",
+        "lineas_md": "L3464-L3478, L4679-L4683",
+        "criterio": "Criterios geométricos, hidráulicos mínimos y de protección de la estructura del pavimento mediante cunetas."
+      }
+    },
+    "drenaje_subterraneo_y_rasante": {
+      "fines_hidrologia_hidraulica": [
+        "Recoger y disponer aguas de lluvia sobre la plataforma sin causar peligro al tráfico (evitar hidroplaneo).",
+        "Eliminar o minimizar infiltración de agua en terraplenes o cortes que afecte la estabilidad de la obra básica.",
+        "Asegurar el drenaje subterráneo de la plataforma y base, de modo que no afecten las obras de la superestructura.",
+        "Calcular dimensiones y espaciamiento de subdrenes y evaluar condiciones de la napa freática bajo la plataforma."
+      ],
+      "altura_rasante_zonas_planas_o_riego": "En terreno plano por razones de drenaje la rasante estará sobre el nivel del terreno (303.02, L2746). Diseño adecuado de altura de rasante en zonas de topografía plana o terrenos de cultivo bajo riego adyacentes para evitar inundación y saturación de la plataforma (Anexo I Cap. X - Drenaje, L4911).",
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Capítulo II, Capítulo III y Anexo I",
+        "numeral": "201.06.02, 303.02 y Anexo I Cap. X (Drenaje)",
+        "tabla_o_ecuacion": "Texto normativo",
+        "lineas_md": "L576-L589, L2746, L4907-L4911",
+        "criterio": "Lineamientos de drenaje superficial, subdrenaje de plataforma/base y elevación de rasante contra saturación."
+      }
+    },
+    "taludes": {
+      "tabla_304_10_taludes_corte_H_V": {
+        "relacion": "H:V",
+        "filas": [
+          {"altura_corte_m": "< 5", "roca_fija": "1:10", "roca_suelta": "1:6 - 1:4", "grava": "1:1 - 1:3", "limo_arcilloso_o_arcilla": "1:1", "arenas": "2:1"},
+          {"altura_corte_m": "5 - 10", "roca_fija": "1:10", "roca_suelta": "1:4 - 1:2", "grava": "1:1", "limo_arcilloso_o_arcilla": "1:1", "arenas": "*"},
+          {"altura_corte_m": "> 10", "roca_fija": "1:8", "roca_suelta": "1:2", "grava": "*", "limo_arcilloso_o_arcilla": "*", "arenas": "*"}
+        ],
+        "nota_asterisco": "(*) Requerimiento de banquetas y/o estudio de estabilidad.",
+        "cita": {
+          "norma": "MTC-DG-2018",
+          "capitulo": "Capítulo III",
+          "numeral": "304.10",
+          "tabla_o_ecuacion": "Tabla 304.10",
+          "lineas_md": "L3420-L3426",
+          "criterio": "Valores referenciales de taludes en corte (H:V); el diseño definitivo depende del estudio geotécnico y drenaje."
+        }
+      },
+      "tabla_304_11_taludes_relleno_V_H": {
+        "relacion": "V:H",
+        "filas": [
+          {"material": "Gravas, limo arenoso y arcilla", "altura_lt_5m": "1:1.5", "altura_5_10m": "1:1.75", "altura_gt_10m": "1:2"},
+          {"material": "Arena", "altura_lt_5m": "1:2", "altura_5_10m": "1:2.25", "altura_gt_10m": "1:2.5"},
+          {"material": "Enrocado", "altura_lt_5m": "1:1", "altura_5_10m": "1:1.25", "altura_gt_10m": "1:1.5"}
+        ],
+        "longitud_minima_alabeo_m": 10.00,
+        "cita": {
+          "norma": "MTC-DG-2018",
+          "capitulo": "Capítulo III",
+          "numeral": "304.10",
+          "tabla_o_ecuacion": "Tabla 304.11",
+          "lineas_md": "L3449-L3460",
+          "criterio": "Valores referenciales de taludes en zonas de relleno/terraplenes (V:H) y transición mínima de alabeo de 10 m."
+        }
+      }
+    },
+    "derecho_de_via_y_separadores": {
+      "tabla_304_09_anchos_minimos_derecho_via_m": {
+        "Autopistas_Primera_Clase": 40,
+        "Autopistas_Segunda_Clase": 30,
+        "Carretera_Primera_Clase": 25,
+        "Carretera_Segunda_Clase": 20,
+        "Carretera_Tercera_Clase": 16,
+        "incremento_adicional_m": 5.00,
+        "faja_propiedad_restringida_m": 5.00
+      },
+      "separadores_drenaje": "Se debe prever en el diseño que el separador tenga un apropiado sistema de drenaje superficial. Separador central >= 6.00 m en Autopistas 1ra Clase y 1.00 a 6.00 m en Autopistas 2da Clase.",
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Capítulo III",
+        "numeral": "304.07.02, 304.07.04 y 304.08",
+        "tabla_o_ecuacion": "Tabla 304.09 y texto normativo",
+        "lineas_md": "L3335-L3371",
+        "criterio": "Anchos mínimos de Derecho de Vía y exigencia de drenaje superficial en separadores."
+      }
+    }
+  },
+  "referencias_cruzadas": [
+    {
+      "norma_referenciada": "Manual de Carreteras: Sección Suelos y Pavimentos vigente (MTC-SGGP-2014)",
+      "contexto": "El diseño del pavimento del proyecto deberá cumplir con las disposiciones del Manual de Carreteras: Sección Suelos y Pavimentos vigente, conteniendo memoria de cálculo, resumen de parámetros de diseño de la estructura de pavimento, análisis de laboratorio y estrategia de mantenimiento.",
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Anexo I",
+        "numeral": "Capítulo X: Diseños - Pavimentos",
+        "tabla_o_ecuacion": "Texto normativo",
+        "lineas_md": "L4892-L4897",
+        "criterio": "Remisión obligatoria directa a la normativa de suelos y pavimentos del MTC para el diseño estructural del pavimento."
+      }
+    },
+    {
+      "norma_referenciada": "Manual de Carreteras: Hidrología, Hidráulica y Drenaje vigente",
+      "contexto": "Exige cumplir sus disposiciones en el estudio de hidrología e hidráulica y en el diseño hidráulico de alcantarillas, cunetas, zanjas de coronación, subdrenes, disipadores de energía y badenes.",
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Anexo I",
+        "numeral": "Capítulo IX (Hidrología e hidráulica) y Capítulo X (Drenaje)",
+        "tabla_o_ecuacion": "Texto normativo",
+        "lineas_md": "L4837, L4909",
+        "criterio": "Remisión obligatoria al manual de drenaje vial del MTC."
+      }
+    },
+    {
+      "norma_referenciada": "Manual de Carreteras: Especificaciones Técnicas Generales para Construcción (EG) vigente",
+      "contexto": "Las especificaciones técnicas del estudio definitivo serán las establecidas por dicho manual (con Especificaciones Especiales cuando corresponda).",
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Anexo I",
+        "numeral": "Capítulo VIII: Especificaciones técnicas",
+        "tabla_o_ecuacion": "Texto normativo",
+        "lineas_md": "L4801-L4803",
+        "criterio": "Remisión obligatoria a las especificaciones constructivas del MTC."
+      }
+    },
+    {
+      "norma_referenciada": "AASHTO (American Association of State Highway and Transportation Officials - incluyendo Manual AASHTO 2004)",
+      "contexto": "Citado en siglas (1.2), trayectorias de giro de vehículos de diseño (Tablas 202.02, 202.03, 202.04, 202.06, 202.08, 202.10), distancia de visibilidad de parada (capítulo 3 de AASHTO, L1339) y distancia de visibilidad de adelantamiento (Manual AASHTO - 2004, L1372).",
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Generalidades y Capítulo II",
+        "numeral": "1.2, 202.04, 205.02 y 205.03",
+        "tabla_o_ecuacion": "Tablas 202.02-202.10, 205.01 y 205.02",
+        "lineas_md": "L340, L774, L802, L836, L904, L958, L1004, L1339, L1372",
+        "criterio": "Referencias técnicas de diseño geométrico a normas AASHTO (no a AASHTO 93 de pavimentos)."
+      }
+    },
+    {
+      "norma_referenciada": "Reglamento Nacional de Vehículos (D.S. N° 058-2003-MTC o vigente)",
+      "contexto": "Define los tipos de vehículos, dimensiones, pesos y categorías (L, M, N, O, S) para el diseño geométrico y censo de carga por eje.",
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Capítulo II y Anexo I",
+        "numeral": "202.01, 202.03, 203.03 y Anexo I Cap. IX (Tráfico)",
+        "tabla_o_ecuacion": "Tabla 202.01 y texto normativo",
+        "lineas_md": "L684, L746-L752, L1059-L1102, L4816-L4818",
+        "criterio": "Base legal para vehículos de diseño y cargas por eje usadas en el cálculo EAL y diseño de pavimento."
+      }
+    },
+    {
+      "norma_referenciada": "Reglamento Nacional de Gestión de Infraestructura Vial (D.S. N° 034-2008-MTC)",
+      "contexto": "Marco legal que establece los Manuales de Carreteras, Derecho de Vía y contenido mínimo de estudios definitivos.",
+      "cita": {
+        "norma": "MTC-DG-2018",
+        "capitulo": "Presentación, Capítulo III y Anexo I",
+        "numeral": "Presentación, 304.07.01 y Anexo I",
+        "tabla_o_ecuacion": "Texto normativo",
+        "lineas_md": "L301, L3325, L4715",
+        "criterio": "Marco regulatorio nacional obligatorio."
+      }
+    }
+  ]
+}
