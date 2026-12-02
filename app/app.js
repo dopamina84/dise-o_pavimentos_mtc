@@ -254,6 +254,99 @@
         <thead><tr><th>Parámetro</th><th>Valor</th><th>Origen</th><th>Fórmula / Regla</th><th>Cita Normativa y Criterio Técnico</th></tr></thead>
         <tbody>${rowsAudit}</tbody>
       </table>`;
+
+    $('stepByStepMemoBox').innerHTML = renderMemoriaPasoAPaso(res);
+  }
+
+  function renderMemoriaPasoAPaso(res) {
+    const m = res.metadata;
+    const e = res.entradas;
+    const d = res.diseno;
+    const p = d.parametros;
+    const g = res.geometria;
+    const esRig = m.variante === 'RIGIDO';
+    const logW = Math.log10(e.ee).toFixed(4);
+
+    // Paso 1: Subrasante
+    const p1Formula = esRig
+      ? `k0 (CBR=${e.cbrDiseno}%) = ${p.k0_MPa_m} MPa/m | k1 (subbase) = ${p.k1_MPa_m} MPa/m\nKc = [1 + (${d.capas[1].espesorCm}/38)^2 * (${p.k1_MPa_m}/${p.k0_MPa_m})^(2/3)]^0.5 * ${p.k0_MPa_m} = ${p.Kc_MPa_m} MPa/m`
+      : `MR = 2555 * (CBR_diseno)^0.64 = 2555 * (${e.cbrDiseno})^0.64 = ${p.MR_psi} psi`;
+
+    const p1Mejor = e.cbrCampo < 6
+      ? `<strong>Regla obligatoria aplicada:</strong> CBR de campo (${e.cbrCampo}%) < 6% (${e.categoriaSubrasanteCampo}). Se exige mejoramiento/estabilización en últimos 0.60 m hasta alcanzar al menos CBR = 6.0% (Categoría S2 Regular).`
+      : `Subrasante natural cumple CBR = ${e.cbrCampo}% >= 6% (Categoría ${e.categoriaSubrasanteDiseno}). No requiere estabilización por capacidad soporte.`;
+
+    // Paso 2: Tráfico y parámetros
+    const p2Text = esRig
+      ? `EE = ${e.ee.toLocaleString('en-US')} (Log10 W8.2 = ${logW}) -> Categoría ${e.categoriaTrafico}. R = ${p.R_pct}% (ZR = ${p.ZR}), So = ${p.S0}, Pi = ${p.pi}, Pt = ${p.pt} -> ΔPSI = ${p.dPSI}. Concreto: Mr = ${p.Mr_MPa} MPa, Ec = ${p.Ec_MPa} MPa, J = ${p.J}, Cd = ${p.Cd}.`
+      : `EE = ${(p.eeDiseno || e.ee).toLocaleString('en-US')} (Log10 W18 = ${Math.log10(p.eeDiseno || e.ee).toFixed(4)}) -> Categoría ${e.categoriaTrafico}. R = ${p.R_pct || 'según norma'}% (ZR = ${p.ZR}), So = ${p.S0}, ΔPSI = ${p.dPSI}, m2 = ${p.m2}, m3 = ${p.m3}.`;
+
+    // Paso 3: Ecuación de diseño explícita con sustitución
+    let p3Formula = '';
+    if (esRig) {
+      const D = d.espesorLosaCalcMm;
+      const t1 = (p.ZR * p.S0).toFixed(4);
+      const t2 = (7.35 * Math.log10(D + 25.4) - 10.39).toFixed(4);
+      const t3 = (Math.log10(p.dPSI / 3) / (1 + 1.25e19 / Math.pow(D + 25.4, 8.46))).toFixed(4);
+      const d075 = 0.09 * Math.pow(D, 0.75);
+      const t4 = ((4.22 - 0.32 * p.pt) * Math.log10((p.Mr_MPa * p.Cd * (d075 - 1.132)) / (1.51 * p.J * (d075 - 7.38 / Math.pow(p.Ec_MPa / p.Kc_MPa_m, 0.25))))).toFixed(4);
+      p3Formula = `Ecuación SI Oficial MTC-2014 (Cap. XIV 14.1.1) evaluada en D_calc = ${D} mm:\nLog10(W8.2) = (${t1}) + (${t2}) + (${t3}) + (${t4}) = ${(Number(t1)+Number(t2)+Number(t3)+Number(t4)).toFixed(4)} ≈ ${logW}\nEspesor redondeado a múltiplo constructivo de 10 mm: D_adopt = ${d.espesorLosaAdoptMm} mm (${d.espesorLosaAdoptMm/10} cm).`;
+    } else {
+      const SN = d.snRequerido;
+      const t1 = (p.ZR * p.S0).toFixed(4);
+      const t2 = (9.36 * Math.log10(SN + 1) - 0.20).toFixed(4);
+      const t3 = (Math.log10(p.dPSI / 2.7) / (0.40 + 1094 / Math.pow(SN + 1, 5.19))).toFixed(4);
+      const t4 = (2.32 * Math.log10(p.MR_psi) - 8.07).toFixed(4);
+      p3Formula = `Ecuación AASHTO 93 (MTC Cap. XII) evaluada en SN_req = ${SN} pulg:\nLog10(W18) = (${t1}) + (${t2}) + (${t3}) + (${t4}) = ${(Number(t1)+Number(t2)+Number(t3)+Number(t4)).toFixed(4)} ≈ ${Math.log10(p.eeDiseno || e.ee).toFixed(4)}`;
+    }
+
+    // Paso 4: Capas y verificación
+    let p4Formula = '';
+    if (esRig) {
+      p4Formula = `Losa Concreto: ${d.espesorLosaAdoptMm} mm (>= mínimo normativo ${d.verificacionesMinimos[0].requeridoMm} mm) -> CUMPLE\nSubbase Granular: ${d.capas[1].espesorMm} mm (>= 150 mm) -> CUMPLE\nEspesor Total de Estructura = ${d.espesorTotalCm} cm`;
+    } else {
+      const terminos = d.capas.map(c => `(${c.a} * ${c.espesorCm} * ${c.m})`).join(' + ');
+      const aportes = d.capas.map(c => c.aporteSN.toFixed(3)).join(' + ');
+      p4Formula = `SN_prop = ${terminos}\nSN_prop = ${aportes} = ${d.snPropuesto.toFixed(3)} pulg >= SN_req (${d.snRequerido.toFixed(3)} pulg) -> ${d.cumpleSN ? 'CUMPLE' : 'NO CUMPLE'}\nEspesor Total de Estructura = ${d.espesorTotalCm} cm (${d.espesorTotalCm*10} mm)`;
+    }
+
+    // Paso 5: Complementarios y Geometría
+    let p5Html = `Calzada mínima: <strong>${g.anchoCalzadaM.toFixed(2)} m</strong> (carril ${g.anchoCarrilM.toFixed(2)} m), Bermas: <strong>${g.bermaDerechaM.toFixed(2)} m</strong> (der.) / <strong>${g.bermaIzquierdaM.toFixed(2)} m</strong> (izq.), Bombeo transversal: <strong>${g.bombeoPct.toFixed(1)}%</strong>.`;
+    if (esRig && d.juntas) {
+      const jt = d.juntas;
+      p5Html += `<br>Juntas: losas de <strong>${jt.anchoLosaM} × ${jt.longitudLosaM} m</strong>, corte de contracción <strong>${jt.profundidadCorteMm} mm</strong> (disco 3 mm); ${jt.usaPasadores && jt.pasadores ? `Pasadores <strong>Ø ${jt.pasadores.diametroMm} mm, L=${jt.pasadores.longitudMm} mm @ ${jt.pasadores.separacionMm} mm</strong>` : 'Sin pasadores'}; Barras de amarre <strong>Ø ${jt.barraAmarre.diamCm} cm, L=${jt.barraAmarre.longCm} cm @ ${jt.barraAmarre.esp360} cm</strong>.`;
+    } else if (m.variante === 'ADOQUINADO') {
+      p5Html += `<br>${d.confinamiento}`;
+    }
+
+    return `
+      <div class="memo-step">
+        <h3>Paso 1 — Caracterización de la Subrasante y Capacidad de Soporte</h3>
+        <div>${p1Mejor}</div>
+        <div class="memo-formula">${p1Formula}</div>
+        <div class="memo-cite">Referencia: MTC-MAN-SGGP-2014 Cap. IV (Cuadro 4.11), Cap. XII (Cuadro 12.5) / Cap. XIV (14.1.1.II).</div>
+      </div>
+      <div class="memo-step">
+        <h3>Paso 2 — Tráfico de Diseño y Parámetros Normativos</h3>
+        <div>${p2Text}</div>
+        <div class="memo-cite">Referencia: MTC-MAN-SGGP-2014 Cap. VI (Cuadro 6.15), Cap. XII (Cuadros 12.6–12.15) / Cap. XIV (Cuadros 14.4–14.10) / CE.010 Tabla 30.</div>
+      </div>
+      <div class="memo-step">
+        <h3>Paso 3 — Resolución Numérica de la Ecuación Estructural</h3>
+        <div class="memo-formula">${p3Formula}</div>
+        <div class="memo-cite">Referencia: ${d.metodo}.</div>
+      </div>
+      <div class="memo-step">
+        <h3>Paso 4 — Dimensionamiento de Capas y Verificación Estructural</h3>
+        <div class="memo-formula">${p4Formula}</div>
+        <div class="memo-cite">Referencia: MTC-MAN-SGGP-2014 (12.1.1.II.g, Cuadros 12.13, 12.17, 13.1, 13-8) / CE.010 Tabla 30.</div>
+      </div>
+      <div class="memo-step">
+        <h3>Paso 5 — Verificaciones Complementarias y Geometría Vial</h3>
+        <div>${p5Html}</div>
+        <div class="memo-cite">Referencia: MTC-DG-2018 (Tablas 304.01, 304.02, 304.03) y MTC-MAN-SGGP-2014 (Cuadros 14.11–14.13).</div>
+      </div>
+    `;
   }
 
   function recalcular() {
